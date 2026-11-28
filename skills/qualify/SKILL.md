@@ -1,12 +1,6 @@
 ---
 name: qualify
-description: >
-  Runs Step 2 of the Pre-Sold Protocol prospecting pipeline: pulls all Status = New leads
-  from the Notion CRM, fetches each prospect's homepage, applies a pass/fail
-  qualification check, writes a precise Trigger observation, and updates each record to
-  Qualified or Disqualified. Use this skill whenever Rodney says "run Qualify", "qualify
-  the leads", "qualify batch", "run step 2", or any request to process New leads from the
-  CRM. Always run after Block A (Curate) and before Step 3 (Research).
+description: 'Runs Step 2 of the Pre-Sold Protocol: checks each New Notion CRM lead''s homepage, writes a Trigger observation, and sets it Qualified or Disqualified. Use when "run Qualify", "qualify the leads", or "run step 2"; always after Curate and before Research.'
 ---
 
 # Step 2: Qualify

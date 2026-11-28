@@ -1,6 +1,6 @@
 ---
 name: rodney-writing-style
-description: Use this whenever the user asks to write content that needs to change beliefs and drive action - social posts, emails, outreach, funnel copy, articles, or any persuasive content. Also use when the user mentions "build in public", "personal brand", "content creation", "lead generation", "EEC" (Educational Email Courses), or wants to turn voice notes/transcripts into polished content. This skill handles everything from stream-of-consciousness ideation to final copy with built-in quality verification for each format type.
+description: 'Writes persuasive content in Rodney''s voice that changes beliefs and drives action, with quality checks per format. Use when "build in public", "personal brand", "EEC", "lead generation", or "turn voice notes into content" come up.'
 ---
 
 # Rodney Writing Style

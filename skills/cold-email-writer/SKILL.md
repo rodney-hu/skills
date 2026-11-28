@@ -1,14 +1,6 @@
 ---
 name: cold-email-writer
-description: >
-  Writes cold outreach emails following the Pre-Sold Protocol cold email SOP. Use whenever
-  Rodney asks to write a cold email, draft outreach copy, write an email to a prospect,
-  write validation outreach, test a new offer via email, write market research emails,
-  draft a follow-up touch, or produce any outbound email from scratch. Routes to the
-  correct angle based on campaign goal: Pre-Sold Protocol offer (friction to impact to
-  solution), offer validation (feedback-first, no pitch), or follow-up sequence touches.
-  Always use this skill before writing any cold email by hand — even if the request
-  seems simple.
+description: 'Writes cold outreach under the Pre-Sold Protocol SOP: an offer pitch, offer validation with no pitch, or follow-up touches. Use when "write a cold email", "draft outreach copy", "test a new offer via email", or "draft a follow-up touch", and before writing any cold email by hand.'
 ---
 
 # Cold Email Writer

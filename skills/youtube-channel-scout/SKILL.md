@@ -1,6 +1,6 @@
 ---
 name: youtube-channel-scout
-description: "Research and qualify YouTube channels in any niche that have built a real audience but lack conversion infrastructure — no email list, no lead magnet, no course, no community funnel, no owned audience capture of any kind. Use this skill whenever the user asks to find YouTube channels for prospecting, lead generation, or outreach — in any niche, any creator format (on-camera or faceless). Trigger on phrases like \"find YouTube channels\", \"scout YouTube for prospects\", \"find channels with no funnel\", \"YouTube channel research\", \"channels that aren't monetizing their audience\", or any request to build a YouTube prospect list. Also trigger when the user provides keywords, niches, or subscriber ranges and wants matching channels evaluated as potential clients for funnel or email list services.\n"
+description: 'Finds and qualifies YouTube channels with real audiences but no conversion infrastructure (no list, lead magnet, or course), on-camera or faceless. Use when "find YouTube channels", "scout YouTube for prospects", "find channels with no funnel", or "build a YouTube prospect list".'
 ---
 
 # YouTube Channel Scout

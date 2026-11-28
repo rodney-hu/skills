@@ -1,6 +1,6 @@
 ---
 name: audience-intelligence
-description: Build deep audience intelligence for a brand — who their audience is, what activates them, how to write to them. Produces an Audience Intelligence Report (ICA, demographics, psychographics, fears, desires, activation moments, old-vs-new model, transformational statement, messaging assets) and a Strategic Insight Bridge naming what the brand uniquely understands about their audience. Use when someone wants to understand a brand's audience, build a persona, reverse-engineer messaging, or generate audience-targeted content. Trigger on "build a persona for [brand]", "who is their audience", "build an audience intelligence for [URL]", "what activates their audience", "give me audience intelligence for [brand]", or any audience-focused request. Designed to chain with `brand-intelligence` — consumes a Brand Profile if available, otherwise runs from a URL alone.
+description: 'Builds an Audience Intelligence Report (ICA, fears, desires, activation moments, messaging assets) and a Strategic Insight Bridge for a brand. Use when "build a persona for", "who is their audience", "what activates their audience", or "audience intelligence for"; chains with brand-intelligence.'
 ---
 
 # Audience Intelligence

@@ -1,6 +1,6 @@
 ---
 name: copy-eec
-description: Write high-converting email copy and funnel copy using Premium Ghost Writing Academy methodology. Use when the user needs to build EECs (Educational Email Courses), email sequences, broadcast emails, nurture flows, opt-in page copy, bridge page copy, sales page copy, or any funnel copywriting. Takes minimal input (topic + audience + outcome) and produces complete, deployment-ready copy assets. Triggers on requests like "write email copy", "create an email course", "build an EEC", "write funnel copy", "write a landing page", "opt-in page copy", "bridge page copy", "sales page copy", "email sequence", "5-day email series", "write this funnel", or any request to produce persuasive copy for a funnel or email system. Always use this skill before writing any email or funnel copy by hand.
+description: 'Writes email and funnel copy (EECs, email sequences, opt-in, bridge, and sales pages) in Premium Ghost Writing Academy style. Use when "build an EEC", "create an email course", "5-day email series", or "sales page copy", and before writing funnel copy by hand.'
 ---
 
 # Copy-EEC: Email Copy + Funnel Copy

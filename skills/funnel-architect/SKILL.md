@@ -1,7 +1,6 @@
 ---
 name: funnel-architect
-description: >
-  Builds a fully functional, deployable funnel prototype as a React JSX or HTML artifact — adapted to any funnel goal. Use this skill whenever someone says "build a funnel", "create a funnel for [brand/goal]", "funnel architect", "make a landing funnel", "build me an opt-in funnel", "build a sales funnel", "create a booking funnel", "build a challenge funnel", "build a course launch funnel", "mock up a funnel", or any request to produce a working funnel prototype. Also trigger when someone drops a company URL and wants a funnel built from it. ALWAYS use this skill before building any funnel by hand — even if the request seems simple.
+description: 'Builds a working, deployable funnel prototype as a React JSX or HTML artifact for any goal, including from a company URL. Use when "build a funnel", "create a booking funnel", or "mock up a funnel", and before building any funnel by hand.'
 ---
 
 # Funnel Architect

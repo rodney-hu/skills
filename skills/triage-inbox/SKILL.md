@@ -1,6 +1,6 @@
 ---
 name: triage-inbox
-description: Process the Notion Idea Vault capture inbox. Reads every row with Status = Inbox, fills Type, Domain, Source, Summary (and Pillar only when content-relevant), then proposes exactly one destination per row for approval. Use whenever Rodney says "triage", "triage my inbox", "process my captures", "clear the inbox", "what's in my inbox", or "/triage-inbox", and on any scheduled inbox run. Never routes anything without approval.
+description: 'Processes Notion Idea Vault captures with Status Inbox: fills Type, Domain, Source, and Summary, then proposes one destination per row. Use when "triage", "triage my inbox", "clear the inbox", or "process my captures"; never routes anything without approval.'
 ---
 
 # Triage the Inbox

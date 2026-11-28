@@ -1,6 +1,6 @@
 ---
 name: brand-intelligence
-description: Extract brand intelligence from any source URL — website, YouTube channel, or LinkedIn company page. Routes to the appropriate extraction path based on URL type and produces a unified Brand Profile covering identity, niche, voice, content architecture, mechanism, authority signals, and CTA strategy. Use whenever someone provides a URL and wants to understand who a brand or creator is, how they sound, what they offer, or how they position themselves. Trigger on "research this company", "analyze [URL]", "extract brand voice from [company]", "what does this brand do", "tell me about this YouTube channel", "what's their positioning", or any request that involves studying a brand's identity from a single URL. Replaces the older `company-research` and `youtube-brand-persona` (Asset A) skills with one URL-aware skill. For audience-side intelligence (ICA, fears, desires, activation), use the separate `audience-intelligence` skill — they're designed to chain.
+description: 'Produces a unified Brand Profile (identity, niche, voice, mechanism, authority, CTA strategy) from a website, YouTube channel, or LinkedIn company URL. Use when "analyze [URL]", "research this company", "what''s their positioning", or "tell me about this YouTube channel".'
 ---
 
 # Brand Intelligence

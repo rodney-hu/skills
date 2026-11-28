@@ -1,6 +1,6 @@
 ---
 name: close-loop
-description: Close out a build session by saving it to Notion. Use at the end of any session where something was built, shipped, fixed, decided, or packaged - and whenever Rodney says "close the loop", "close out", "log this session", "wrap up", or "/close-loop". Reconciles this session's Shared checklist items on the Active Projects page (check off with evidence, or mark blocked, or release the claim), appends a Build Log entry, records durable decisions, and flags whether the work is packageable into GTM Portfolio. A build session is not done until this has run.
+description: 'Closes a build session in Notion: checks off or blocks Shared checklist items with evidence, appends a Build Log, records decisions, and flags GTM Portfolio packaging. Use when "close the loop", "close out", "log this session", or "wrap up" after anything was built, shipped, or decided.'
 ---
 
 # Close the Loop

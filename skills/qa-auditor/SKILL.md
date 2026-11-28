@@ -1,6 +1,6 @@
 ---
 name: qa-auditor
-description: Audits, validates, and bulletproofs web application workflows, backend services, and automation pipelines (such as n8n workflows, Next.js applications, and database integrations) to ensure reliability, data integrity, error logging, and standard compliance. Use this skill whenever the user asks to audit, review, validate, QA, or bulletproof any workflow, pipeline, automation, codebase, or integration — including n8n workflows, Next.js apps, Supabase schemas, scraper configs, or any multi-step backend process. Trigger even when the user says things like "check my workflow for bugs", "make sure this won't break in production", "review this n8n JSON", "is my error handling solid?", or "stress-test this pipeline".
+description: 'Audits workflows, services, and pipelines (n8n, Next.js, Supabase, scrapers) for reliability, data integrity, error logging, and compliance. Use when "audit this workflow", "review this n8n JSON", "check my workflow for bugs", or "stress-test this pipeline".'
 ---
 
 # QA Auditor Skill: Workflow & Code Audit Protocol

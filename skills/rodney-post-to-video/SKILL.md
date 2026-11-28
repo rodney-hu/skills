@@ -1,6 +1,6 @@
 ---
 name: rodney-post-to-video
-description: "Rodney's post-to-video skill: turns an X or LinkedIn post (or a Content HQ row in Notion) into an editable Tesseract motion-graphic video, 1080x1350 MP4, in Rodney's avatar-design system with the RODNEY HU wordmark sign-off, timed to a music beat grid. Use when Rodney asks for a video or motion graphic from a post, or /rodney-post-to-video."
+description: 'Turns an X or LinkedIn post (or Content HQ row) into an editable 1080x1350 MP4 motion graphic with the RODNEY HU sign-off, timed to a music beat grid. Use when "make a video from this post", "motion graphic from a post", or "/rodney-post-to-video".'
 argument-hint: "<post text or Content HQ page URL> [design reference url/screenshot] [screenshot of real data]"
 ---
 

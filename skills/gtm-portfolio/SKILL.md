@@ -1,6 +1,6 @@
 ---
 name: gtm-portfolio
-description: Milestone-gated coach that takes a portfolio project from intake to packaged proof. Runs a short interactive intake, researches the real company with Firecrawl, then walks six locked gates (brief, context sheet, process map, data schema, build, case study), each saved as a Notion sub-page under the project's Active Projects row. GTM Engineering / RevOps first, with Marketing Ops, Sales Ops and Engineering tracks. Use whenever Rodney asks for a portfolio project, proof-of-work build, a project to prove a role or to show a company, project options for a company, "start a portfolio build", "package this", or says "status", "resume", "where am I", "next gate", "I'm stuck", or "check my work" on a portfolio build. Always use this instead of writing a project brief by hand. For timed practice drills inside Clay, use `clay-challenge`. For a raw idea that isn't a portfolio piece, use `idea-to-blueprint`.
+description: 'Coaches a portfolio project from intake to packaged proof through six saved gates, from brief to case study. Use when "start a portfolio build", "package this", "next gate", or "check my work"; use clay-challenge for Clay drills or idea-to-blueprint for raw ideas.'
 ---
 
 # GTM Portfolio

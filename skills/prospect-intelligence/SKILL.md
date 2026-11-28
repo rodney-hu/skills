@@ -1,17 +1,6 @@
 ---
 name: prospect-intelligence
-description: >
-  Extract prospect intelligence from a YouTube channel URL or company/brand URL.
-  Produces three outputs: (1) JSON brief with 13 variables covering outreach core,
-  audience psychology, and messaging elements; (2) Free Consulting Brief with diagnostic,
-  EEC concept, Loom script skeleton, and CTA block; (3) rendered outreach email.
-  Disqualifies prospects with full funnel infrastructure. Use whenever Rodney needs
-  to turn a qualified prospect into deployment-ready inputs for outreach, EECs, landing
-  pages, and Notion CRM. Trigger on "build the prospect brief for [channel/brand]",
-  "run prospect-intelligence on [URL]", "research this prospect", "extract outreach
-  variables", "build intelligence for [company]", "what is their audience", or Stage 3
-  of the youtube-to-notion workflow. Always use before writing any outreach copy or
-  funnel assets for a prospect.
+description: 'Turns a YouTube channel or company URL into a 13-variable prospect brief, a Free Consulting Brief, and an outreach email; disqualifies prospects with full funnels. Use when "run prospect-intelligence on", "research this prospect", or "extract outreach variables", and always before outreach copy.'
 ---
 
 # Prospect Intelligence

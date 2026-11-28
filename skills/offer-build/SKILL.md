@@ -1,14 +1,6 @@
 ---
 name: offer-build
-description: >
-  Build world-class, no-brainer service offers from scratch — irresistible offer script,
-  productized package, intentional pricing, price anchoring, and tier structure.
-  Use this skill whenever someone wants to: price a service, package what they do,
-  build an offer stack, create a productized service, stop charging hourly, build tiers,
-  position a ghostwriting or content service, or turn a vague "I do X" into a premium
-  deployable offer. Also trigger when someone says their prices feel too low, clients
-  say "too expensive," they can't justify their rates, or they want to command a premium.
-  Always use this skill before writing any service offer, sales pitch, or pricing structure.
+description: 'Builds a premium service offer: offer script, productized package, intentional pricing, price anchoring, and tiers. Use when "price a service", "package what I do", "build tiers", or "clients say too expensive", and before writing any service offer or pricing by hand.'
 ---
 
 # Offer Build

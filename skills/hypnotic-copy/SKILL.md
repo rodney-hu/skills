@@ -1,7 +1,6 @@
 ---
 name: hypnotic-copy
-description: >
-  Write hypnotic, influence-layered copy using conversational hypnosis architecture — presuppositions, pacing/leading, embedded commands, and open loops. Use this skill whenever Rodney needs to write social posts, sales pages, email sequences, VSL scripts, opt-in page copy, cold outreach, landing page headlines, hypnosis scripts, or any persuasive content where the goal is to bypass conscious resistance and move a reader from skepticism to committed action. Trigger on "write hypnotic copy", "make this more persuasive", "write a sales page", "rewrite this with embedded commands", "write a VSL script", "write a social post that converts", "make this copy hit harder", "write this like a hypnotist would", or any request where belief change and behavioral compliance is the intended outcome. Always use this skill before writing any persuasive copy by hand.
+description: 'Writes persuasive copy using conversational hypnosis: presuppositions, pacing and leading, embedded commands, and open loops. Use when "write hypnotic copy", "make this copy hit harder", or "write a VSL script", and before writing any persuasive copy by hand.'
 ---
 
 # Hypnotic Copy Skill

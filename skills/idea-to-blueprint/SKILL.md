@@ -1,19 +1,6 @@
 ---
 name: idea-to-blueprint
-description: >
-  Transforms raw ideas and unstructured thoughts into structured, MVP-first project blueprints.
-  Use this skill whenever someone shares a raw idea, says "I have an idea", "help me flesh this out",
-  "turn this into a project", "blueprint this", "let's build", or drops any unstructured concept —
-  even if they don't explicitly ask for a blueprint.
-
-  Runs three phases: (1) Collaborative Structuring — clarifies and structures the idea through
-  targeted questions, asking as many rounds as needed to reach 95% confidence; (2) Intelligence
-  Layer — validates the idea against real-world market and competitor data; (3) Blueprint Output —
-  produces either a full PRD (for technical builds) or a compressed Blueprint Document (for
-  non-technical projects), always including a 3B-sequenced execution plan.
-
-  Prioritizes MVP hypothesis and smallest testable version over comprehensive feature planning.
-  Challenges scope creep, complexity addiction, and overplanning at every phase.
+description: 'Turns a raw idea into an MVP-first blueprint: a PRD for technical builds or a compact Blueprint Document for non-technical ones, with a 3B execution plan. Use when "I have an idea", "help me flesh this out", "blueprint this", or "let''s build".'
 ---
 
 # Idea-to-Blueprint Skill

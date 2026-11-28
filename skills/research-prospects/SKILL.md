@@ -1,6 +1,6 @@
 ---
 name: research-prospects
-description: Runs Step 3 (Research) of the Pre-Sold Protocol prospecting pipeline. Pulls all Qualified leads from the Notion CRM, fetches each prospect's website, extracts Company Intelligence and Audience Intelligence, writes both fields back to Notion, and advances Status to Researched. Use when Rodney says "run research", "research the leads", "research qualified leads", "Step 3", or any request to move Qualified leads forward in the pipeline. Always use this skill before any compose or pitch step — it produces the intelligence that powers the outreach email. Never run this step manually lead-by-lead when this skill can batch it.
+description: 'Runs Step 3 of the Pre-Sold Protocol: researches each Qualified lead''s site and writes Company and Audience Intelligence, advancing it to Researched. Use when "run research", "research the leads", or "Step 3"; always before any compose or pitch step, and batched.'
 ---
 
 # Research Prospects — Step 3

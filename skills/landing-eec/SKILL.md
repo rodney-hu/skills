@@ -1,6 +1,6 @@
 ---
 name: landing-eec
-description: "Generate a brand-specific, audience-targeted landing page as a deployable React artifact. Supports multiple framing modes — challenge, course, sprint, bootcamp, workshop — with the same conversion architecture throughout. Takes a brand URL, Brand Profile, and/or Audience Intelligence profile and produces a fully populated page with real, on-brand, audience-specific copy. Use this skill whenever Rodney (or a client) needs to see what a finished offer page looks like. Trigger on 'build a landing page for [brand/client]', 'create a challenge page', 'create a course page', 'build a sprint landing page', 'show them what done looks like', 'generate a landing page from this brand profile', 'build the page for this client', 'turn this offer into a landing page', or any request to produce a ready-to-present offer landing page for a specific brand. Always use this skill before writing landing page copy by hand. Also trigger on 'landing-eec' or 'landing eec'."
+description: 'Generates a brand-specific, audience-targeted landing page as a deployable React artifact in challenge, course, sprint, bootcamp, or workshop framing. Use when "build a landing page for", "create a challenge page", or "show them what done looks like", and before writing landing copy by hand.'
 ---
 
 # EEC / Offer Landing Page Generator

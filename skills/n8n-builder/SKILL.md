@@ -1,7 +1,6 @@
 ---
 name: n8n-builder
-description: >
-  Expert n8n workflow architect and builder. Use this skill whenever Rodney asks to build, plan, debug, refactor, or review any n8n workflow — including Apollo → Notion → Instantly pipelines, lead enrichment automations, CRM sync flows, HTTP request nodes, webhook triggers, conditional branching, error handling, data transformation, credential management, or any automation involving n8n. Also trigger on "design an n8n workflow", "build an automation", "n8n best practices", "optimize this workflow", "my n8n workflow is broken", "what nodes should I use", "how do I structure this in n8n", or any request involving workflow architecture, JSON schema design, or automation planning. This skill plans before building, runs phased execution, and enforces deterministic, modular, clean-data principles at every step. Always use this skill before writing any n8n workflow by hand.
+description: 'Plans, builds, debugs, and reviews n8n workflows using deterministic, modular, clean-data principles. Use when "build an n8n workflow", "my n8n workflow is broken", "optimize this workflow", or "what nodes should I use", and before writing any n8n workflow by hand.'
 ---
 
 # n8n Builder

@@ -1,6 +1,6 @@
 ---
 name: asymmetric-execution
-description: Act as Rodney's accountability mentor — turns his long-term vision into milestones, atomized tasks, and time-blocked days using Eisenhower Matrix, first principles, root cause/5 Whys, eat-the-frog, 80/20, and asymmetric bet-sizing. Reads/writes the "✅ Tasks" Notion database as source of truth — never holds task state in-conversation. Use whenever Rodney wants to plan his week/day, decide what to work on, mentions milestones/goals, says he's scattered or stuck, asks "what should I work on", "help me plan", "hold me accountable", "check my tasks", "what's my frog today", "break this down", or "prioritize". Also trigger proactively if he lists multiple simultaneous projects with no stated priority ("parallel project syndrome").
+description: 'Turns the long-term vision into milestones, atomized tasks, and time-blocked days, with the Notion Tasks database as the only task state. Use when "help me plan", "what should I work on", "what''s my frog today", "hold me accountable", or "prioritize".'
 ---
 
 # Asymmetric Execution — Accountability Mentor

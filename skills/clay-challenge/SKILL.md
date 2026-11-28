@@ -1,6 +1,6 @@
 ---
 name: clay-challenge
-description: Generates Clay Cup-style GTM engineering practice challenges for sharpening skills in Clay (clay.com) — either a full business-problem brief (scenario, ICP, deliverables, rubric) or a timed data-race drill (30 tiered numeric questions), modeled directly on how Clay's own Clay Cup competition packages problems for competitors. Use this skill any time Rodney asks for a Clay practice challenge, a GTM engineering problem to build, wants to sharpen his Clay skills, mentions "Clay Cup", "practice problem", or "business problem to solve in Clay" — and especially when he gives a company name or website and wants a challenge built around it. Also use it when he returns to check his work, asks for a hint, or is stuck mid-build on a challenge this skill produced. Always use this skill instead of writing a challenge by hand, even for a quick one-off request.
+description: 'Generates a Clay Cup-style GTM practice challenge: a business-problem brief with rubric or a timed 30-question data drill. Use instead of hand-writing a challenge when "Clay practice challenge", "Clay Cup", or "sharpen my Clay skills" come up, or for a hint on one it made.'
 ---
 
 # Clay Cup-Style Challenge Generator

@@ -1,6 +1,6 @@
 ---
 name: design-system-builder
-description: Build a new design system from scratch, or audit/evolve an existing one. Trigger on "design system", "component library", "design tokens", "style guide", "audit my design system", "compare design systems", "harden my design system", or when asked to build reusable UI infrastructure meant to span more than one project.
+description: 'Builds a reusable design system from scratch, or audits and evolves an existing one for UI shared across projects. Use when "design system", "component library", "design tokens", "style guide", or "harden my design system".'
 ---
 
 # Design System Builder

@@ -1,6 +1,6 @@
 ---
 name: spec-demo
-description: Turns one prospect URL plus one role title into one free, brand-matched asset for that prospect's audience, deployed to one shareable link. Researches the company and the role (Firecrawl map, scrape and search), captures their site design, routes to the best-fit recipe (lead-magnet page, onboarding course page, buyer-signals table, interactive tool, or checkout page), builds it with the spec-demo kit, deploys it to Vercel and hands back the link, screenshots, a Loom script and a one-line note. Use whenever Rodney says "spec demo", "build a demo for [company]", "make something for this prospect", "build an asset for the [role] at [company]", "run the demo process on [URL]", or gives a prospect URL and wants a tangible asset to show them. Also runs batches: a list of URL + role pairs with one combined approval gate ("batch these", "run the batch"). Does not send anything to the prospect.
+description: 'Builds one brand-matched demo asset for a prospect from their URL and a role, deployed to one shareable link; does not send anything to the prospect. Use when "spec demo", "build a demo for [company]", "run the demo process on [URL]", or "batch these".'
 ---
 
 # Spec demo
