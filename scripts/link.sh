@@ -9,7 +9,17 @@ ARCHIVE="${ARCHIVE:-$HOME/Desktop/RodneyOS/_Archive/skills-pre-repo}"
 TARGETS="${TARGETS:-$HOME/.claude/skills $HOME/.gemini/config/skills}"
 for T in $TARGETS; do
   mkdir -p "$T"
+  # Prune dangling symlinks that pointed into this repo
+  for d in "$T"/*; do
+    [ -L "$d" ] || continue
+    if [ ! -e "$d" ]; then
+      tgt="$(readlink "$d")"
+      case "$tgt" in "$ROOT/skills/"*) rm "$d" ;; esac
+    fi
+  done
+  count=0
   for src in "$ROOT"/skills/*/; do
+    [ -d "$src" ] || continue
     name="$(basename "$src")"; dest="$T/$name"
     if [ -L "$dest" ]; then rm "$dest"
     elif [ -e "$dest" ]; then
@@ -18,12 +28,20 @@ for T in $TARGETS; do
       echo "archived $dest"
     fi
     ln -s "${src%/}" "$dest"
+    count=$((count + 1))
   done
-  echo "linked $(ls "$ROOT/skills" | wc -l | tr -d ' ') skills into $T"
+  echo "linked $count skills into $T"
 done
 # Claude Code subagents bundled with a skill (skills/<name>/agents/*.md) go to ~/.claude/agents.
 AGENTS="${AGENTS:-$HOME/.claude/agents}"
 mkdir -p "$AGENTS"
+for d in "$AGENTS"/*; do
+  [ -L "$d" ] || continue
+  if [ ! -e "$d" ]; then
+    tgt="$(readlink "$d")"
+    case "$tgt" in "$ROOT/skills/"*) rm "$d" ;; esac
+  fi
+done
 for src in "$ROOT"/skills/*/agents/*.md; do
   [ -e "$src" ] || continue
   dest="$AGENTS/$(basename "$src")"

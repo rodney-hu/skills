@@ -12,7 +12,7 @@ name: <slug>
 description: <One-sentence summary of the aesthetic, surface/color character, and ideal use cases.>
 license: MIT
 metadata:
-  author: rodney-hu
+  author: <your-handle>
   source: <url-or-custom-prompt>
 ---
 

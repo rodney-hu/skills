@@ -1,6 +1,6 @@
 ---
 name: design-skill-packager
-description: 'Packages any design system into a portable SKILL.md + DESIGN.md folder (awesome-design-skills / TypeUI format) from either a custom prompt or an existing website URL. Use when "package a design system", "create a design skill", "turn this URL into a design system", "make a SKILL.md and DESIGN.md", or "extract a design skill from [URL]".'
+description: "Packages any design system into a portable SKILL.md + DESIGN.md folder (TypeUI / awesome-design-skills format) from a custom prompt or website URL. Use to extract or package a design skill."
 ---
 
 # Design Skill Packager
@@ -10,7 +10,7 @@ Packages a design direction into the dual-file **Design Skill** format populariz
 - **`SKILL.md`** — AI-agent instruction file (tokens, typography, accessibility, tone, Do/Don't rules, component expectations, QA gates).
 - **`DESIGN.md`** — Human-readable companion with YAML token frontmatter, visual overview, rationale, and source notes.
 
-> **Scope boundary:** Use this skill to produce portable `SKILL.md` + `DESIGN.md` instruction packages. Use `design-system-builder` when engineering a coded npm/Tailwind component library with automated lint guards.
+> **Scope boundary:** Use this skill to produce portable `SKILL.md` + `DESIGN.md` instruction packages. Use `design-system` when engineering a coded npm/Tailwind component library with automated lint guards.
 
 ---
 

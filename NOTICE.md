@@ -1,6 +1,10 @@
 # Third-party notices
 
-## rodney-post-to-video
-Adapted from the `post-to-video` skill in the Graphed skills plugin (https://graphed.com), MIT License, copyright Graphed.
-The six tracks in `skills/rodney-post-to-video/assets/music/` ship unchanged from that plugin. Graphed's `references/music.md` describes them as original instrumental tracks generated for the skill.
-The skill also expects Graphed's `tesseract-motion` skill to be installed beside it.
+## copy-edit
+MIT License. Merges and adapts:
+- `coreyhaines31/marketingskills` (`copy-editing`, MIT License)
+- `petergyang/no-ai-slop` (MIT License)
+- `blader/humanizer` (MIT License)
+
+## copy-x-growth
+MIT License. Adapted from `sergebulaev/x-skills` (Creative Content Crafts, MIT License).
