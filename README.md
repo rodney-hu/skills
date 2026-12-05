@@ -51,6 +51,7 @@ Some skills read workspace IDs (Notion pages, databases) from a `config.local.md
 ### Build and design
 | Skill | What it does |
 |---|---|
+| [design-skill-packager](skills/design-skill-packager) | Packages a design system from a custom prompt or website URL into portable `SKILL.md` + `DESIGN.md` files (TypeUI / `awesome-design-skills` format) |
 | [design-system-builder](skills/design-system-builder) | Builds a design system from scratch or audits and hardens an existing one |
 | [rodney-post-to-video](skills/rodney-post-to-video) | Turns a post into a beat-synced 1080×1350 motion-graphic video (needs Graphed's `tesseract-motion`) |
 | [idea-to-blueprint](skills/idea-to-blueprint) | Turns a raw idea into an MVP-first project blueprint |
