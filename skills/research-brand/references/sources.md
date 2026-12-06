@@ -2,13 +2,19 @@
 
 How to pull each source. All of them fill the same template: `brand-profile-template.md`.
 
+**Default tool: Firecrawl.** Use `firecrawl_map` to list a site's pages, `firecrawl_scrape` (markdown) to read them, and `firecrawl_search` to find pages and cached snippets. If Firecrawl is not connected, use web search and fetch instead and add `"Firecrawl not available"` to `quality_notes`.
+
+**Budget:** about 8 scrapes and 5 searches. Stop early once Offer, Niche, Voice, and Proof are clear and you have 3 observations.
+
+**Save sources as you go.** Every voice line, proof point, and observation needs its URL.
+
 If a fetch returns thin text (under ~500 words, common on JavaScript-heavy pages), add web search before you give up. If it is still under 200 words, stop with `INSUFFICIENT_DATA`.
 
 ---
 
 ## Website
 
-**Fetch, in order:** home, `/about`, `/services` or `/products` or `/solutions`, `/pricing`, one sales or landing page linked from the main CTA, `/blog` (titles only).
+**Map the site first,** then scrape in order: home, `/about`, `/services` or `/products` or `/solutions`, `/pricing`, one sales or landing page linked from the main CTA, `/blog` (titles only).
 
 | Section | Best place to look |
 |---|---|
@@ -17,6 +23,7 @@ If a fetch returns thin text (under ~500 words, common on JavaScript-heavy pages
 | Niche | "Who we help", "for…" lines, case study industries |
 | Voice | Hero copy, about page, a blog post intro. Skip legal and footer text |
 | Proof | Logo bars, testimonials, case studies, "as seen in" |
+| Observations | Newest blog post or launch, changelog, hiring page, the gap between their promise and their CTA |
 
 **Watch out:** hero copy is often filler ("we help businesses grow"). If that is all there is, take voice lines from the about page or a blog post, and flag `THIN_DATA` if still generic.
 
@@ -41,6 +48,7 @@ Open 1 or 2 video pages from the results. Video descriptions show CTAs and links
 | Niche | Channel bio, who titles speak to ("If you're a…") |
 | Voice | Video titles (copy 3 real ones), description openers |
 | Proof | Subscriber count, named clients, press |
+| Observations | Latest video topics, a series they started, what they sell vs. what they talk about |
 
 **Use the @handle, not the name,** in the header. Many creators share names.
 

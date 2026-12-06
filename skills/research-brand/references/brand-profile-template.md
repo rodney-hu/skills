@@ -85,35 +85,30 @@ Fill every section. If a field does not apply, write `N/A: <reason>`. If you gue
 | **Press or awards** | |
 | **Founder credentials** | Years in market, past roles |
 
-## 5. Gaps
+## 5. Relevance
+
+This section shows we did the work. Each observation must be specific to this brand and have a source.
+
+**What we noticed (3):**
+1. <Specific thing: a line, launch, page, number, or habit> ([source](<url>))
+2. <…> ([source](<url>))
+3. <…> ([source](<url>))
+
+**Where we fit (1 to 3):**
+- <Opening> because <observation or gap it comes from>.
+
+If the user gave no angle, write openings tied to the brand's own goals (e.g. "Their main CTA is a call, but there is no lead magnet to warm cold visitors.").
+
+## 6. Gaps
 
 - **Not found:** <what you looked for and could not see>
 - **Guessed:** <fields you inferred and why>
 - **Weak spots seen:** <e.g. "no testimonials", "offer is unclear above the fold">
 
-## 6. Handoff
+## Handoff file
 
-Short fields for `research-audience` and `gtm-campaign-brief`. Copy from the sections above. Do not add new facts here.
-
-```yaml
-brand_name:
-url:
-one_line:
-core_offer:
-price_signal:
-core_mechanism:        # named method, or "none"
-cta_pattern:           # main CTA + exact wording
-niche:
-who_they_serve:
-positioning:
-brand_voice:           # 1 sentence: dials + archetype
-voice_do: []
-voice_dont: []
-voice_samples: []      # the 3 real lines
-proof_signals: []
-quality:
-```
+Write `<brand-slug>-brand.json` from `output-template.json`. Copy values from the sections above. Do not add new facts there. Keep every key; use `"none found"` or `[]` when empty.
 
 ## Design (optional)
 
-Only when the user asked for the design layer. Paste the short summary from `design-system` (colors, fonts, style words) and link its full output. Otherwise write `Not run.`
+Only when the user asked for the design layer. Paste the short summary from `design-system` (colors, fonts, style words) and link its full output. Firecrawl's `branding` scrape format is a quick way to pull colors and fonts. Otherwise write `Not run.`

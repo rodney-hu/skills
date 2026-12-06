@@ -1,13 +1,13 @@
 ---
 name: gtm-campaign-brief
-description: "Builds a one-page campaign brief for a company (goal, audience, offer, core message, campaign concept, channels, asset list, timeline) from a gtm-brand-intel Brand Profile and a gtm-audience-intel report. Use when planning a campaign for a client or prospect; not for researching the brand (use gtm-brand-intel), the audience (use gtm-audience-intel), or writing the assets (use copy-funnel)."
+description: "Builds a one-page campaign brief for a company (goal, audience, offer, core message, campaign concept, channels, asset list, timeline) from a research-brand Brand Profile and a research-audience report. Use when planning a campaign for a client or prospect; not for researching the brand (use research-brand), the audience (use research-audience), or writing the assets (use copy-funnel)."
 ---
 
 # Campaign Brief
 
 Turns brand intel and audience intel into one campaign brief a team can build from. It plans the campaign. Other skills research the inputs and write the assets.
 
-**Not for:** researching a brand from scratch (use `gtm-brand-intel`), building personas (use `gtm-audience-intel`), writing pages or emails (use `copy-funnel`), cold outreach (use `gtm-cold-email`), pricing the offer (use `copy-offer`).
+**Not for:** researching a brand from scratch (use `research-brand`), building personas (use `research-audience`), writing pages or emails (use `copy-funnel`), cold outreach (use `gtm-cold-email`), pricing the offer (use `copy-offer`).
 
 ## Step 1: Intake
 
@@ -15,8 +15,8 @@ Ask only for what is missing. Never invent facts.
 
 | Input | Source | Required |
 |---|---|---|
-| Brand Profile: offer, niche, voice, proof | `gtm-brand-intel` | Yes |
-| Audience report: ICP, pains/desires/fears, voice of customer, messaging kit, Handoff block | `gtm-audience-intel` | Yes |
+| Brand Profile: offer, niche, voice, proof | `research-brand` | Yes |
+| Audience report: ICP, pains/desires/fears, voice of customer, messaging kit, Handoff block | `research-audience` | Yes |
 | Campaign goal | User: leads, sales, signups, calls, or reactivation | Yes (default: leads) |
 | Constraints | User: budget, timeline, channels on/off, who builds | No |
 | Design system | `design-system` or `design-skill-packager` | No: adds a Visual line |
@@ -28,9 +28,9 @@ Ask only for what is missing. Never invent facts.
 | You have | Do |
 |---|---|
 | Both reports | Go to Step 3 |
-| Only a URL | Run `gtm-brand-intel`, then `gtm-audience-intel`, then Step 3 |
-| Brand Profile only | Run `gtm-audience-intel` on it, then Step 3 |
-| Audience report only | Run `gtm-brand-intel` on the same URL, then Step 3 |
+| Only a URL | Run `research-brand`, then `research-audience`, then Step 3 |
+| Brand Profile only | Run `research-audience` on it, then Step 3 |
+| Audience report only | Run `research-brand` on the same URL, then Step 3 |
 
 ## Step 3: Build the brief
 
@@ -62,4 +62,4 @@ Done when every template section is filled or marked as a gap, every asset has a
 
 ## Pairs with
 
-`gtm-brand-intel` + `gtm-audience-intel` (inputs) · `copy-offer` (shape the offer first) · `copy-funnel` (write the assets) · `design-funnel` (build the pages) · `gtm-cold-email` (pitch it in Prospect mode)
+`research-brand` + `research-audience` (inputs) · `copy-offer` (shape the offer first) · `copy-funnel` (write the assets) · `design-funnel` (build the pages) · `gtm-cold-email` (pitch it in Prospect mode)
