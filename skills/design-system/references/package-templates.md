@@ -1,6 +1,6 @@
-# Design Skill Packager — Canonical Templates
+# Package templates
 
-Use these exact schemas when generating `<slug>/SKILL.md` and `<slug>/DESIGN.md` so outputs stay 100% compatible with the `bergside/awesome-design-skills` / TypeUI registry format.
+Fill both templates for stop 2. Keep the headings and front matter keys exactly as they are, so the output stays compatible with the TypeUI / `bergside/awesome-design-skills` registry format. Every value in `SKILL.md` must match `DESIGN.md`, which is the source of truth.
 
 ---
 
