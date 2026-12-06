@@ -48,7 +48,7 @@ small account; add value or skip it.
    their prior tweet if they are already in the thread.
 3. **Decide reply vs quote tweet** using the table above. Recommend one, but let
    the user override.
-4. **Draft 1-3 variants** using `references/reply-templates.md`. If the
+4. **Draft 1-3 variants** using `references/x-growth/reply-templates.md`. If the
    counterpart asked a question, answer it plainly with one real detail. If they
    pushed back, concede then sharpen.
 5. **Humanizer pass.** Scrub 2026 AI vocab by density, cap em dashes (at
@@ -68,7 +68,7 @@ parent-comment URN to compute. A reply is simply a tweet you post while replying
 to the target tweet. This skill therefore does not walk any comment tree; it
 just drafts the text and hands it back for you to post in-reply.
 
-## Templates (`references/reply-templates.md`)
+## Templates (`references/x-growth/reply-templates.md`)
 
 - **R1 Answer-Their-Question** - they asked, you answer plainly plus one real detail
 - **R2 Concede-Then-Sharpen** - "fair, and the part I would push on is Y"
@@ -103,7 +103,7 @@ Skill-specific rules:
 ## Files
 
 - `SKILL.md` - this file
-- `references/reply-templates.md` - 5 reply/quote templates with examples
+- `references/x-growth/reply-templates.md` - 5 reply/quote templates with examples
 
 
 ## Related skills

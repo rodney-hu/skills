@@ -1,6 +1,6 @@
 # Agent Skills (`rodney-hu/skills`)
 
-16 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
+17 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
 *(Personal & private skills, including spec-demo, live separately in `my-skills/` of the private `rodney-hu/foundations` repo. Install them the same way with that repo's link script.)*
 
@@ -31,12 +31,15 @@
 | [gtm-clay-challenge](skills/gtm-clay-challenge) | Generates Clay Cup-style practice briefs with rubrics or timed 30-question data drills | Clay practice, drills, hints | Real prospecting |
 
 ### Copy & Offers (`copy-*`)
+Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`, or `gtm-cold-email` (the asset) → `copy-hypnotic` (persuasion layer) → `copy-edit` (final polish).
+
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
 | [copy-hypnotic](skills/copy-hypnotic) | Writes persuasive copy using presuppositions, pacing and leading, embedded commands, and open loops | Writing persuasive sales pages, VSLs, emails | Tightening or auditing existing copy (use copy-edit) |
 | [copy-offer](skills/copy-offer) | Builds a productized service offer: V5 offer script, package naming, two-tier pricing, anchoring, and objection handling | Pricing or packaging a service offer | Writing the landing page itself |
 | [copy-edit](skills/copy-edit) | Runs Seven Sweeps editing, Expert Panel scoring, content refreshes, and anti-AI slop detection/humanizing | Editing, de-AI-ing, or auditing any copy, including landing page copy audits | Writing new copy from scratch |
-| [copy-x-growth](skills/copy-x-growth) | X (Twitter) growth workflows: strategic replies/quote tweets, cross-platform repurposing, viral hook teardowns, and profile audits | X replies, hooks, repurposing, profile audits | Long-form copy |
+| [copy-funnel](skills/copy-funnel) | Writes owned-funnel copy: lead magnet offers, 5-day email courses, opt-in/bridge/thank-you/sales pages, and welcome, abandoned cart, book-a-call, pre-launch, launch, broadcast, and nurture emails | Building a funnel, lead magnet, email course, or lifecycle/launch emails | Cold outreach (use gtm-cold-email) |
+| [copy-social](skills/copy-social) | Writes LinkedIn and X hooks, short and long posts, threads, replies, repurposing, hook teardowns, profile audits, 4-week content calendars, and content interview questions | Any social post, hook, thread, reply, or content plan | Emails and pages (use copy-funnel) |
 
 ### Design & Funnels (`design-*`)
 | Skill | What it does | Use when | Not for |

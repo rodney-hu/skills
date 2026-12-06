@@ -19,7 +19,7 @@ Not for a blank-page draft and not for reviewing an already-X draft (use `copy-e
 1. **Take the source.** Any format: a post, a paragraph, a script, a caption, a transcript, a bullet list, a link to read. Ask for the source and the goal (replies / reposts / likes / bookmarks) if not given.
 2. **Extract the spine.** Strip the source platform's shell and pull out the one claim, the one story, or the one number worth keeping. Most repurposing fails because it keeps the words instead of the point.
 3. **Choose the container.** One claim or number -> single tweet. A teach or a build -> multi-tweet thread. A LinkedIn carousel or a listicle -> a thread, one slide per tweet, hook rebuilt. A long video -> a thread that delivers the payoff, not a summary.
-4. **Re-hook for X.** X has no "see more" fold: line one must land the whole punch. The source's hook almost never survives; write a new first line using a 2026 X formula (see `references/hook-formulas.md`), picked by the goal.
+4. **Re-hook for X.** X has no "see more" fold: line one must land the whole punch. The source's hook almost never survives; write a new first line using a 2026 X formula (see `references/x-growth/hook-formulas.md`), picked by the goal.
 5. **Refit the format.** 280 chars on a standard account (emoji count as 2). One idea per tweet, line breaks as beats. Cut the source's connective tissue; X rewards compression.
 6. **Strip off-platform artifacts.** Remove "link in bio", "smash subscribe", "read more below", hashtag walls, @-handles that only exist elsewhere, and any "as I wrote on LinkedIn" throat-clearing. A repurposed post should not admit it was repurposed.
 7. **Humanizer pass.** Run the scrub: 2026 AI vocab by density, em dashes above the cap (at most one per tweet, never swapped for a period), stacked rule-of-three triads, generic openers and reveal bridges. Leave a single tweet's rhythm alone; on a thread never insert a punch tweet for variance. Keep the user's real numbers and named entities from the source. Canonical rules: `copy-edit` (Mode D anti-slop).
@@ -58,8 +58,8 @@ Skill-specific rules:
 
 ## Resources
 
-- `references/hook-formulas.md` - the 11 X formula skeletons to re-hook with
-- `references/algorithm-heuristics.md` - 2026 X ranking rules (length, timing, signals)
+- `references/x-growth/hook-formulas.md` - the 11 X formula skeletons to re-hook with
+- `references/x-growth/algorithm-heuristics.md` - 2026 X ranking rules (length, timing, signals)
 
 ## Related skills
 
