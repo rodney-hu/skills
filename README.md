@@ -1,6 +1,6 @@
 # Agent Skills (`rodney-hu/skills`)
 
-18 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
+17 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
 *(Personal & private skills, including spec-demo, live separately in `my-skills/` of the private `rodney-hu/foundations` repo. Install them the same way with that repo's link script.)*
 
@@ -47,8 +47,7 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
 | [design-funnel](skills/design-funnel) | Builds a deployable React JSX or HTML multi-step funnel prototype or brand-matched offer landing page (challenge, course, sprint, bootcamp, workshop) | Building a funnel or offer landing page prototype | Auditing an existing page (pair copy-edit with design-system's audit checklist) |
-| [design-system](skills/design-system) | Builds a reusable design system from scratch, or audits and hardens an existing one with automated token guards | Building tokens or components, or auditing visual consistency | One-off page builds |
-| [design-skill-packager](skills/design-skill-packager) | Packages any design system from a custom prompt or website URL into portable `SKILL.md` + `DESIGN.md` files (TypeUI / `awesome-design-skills` format) | Turning a site or design system into a portable design skill | Building pages |
+| [design-system](skills/design-system) | Pulls a design system from a website (Firecrawl) or a brief, packages it as portable `SKILL.md` + `DESIGN.md` files, and optionally ships it as code (tokens CSS, Tailwind preset, guard script); also audits an existing system | A design system, style guide, tokens, a site's colors and fonts, a design skill, or hardening a component library | Building pages (use design-funnel) |
 
 ### Build & QA (`build-*`)
 | Skill | What it does | Use when | Not for |

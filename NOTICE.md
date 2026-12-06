@@ -15,3 +15,6 @@ MIT License. The `references/x-growth/` files are adapted from `sergebulaev/x-sk
 MIT License. Condenses rules from:
 - `hardikpandya/stop-slop` (MIT License)
 - `blader/humanizer` (MIT License)
+
+## design-system
+MIT License. The `SKILL.md` + `DESIGN.md` package format in `references/package-templates.md` follows `bergside/awesome-design-skills` (TypeUI, MIT License).
