@@ -33,7 +33,7 @@ Pick the checks a task needs and copy them into the contract with an ID. Each is
 | B3 | Happy path works end to end with a real submit and the real result | command or test output showing the stored/returned result |
 | B4 | Edge cases handled: empty input, bad input, double submit, timeout | one test or scripted call per case |
 | B5 | No secrets in source; inputs validated at the boundary | grep for key patterns + reviewer |
-| B6 | `build-qa-audit`: no CRITICAL or ALERT findings | reviewer's audit report |
+| B6 | No hardcoded secrets, silent error swallowing, or silent data loss in changed files | reviewer's findings |
 | B7 | Only files in scope changed | `scope_check.py` output |
 
 ## Product (P)

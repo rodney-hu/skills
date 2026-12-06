@@ -1,6 +1,6 @@
 # Agent Skills (`rodney-hu/skills`)
 
-16 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
+13 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
 *(Personal & private skills, including spec-demo, live separately in `my-skills/` of the private `rodney-hu/foundations` repo. Install them the same way with that repo's link script.)*
 
@@ -27,7 +27,6 @@
 |---|---|---|---|
 | [research-brand](skills/research-brand) | Researches a brand with Firecrawl and writes a Brand Profile (offer, niche, voice, proof, relevance) plus a JSON handoff, from a website, YouTube, LinkedIn, or other public profile | Researching a brand before outreach, copy, or a campaign brief | Audience personas or messaging (use research-audience); visual style (use design-system) |
 | [research-audience](skills/research-audience) | Researches a brand's audience with Firecrawl (site, reviews, testimonials, communities) and outputs one JSON file: B2B or B2C ICP, pains with cost of inaction, real quotes, and core messaging elements | Audience research or messaging inputs for a brand; run after research-brand | Researching the brand itself (research-brand); finished emails, pages, posts (copy-funnel, copy-social) |
-| [gtm-youtube-scout](skills/gtm-youtube-scout) | Finds and qualifies YouTube channels (10K–50K subs, long-form ≥7m) with real audiences and no conversion funnel | Finding YouTube creators to pitch | Researching one known company |
 | [gtm-campaign-brief](skills/gtm-campaign-brief) | Builds a one-page campaign brief (goal, audience, offer, core message, concept, channels, asset list, timeline) from research-brand and research-audience outputs, with a funnel gap check and JSON handoff | Planning a campaign for a client or prospect; run after research-brand and research-audience | Writing the assets (use copy-funnel) or cold outreach (use gtm-cold-email) |
 | [gtm-cold-email](skills/gtm-cold-email) | Writes short, deliverability-safe cold outreach emails (gap pitch, no-pitch validation, same-thread follow-ups) | Before drafting any cold email or follow-up | Newsletters or warm emails |
 | [gtm-clay-challenge](skills/gtm-clay-challenge) | Generates Clay Cup-style practice briefs with rubrics or timed 30-question data drills; Clay by default, any GTM tool works | Clay or GTM practice, drills, hints | Real prospecting |
@@ -53,8 +52,6 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 |---|---|---|---|
 | [build-blueprint](skills/build-blueprint) | Turns a raw idea into an MVP-first PRD or Blueprint Document with a 3B execution plan | A raw idea that needs a PRD or MVP plan | Specs with pass/fail checks (use build-eval-loop) |
 | [build-eval-loop](skills/build-eval-loop) | Turns a rough ask into a goal contract (Spec Mode) and iterates builds against pass/fail checks with a read-only reviewer and score ratchet | Spec-driven builds iterated against checks | Early ideation |
-| [build-n8n](skills/build-n8n) | Plans, builds, debugs, and reviews n8n workflows using deterministic, modular, schema-first principles | Designing, fixing, or reviewing n8n workflows | Non-n8n pipelines (use build-qa-audit) |
-| [build-qa-audit](skills/build-qa-audit) | Audits workflows, services, and pipelines (n8n, Next.js, Supabase, scrapers) for reliability, data integrity, and security | Stress-testing pipelines and services for reliability and security | Copy or design audits |
 
 ## Repo layout
 
