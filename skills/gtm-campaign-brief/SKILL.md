@@ -1,6 +1,6 @@
 ---
 name: gtm-campaign-brief
-description: "Builds a one-page campaign brief for a company (goal, audience, offer, core message, campaign concept, channels, asset list, timeline) from a research-brand Brand Profile and a research-audience report. Use when planning a campaign for a client or prospect; not for researching the brand (use research-brand), the audience (use research-audience), or writing the assets (use copy-funnel)."
+description: "Builds a one-page campaign brief for a company (goal, audience, offer, core message, campaign concept, channels, asset list, timeline) from a research-brand Brand Profile and a research-audience JSON file. Use when planning a campaign for a client or prospect; not for researching the brand (use research-brand), the audience (use research-audience), or writing the assets (use copy-funnel)."
 ---
 
 # Campaign Brief
@@ -16,7 +16,7 @@ Ask only for what is missing. Never invent facts.
 | Input | Source | Required |
 |---|---|---|
 | Brand Profile: offer, niche, voice, proof | `research-brand` | Yes |
-| Audience report: ICP, pains/desires/fears, voice of customer, messaging kit, Handoff block | `research-audience` | Yes |
+| Audience JSON (`<brand>-audience.json`): ICP, pains with cost of inaction, desires/fears, voice of customer, messaging | `research-audience` | Yes |
 | Campaign goal | User: leads, sales, signups, calls, or reactivation | Yes (default: leads) |
 | Constraints | User: budget, timeline, channels on/off, who builds | No |
 | Design system | `design-system` or `design-skill-packager` | No: adds a Visual line |
@@ -27,10 +27,10 @@ Ask only for what is missing. Never invent facts.
 
 | You have | Do |
 |---|---|
-| Both reports | Go to Step 3 |
+| Brand Profile + audience JSON | Go to Step 3 |
 | Only a URL | Run `research-brand`, then `research-audience`, then Step 3 |
 | Brand Profile only | Run `research-audience` on it, then Step 3 |
-| Audience report only | Run `research-brand` on the same URL, then Step 3 |
+| Audience JSON only | Run `research-brand` on the same URL, then Step 3 |
 
 ## Step 3: Build the brief
 
@@ -50,7 +50,7 @@ Ask only for what is missing. Never invent facts.
 4. **Label every inference.** Anything not in the inputs is marked `INFERRED`.
 5. **Competitor slot stays honest.** With no competitor intel, write `Competitor angle: not researched` and list what to check later. Never invent competitors.
 6. **Plan, don't write.** Name the assets and their job. Leave the copy to the skills listed.
-7. **One page.** The brief fits on one screen. Detail lives in the JSON and the source reports.
+7. **One page.** The brief fits on one screen. Detail lives in the JSON and the source files.
 
 ## Output
 
