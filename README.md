@@ -51,8 +51,8 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 ### Build & QA (`build-*`)
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
-| [build-blueprint](skills/build-blueprint) | Turns a raw idea into one project source of truth: a `<slug>-blueprint.md` with fixed tracker keys, an MVP brief, a phase-tagged checklist with Done-when conditions, decisions, and research links; agent-readable and pastes into Notion | Starting a build project from a raw idea | Build contracts with pass/fail checks (use build-eval-loop); campaign plans (use gtm-campaign-brief) |
-| [build-eval-loop](skills/build-eval-loop) | Turns a rough ask into a goal contract (Spec Mode) and iterates builds against pass/fail checks with a read-only reviewer and score ratchet | Spec-driven builds iterated against checks | Early ideation |
+| [build-blueprint](skills/build-blueprint) | Turns a raw idea into one project source of truth: a `<slug>-blueprint.md` with fixed tracker keys, an MVP brief, a phase-tagged checklist with Done-when conditions, decisions, and research links; agent-readable and pastes into Notion | Starting a build project from a raw idea | Grading outputs or eval-driven builds (use build-eval); campaign plans (use gtm-campaign-brief) |
+| [build-eval](skills/build-eval) | The feedback layer of a build: grades an output at a milestone against core, category (copy, design, code), and project checks, reads blueprint acceptance criteria, ticks or blocks the blueprint task, and can run a build-and-fix loop for code | Checking an output at a milestone, or an eval-driven code build | Planning a project (use build-blueprint); editing copy (use copy-edit) |
 
 ## Repo layout
 

@@ -1,0 +1,13 @@
+[
+  {
+    "version": 1,
+    "date": "2026-12-06",
+    "task": "invoice-chaser-bot-blueprint.md D1",
+    "goal": "Overdue check flags exactly the 7-day test row",
+    "mode": "Loop",
+    "rounds": 2,
+    "passed": ["K1", "K2", "K3", "T-D1", "A-1.1", "B1", "B7"],
+    "failed": ["B4"],
+    "artifact": "commit abc1234"
+  }
+]
