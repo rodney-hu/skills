@@ -51,7 +51,7 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 ### Build & QA (`build-*`)
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
-| [build-blueprint](skills/build-blueprint) | Turns a raw idea into an MVP-first PRD or Blueprint Document with a 3B execution plan | A raw idea that needs a PRD or MVP plan | Specs with pass/fail checks (use build-eval-loop) |
+| [build-blueprint](skills/build-blueprint) | Turns a raw idea into one project source of truth: a `<slug>-blueprint.md` with fixed tracker keys, an MVP brief, a phase-tagged checklist with Done-when conditions, decisions, and research links; agent-readable and pastes into Notion | Starting a build project from a raw idea | Build contracts with pass/fail checks (use build-eval-loop); campaign plans (use gtm-campaign-brief) |
 | [build-eval-loop](skills/build-eval-loop) | Turns a rough ask into a goal contract (Spec Mode) and iterates builds against pass/fail checks with a read-only reviewer and score ratchet | Spec-driven builds iterated against checks | Early ideation |
 
 ## Repo layout

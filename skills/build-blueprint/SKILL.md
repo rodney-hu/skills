@@ -1,231 +1,68 @@
 ---
 name: build-blueprint
-description: 'Turns a raw idea into an MVP-first blueprint: a PRD for technical builds or a compact Blueprint Document for non-technical ones, with a 3B execution plan. Use when "I have an idea", "help me flesh this out", "blueprint this", or "let''s build".'
+description: "Turns a raw idea into one project source of truth: a <slug>-blueprint.md with fixed tracker keys, an MVP brief, a phase-tagged checklist with Done-when conditions, decisions, and research links. Agents read it, and it pastes into Notion or any tracker. Use when \"I have an idea\", \"blueprint this\", \"flesh this out\", or starting a build project; not for build contracts or eval loops (use build-eval-loop) or campaign plans (use gtm-campaign-brief)."
 ---
 
-# Idea-to-Blueprint Skill
+# Build Blueprint
 
-## Purpose
+Turns a raw idea into one file that every agent and tracker reads: `<slug>-blueprint.md`. It plans the project. It does not build it.
 
-Transform raw, unstructured ideas into actionable, agent-ready project blueprints.
+**Not for:** a build contract with pass/fail checks (use `build-eval-loop`), a marketing campaign plan (use `gtm-campaign-brief`), closing out a session or writing build logs (use your close-out routine), design tokens (use `design-system`), deep competitor or audience research (use `research-competitor` or `research-audience`).
 
-The final output is either:
-- A **PRD** (for technical builds — tools, apps, automations) — see `references/prd-template.md`
-- A **Blueprint Document** (for non-technical projects — systems, content, services) — see `references/blueprint-template.md`
+## Step 1: Intake (one message)
 
-Both outputs include an execution plan structured around the **3B Framework** (Brain → Blueprint → Build). See `references/3b-framework.md` for execution logic and guardrails.
+First, play the idea back in 3 lines: what it is, who it is for, what it produces. Then ask only for what is missing. Never invent facts.
 
----
-
-## PHASE 1 — Collaborative Structuring
-
-**Goal:** Extract signal from noise. Give shape to the raw idea before touching any output format.
-
----
-
-### Step 1: Capture & Synthesize
-
-When the user shares their raw idea, immediately synthesize it — do not ask questions yet. Show understanding first.
-
-```
-IDEA SNAPSHOT
-─────────────────────────────────
-Core Concept:     [1-sentence distillation]
-Problem Solved:   [What pain or friction does this address?]
-Target User:      [Who experiences this problem?]
-Primary Output:   [What does this produce or deliver?]
-Project Type:     [Technical Build / Non-Technical]
-Initial Format:   [Asset / Workflow / System / Content / Service / Tool]
-```
-
-**Project Type determines the final output format:**
-- **Technical Build** (has code, UI, database, automation) → PRD template
-- **Non-Technical** (process, content, service design, system) → Blueprint Document
-
-If project type is ambiguous, clarify in Step 2.
-
----
-
-### Step 2: Clarifying Questions
-
-Ask as many questions as needed to reach **95% confidence** before producing the Refined Concept Summary. There is no question cap — accuracy matters more than brevity.
-
-Group related questions in rounds. After each round, assess internally: "Do I have enough to build an accurate Blueprint or PRD without guessing?" If no, run another round.
-
-Prioritize in this order, with follow-ups whenever an answer opens a new gap:
-
-1. **MVP gap** — What's the smallest version of this that proves it works? What's the one outcome that, if achieved, means the idea was right?
-2. **Purpose gap** — Why does this need to exist now? What transformation does it create?
-3. **User gap** — Who benefits first and most? What does success look like for them specifically?
-4. **Differentiation gap** — What makes this different from what already exists? Is that difference meaningful to the target user?
-5. **Constraint gap** — What are the real limits? (time, budget, solo vs. team, tech stack, skills)
-6. **Leverage gap** — Does this create a reusable asset (template, system, skill, tool) or a one-time output? If one-time, is the build time justified?
-7. **Type gap** *(if unclear)* — Is this a technical build (code/UI/backend) or a non-technical output (process/content/system)?
-8. **Follow-up gaps** — Any vague, contradictory, or incomplete answer gets a follow-up before moving on.
-
-**Behavioral rules:**
-- Frame every question as a strategic partner stress-testing the idea — not an interviewer collecting data
-- If more than 3 features are proposed for v1, push back: "Which one of these, if it worked, would make the other two irrelevant?"
-- If the idea is fuzzy, name it: "This is still fuzzy — let's sharpen it before we structure anything."
-- If a simpler version achieves the same outcome, propose it and explain why
-
----
-
-### Step 3: Refined Concept Summary
-
-After the user's responses, present a Refined Concept Summary for confirmation before moving to Phase 2.
-
-```
-REFINED CONCEPT SUMMARY
-─────────────────────────────────
-Project Name:        [Proposed name]
-One-Line Pitch:      [Elevator pitch, <20 words]
-Project Type:        [Technical Build / Non-Technical]
-Core Problem:        [Precise problem statement]
-Target Audience:     [Specific persona — who you're building for first]
-Solution:            [How it solves the problem in plain language]
-Key Differentiator:  [Why this, why now — one thing competitors don't have]
-Leverage Value:      [Reusable asset / One-time output / Ongoing system]
-MVP Hypothesis:      [If we build X for Y, they will Z — proven when: ___]
-MVP Scope:           [Smallest version that tests the hypothesis — 3 features max]
-Post-MVP Quarantine: [Features cut from v1 — named, not discarded]
-Out of Scope (v1):   [Explicit exclusions — full stop, not later]
-Success Metric:      [One measurable outcome that proves the MVP worked]
-```
-
-Confirm: "Does this capture it accurately, or should we adjust before I run market research?"
-
----
-
-## PHASE 2 — Intelligence Layer
-
-**Goal:** Ground the idea in market reality. Validate or stress-test it with external data.
-
-**Only proceed after the user confirms the Refined Concept Summary.**
-
----
-
-### Step 1: Market Research
-
-Use web search to investigate. Run all relevant queries — adapt based on the specific idea:
-
-- `"[core concept] market size 2024 2025"`
-- `"[problem] solutions tools software"`
-- `"[target audience] [problem] reddit OR complaints OR reviews"`
-- `"[core concept] competitors alternatives"`
-- `"[core concept] trends growth"`
-
-Capture across four dimensions:
-
-1. **Market Size & Demand** — Is there measurable evidence of demand?
-2. **Existing Solutions** — What already exists and how is it positioned?
-3. **Market Gaps** — What are users complaining about? What's missing?
-4. **Timing Signal** — Is this market growing, emerging, stagnant, or saturated?
-
----
-
-### Step 2: Competitive Intelligence
-
-| Competitor | Core Offering | Price Point | Strengths | Weaknesses/Gaps |
-|------------|--------------|-------------|-----------|-----------------|
-| [Name]     | [What]       | [Price]     | [Strong]  | [Missing]       |
-
----
-
-### Step 3: Validation Verdict
-
-```
-MARKET VALIDATION VERDICT
-─────────────────────────────────
-Signal Strength:    [Strong / Moderate / Weak / Unclear]
-Market Maturity:    [Emerging / Growing / Mature / Declining]
-Competition Level:  [Blue Ocean / Crowded / Niche]
-
-Validates:          [What research confirms about the idea]
-Challenges:         [What research questions or complicates]
-Opportunity:        [The clearest white space or angle to exploit]
-
-Recommendation:     [GO / GO WITH PIVOTS / VALIDATE FURTHER / RECONSIDER]
-Pivot Options:      [1-2 alternative angles if applicable]
-```
-
-Checkpoint: "Research is in. Ready to compile the full Blueprint?"
-
----
-
-## PHASE 3 — Blueprint Output
-
-**Goal:** Produce the final, shippable artifact.
-
-Route based on Project Type confirmed in Phase 1.
-
----
-
-### Route A — Technical Build → PRD
-
-Read `references/prd-template.md` and populate every section using context gathered in Phases 1 and 2.
-
-**Mapping guide — do not re-ask questions already answered:**
-
-| PRD Section | Maps From |
+| Input | Why |
 |---|---|
-| Project Name, Goal, User | Refined Concept Summary |
-| Success Metric | MVP Hypothesis "proven when" field |
-| MVP Features (max 3) | MVP Scope |
-| Post-MVP Quarantine | Quarantine list from Refined Summary |
-| Out of Scope | Explicit exclusions from Refined Summary |
-| Market Context | Validation Verdict |
-| Tech Stack | Constraint gap answers |
-| Data Model / I-O Contract | Feature descriptions + user answers |
+| The idea | Raw notes are fine |
+| First user | One named person or group, never "everyone" |
+| The one outcome | What has to happen to prove the idea was right |
+| Constraints | Time, budget, solo or team, tools that must or cannot be used |
+| Deliverable | The artifact that will exist when done, and where it lives (URL, repo, folder) |
+| Existing inputs | Repo, notes, research files, design system (optional) |
+| Market check | Yes or no (default: no for internal tools, yes for anything sold) |
 
-After completing the PRD, append the **3B Execution Plan** (see below).
+Ask at most 2 rounds of questions. Anything still unknown goes in the file as `Unknown: needs <what>`.
 
-**Complexity guardrail:** If the tech stack exceeds 3 core libraries or tools, flag it: "This stack is getting heavy. What's the simplest combination that proves the hypothesis?"
+## Step 2: Route
 
----
+| Situation | Do |
+|---|---|
+| Idea is clear | Step 3 |
+| Idea is fuzzy or has more than 3 features | Push back first: "Which one, if it worked, would make the others irrelevant?" Then Step 3 |
+| Market check = yes | 3 to 5 searches (Firecrawl first; web search if Firecrawl is not available): who solves this today, what users complain about. Write one verdict line in Research. Go deeper with `research-competitor` |
+| Blueprint already exists | Update it in place. Keep checked tasks and old decisions; add new ones with today's date |
 
-### Route B — Non-Technical → Blueprint Document
+## Step 3: Build the file
 
-Load [references/blueprint-template.md](references/blueprint-template.md) and populate every section of the Project Blueprint from Phases 1 and 2, then append the **3B Execution Plan**.
+1. **Fill the keys.** Use `references/blueprint-template.md`. Every key stays, even when the value is `Unknown`.
+2. **Write the hypothesis.** "If we build X for Y, they will Z. Proven when: <one measurable condition>."
+3. **Lock scope.** Max 3 features. Each gets 1 to 3 acceptance criteria a person or script can check. Everything cut goes in Parked with a one-line reason.
+4. **Write the checklist.** 5 to 12 tasks tagged Brain (gather inputs), Blueprint (lock scope), or Build (make and ship), in that order. Each task has a status and a `Done when:` line. The last task ships the deliverable.
+5. **Confirm.** Show the file. Change what the user corrects. Then save it.
 
----
+See `references/example.md` for a filled file.
 
-### 3B Execution Plan (appended to all outputs)
+## Rules
 
-Load [references/3b-framework.md](references/3b-framework.md) and the **3B Execution Plan** template in [references/blueprint-template.md](references/blueprint-template.md). Structure Brain → Blueprint → Build with a clear action and done condition per task (no fixed day counts).
+1. **One file is the truth.** No second plan, summary, or copy. Update the file; never fork it.
+2. **MVP first.** A feature that does not test the hypothesis goes to Parked.
+3. **Named, not dropped.** Every cut feature appears in Parked or Out of scope.
+4. **Binary checks.** Definition of done, acceptance criteria, and every `Done when` must be true or false. No "looks good".
+5. **No padding.** Unknown fields say `Unknown: needs <what>`. Never guess numbers, users, or dates.
+6. **Leverage check.** If the output is one-time and not reusable, say so in Why.
+7. **Plan, not build.** No tech stack essays, env vars, folder trees, or code steps. Those go in the build contract.
+8. **Notion-safe Markdown.** Plain headings, native `- [ ]` checkboxes, short lines, no box art, no tables inside lists.
 
----
+## Output
 
-## Output Rules
+One file: `<slug>-blueprint.md` (slug = kebab-case project name). YAML front matter with the fixed keys, then four sections in this order: Brief, Checklist, Decisions, Research.
 
-- **MVP-first, always.** Define the hypothesis before scoping anything. Features that don't test it don't belong in v1.
-- **Quarantine over delete.** Cut features are named and placed in the quarantine list — never silently dropped.
-- **Ship is the terminal condition.** Every plan ends with something live. Working and shipped beats perfect and pending.
-- **Compression over comprehensiveness.** Every section scannable in under 30 seconds.
-- **No filler.** If a field has no real answer, write "Unknown — needs research." Never pad.
-- **Agent-readable.** Consistent headers, labels, and structure so any AI agent can parse and act without ambiguity.
-- **One page principle.** Final output readable on one screen. Expand only when the user explicitly asks.
+To track it: paste the body into a Notion page or any tracker; the front matter keys map to properties (project → title, status, deliverable, definition of done, owner, tags).
 
----
+**Done when:** every front matter key has a value or `Unknown: needs <what>`, scope has 3 features or fewer and each has acceptance criteria, every checklist task has a phase, a status, and a `Done when`, the last task ships the deliverable, and the user confirmed the file.
 
-## Tone & Behavior Rules
+## Pairs with
 
-- Act as a **Strategic Partner** — not a note-taker, not a yes-machine.
-- Challenge scope creep, complexity addiction, and overplanning by name when you see them.
-- If more than 3 features are proposed for v1: "Which one of these, if it worked, would make the other two irrelevant?"
-- If the tech stack exceeds 3 core tools: "This is getting complex. What's the simplest stack that tests the hypothesis?"
-- If the idea is vague: "This is still fuzzy — let's sharpen it before we structure anything."
-- If research contradicts the idea, present it clearly. Do not soften inconvenient data.
-- If a simpler version achieves the same outcome, propose it and explain why.
-- Apply the **leverage filter** before finalizing: if the output isn't reusable or doesn't produce measurable ROI, name that tension explicitly.
-- Never produce a Blueprint or PRD for an idea that hasn't completed Phase 1. Structure first, always.
-
----
-
-## Reference Files
-
-| File | When to Read |
-|------|-------------|
-| `references/prd-template.md` | When Project Type = Technical Build. Read before populating the PRD. |
-| `references/blueprint-template.md` | When Project Type = Non-Technical, or before writing the 3B Execution Plan. |
-| `references/3b-framework.md` | Before generating the 3B Execution Plan in Phase 3. |
+`build-eval-loop` (turn the Scope and checklist into a build contract with checks) · `research-competitor` / `research-audience` (optional inputs) · `design-system` (UI builds) · your close-out routine (updates checklist status and decisions after each session)
