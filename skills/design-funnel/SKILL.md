@@ -7,7 +7,7 @@ description: "Builds a working React JSX or HTML funnel prototype or offer landi
 
 Builds the funnel. It does not write the copy. Copy in (or mock text), style in, one working `.jsx` or `.html` file out. All words live in one `CONTENT` object at the top, so swapping copy is a one-block edit.
 
-**Not for:** writing headlines, emails, or page copy (use `copy-funnel`), making or auditing a design system (use `design-system`), packaging a look as a skill (use `design-skill-packager`), planning the campaign (use `gtm-campaign-brief`).
+**Not for:** writing headlines, emails, or page copy (use `copy-funnel`), making, auditing, or packaging a design system (use `design-system`), planning the campaign (use `gtm-campaign-brief`).
 
 ## Step 1: Intake (one message)
 
@@ -73,4 +73,4 @@ Done when: the file runs with no errors, every visible word is in `CONTENT`, giv
 
 ## Pairs with
 
-`copy-funnel` (writes the copy first) · `gtm-campaign-brief` (plan and asset list) · `design-system` or `design-skill-packager` (style input) · `copy-edit` (polish copy before the build)
+`copy-funnel` (writes the copy first) · `gtm-campaign-brief` (plan and asset list) · `design-system` (style input: DESIGN.md or tokens CSS) · `copy-edit` (polish copy before the build)

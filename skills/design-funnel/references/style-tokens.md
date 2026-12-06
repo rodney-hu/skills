@@ -10,7 +10,7 @@ Turn whatever style input you have into the same small token set, then build wit
 
 | Input | How to read it |
 |---|---|
-| Design system (`design-system` tokens CSS / Tailwind preset, or a `design-skill-packager` DESIGN.md) | Use its tokens as is. Map names onto the set above. Do not add colors it lacks |
+| Design system (`design-system` DESIGN.md, tokens CSS, or Tailwind preset) | Use its tokens as is. Map names onto the set above. Do not add colors it lacks |
 | Inspiration URL | `firecrawl_scrape` with `branding` and `screenshot` formats. Fallback: WebFetch the page and read CSS colors and fonts, or ask for a screenshot |
 | Screenshot | Read colors, type style, spacing, and corner shape by eye. Name the hexes you pick |
 | Plain description ("warm, calm, light, serif headlines") | Pick tokens that match. State your picks in the handoff |
