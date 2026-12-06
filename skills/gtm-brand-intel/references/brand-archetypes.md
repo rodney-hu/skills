@@ -1,6 +1,6 @@
-# Brand Archetypes — Asset A (Creator Side)
+# Brand Archetypes
 
-*How the creator positions themselves in the market. Match 3+ signals before assigning.*
+*How the brand positions itself in its market. Works for companies and creators. Match 3+ signals before assigning.*
 
 ---
 
@@ -64,6 +64,6 @@
 
 1. Match 3+ signals to a single archetype
 2. If split: name primary × secondary (e.g. "Builder × Challenger")
-3. Always include one sentence of reasoning in Asset A
+3. Always add one sentence on why, in the Voice section
 
 > Example: *"Brand Archetype: The Builder × The Challenger. Documents real builds with real metrics (Builder) while consistently pushing against guru-style advice in their niche (Challenger)."*

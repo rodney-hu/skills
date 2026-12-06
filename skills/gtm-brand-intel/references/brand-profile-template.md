@@ -1,173 +1,119 @@
-# Brand Profile — Unified Output Template
+# Brand Profile Template
 
-> *This template is populated by all three extraction paths (website / YouTube / LinkedIn). Source-specific fields are noted. Mark inapplicable fields as `N/A — [reason]`.*
+Fill every section. If a field does not apply, write `N/A: <reason>`. If you guessed, add `(inferred)`.
 
 ---
 
-## Header
-
 ```
-# [Brand Name] — Brand Profile
+# <Brand Name> Brand Profile
 
-> Source: [url]
-> Type: website | youtube | linkedin
+> Source: <url> · Type: website | youtube | linkedin | other
 > Quality: PASS | THIN_DATA
-> Inferred fields: [comma-separated list]
-> Generated: [date]
+> Inferred fields: <list, or "none">
+> Date: <YYYY-MM-DD>
+
+**In one line:** <What they do, for whom, in plain words.>
 ```
 
 ---
 
-## 1. 🪪 Brand Identity
+## 1. Offer
 
-| Field | Detail | Source signal |
+| Field | Detail |
+|---|---|
+| **Core offer** | What they sell, teach, or promote, in 1 to 2 sentences |
+| **Offer type** | Product / service / course / community / coaching / software / other |
+| **Promise** | The result they say the buyer gets |
+| **Price signal** | Exact price, range, tier names, or `not stated` |
+| **Named method** | Their branded system or framework. Mark `(stated)`, `(inferred)`, or `(none)` |
+| **Method steps** | 2 to 5 steps if the method has them, else `N/A` |
+| **Main CTA** | The one action they push most: book, buy, apply, subscribe, download |
+| **CTA wording** | Their exact button or link text |
+| **Friction** | Low (free, instant) / Medium (paid, low price) / High (call, application) |
+| **Other ways in** | Lead magnets, free trials, newsletter, webinars |
+
+## 2. Niche
+
+| Field | Detail |
+|---|---|
+| **Market** | Specific category, e.g. "B2B SaaS positioning for technical founders" |
+| **Who they serve (their words)** | Copied or close to copied from the site |
+| **Who they serve (plain read)** | Your short read: role, size, stage |
+| **Positioning** | How they claim to be different, in one sentence |
+| **Differentiators** | 2 to 3 bullets |
+| **Themes** | 3 to 5 topics they return to again and again |
+| **Owned channels** | Site, newsletter, podcast, YouTube, community, with URLs |
+
+## 3. Voice
+
+| Dial | Rating | Why |
 |---|---|---|
-| **Name** | [Brand or creator name] | Site title / channel name / company name |
-| **Handle / Domain** | [@handle or domain] | URL itself |
-| **Tagline / Bio** | [Banner tagline, hero header, or About line 1] | Top-of-page copy |
-| **Brand Archetype** | [From `brand-archetypes.md`] | Pattern across content |
-| **Archetype Reasoning** | [1 sentence why this archetype fits] | — |
+| **Formality** | Casual / Approachable / Professional | |
+| **Complexity** | Simple / Moderate / Technical | |
+| **Energy** | Reserved / Balanced / Energetic | |
+| **Point of view** | We-focused / Balanced / You-focused | |
+| **Sentence length** | Short / Medium / Long | |
 
----
+**Archetype:** <Primary> (× <Secondary>, if split). <One sentence on why.>
 
-## 2. 🎯 Niche & Core Offer
+**Do:**
+- <Specific habit, e.g. "Opens with the result, not the process">
+- <…>
 
-**Niche / Industry:** [Specific category — e.g. "B2B SaaS positioning for technical founders"]
+**Don't:**
+- <Specific habit, e.g. "Never uses corporate jargon">
+- <…>
 
-**Core Offer:** [What they sell, teach, or promote in 1–2 sentences]
+**Words they use:** <5 to 10 signature words or phrases>
 
-**Value Proposition:** [The transformation or outcome they promise]
+**Words they avoid:** <words that would sound off-brand, if clear>
 
-**Target Customer:** [Who they explicitly serve, in their own framing]
+**Real lines (copied, not summarized):**
+> "<line 1>"
+>
+> "<line 2>"
+>
+> "<line 3>"
 
-**Messaging Themes (3–5):**
-- [Theme 1]
-- [Theme 2]
-- [Theme 3]
+## 4. Proof
 
-**External Properties:** [Linked sites, products, communities, newsletters — relevant URLs]
+| Type | What you saw |
+|---|---|
+| **Numbers** | Customers, followers, revenue, results |
+| **Named clients or logos** | |
+| **Testimonials** | Short quote + who said it |
+| **Press or awards** | |
+| **Founder credentials** | Years in market, past roles |
 
----
+## 5. Gaps
 
-## 3. 🎙️ Brand Voice & Tone
+- **Not found:** <what you looked for and could not see>
+- **Guessed:** <fields you inferred and why>
+- **Weak spots seen:** <e.g. "no testimonials", "offer is unclear above the fold">
 
-| Dimension | Rating | Source Notes |
-|---|---|---|
-| **Formality** | Casual / Approachable / Professional | [Why] |
-| **Complexity** | Simple / Moderate / Technical | [Why] |
-| **Energy** | Reserved / Balanced / Energetic / High-Energy | [Why] |
-| **POV** | We-focused / Balanced / You-focused | [Why] |
-| **Sentence Length** | Short / Medium / Long | [Why] |
+## 6. Handoff
 
-### Voice Do's
-- [Specific behavior — e.g. "Leads with the result, not the process"]
-- [E.g. "Uses 'you' more than 'we'"]
-- [E.g. "Short paragraphs, rarely 3+ lines"]
+Short fields for `gtm-audience-intel` and `gtm-prospect-brief`. Copy from the sections above. Do not add new facts here.
 
-### Voice Don'ts
-- [E.g. "No corporate jargon"]
-- [E.g. "Avoids long preambles"]
-- [E.g. "Never uses passive voice"]
+```yaml
+brand_name:
+url:
+one_line:
+core_offer:
+price_signal:
+core_mechanism:        # named method, or "none"
+cta_pattern:           # main CTA + exact wording
+niche:
+who_they_serve:
+positioning:
+brand_voice:           # 1 sentence: dials + archetype
+voice_do: []
+voice_dont: []
+voice_samples: []      # the 3 real lines
+proof_signals: []
+quality:
+```
 
-### Real Voice Samples
-> *"[Actual sentence from the source]"*
+## Design (optional)
 
-> *"[Another real sample]"*
-
-> *"[Third sample]"*
-
----
-
-## 4. 🧩 Content Architecture
-
-*This section adapts to source type. Use the columns that apply.*
-
-### Content Pillars (3–5)
-
-| # | Pillar | Description | Example |
-|---|---|---|---|
-| 1 | [Pillar Name] | [What this covers] | [Real example — page title / video title / post topic] |
-| 2 | [Pillar Name] | [What this covers] | [Real example] |
-| 3 | [Pillar Name] | [What this covers] | [Real example] |
-| 4 | [Pillar Name] | [What this covers] | [Real example] |
-| 5 | [Pillar Name] | [What this covers] | [Real example] |
-
-### Content Patterns
-
-- **Title / Headline Formula:** [Pattern — e.g. "How I [Result] Without [Objection]"]
-- **Hook Style:** [How they open content]
-- **Distribution Cadence:** [Estimated posting frequency, if observable]
-
-### Content Infrastructure (varies by source)
-
-| Source | Field | Detail |
-|---|---|---|
-| **Website** | Blog present? | yes/no |
-| **Website** | Newsletter signup? | yes/no |
-| **Website** | Lead magnets | [list] |
-| **Website** | Educational gaps | [where they have no content yet] |
-| **YouTube** | Playlists / series | [list of organized content categories] |
-| **YouTube** | Posting cadence | [frequency] |
-| **YouTube** | Average video length | [if observable] |
-| **LinkedIn** | Post frequency | [frequency] |
-| **LinkedIn** | Newsletter? | yes/no |
-| **LinkedIn** | Pinned content | [if any] |
-
----
-
-## 5. 🧬 Proprietary Mechanism / Framework
-
-**Mechanism Name:** *[Branded system or framework name. Mark `(stated)` if explicit, `(inferred)` if synthesized, `(none)` if no mechanism exists.]*
-
-**Positioning Statement:**
-*A [short descriptor] that transforms [input] into [output] using [unique approach].*
-
-### Framework Phases (if applicable)
-
-1. **[Phase 1 Name]** — [What happens, what it produces]
-2. **[Phase 2 Name]** — [What happens, what it produces]
-3. **[Phase 3 Name]** — [What happens, what it produces]
-
-> If no formal mechanism exists, write: *"No proprietary mechanism named. Brand relies on [authority signal / proof type] for credibility instead."*
-
----
-
-## 6. 🏛️ Authority Signals & Positioning
-
-### Differentiators
-- [What makes this brand distinct in their niche]
-- [Differentiator 2]
-- [Differentiator 3]
-
-### Authority Signals Observed
-- [E.g. "X subscribers / followers / customers"]
-- [E.g. "Featured in [publication]"]
-- [E.g. "Named clients / case studies"]
-- [E.g. "Years in market"]
-
-### Gaps / Weaknesses
-- [E.g. "Strong on strategy, weak on tactics"]
-- [E.g. "No visible testimonials yet"]
-- [E.g. "Crowded niche — depends on voice differentiation"]
-
----
-
-## 7. 🧲 CTA & Lead Gen Strategy
-
-**Core CTA:** [Primary action the brand pushes — Subscribe / Download / Book / Apply / Buy]
-
-**CTA Copy Pattern:** [The sentence pattern used — extracted or reconstructed]
-
-**Friction Level:** Low / Medium / High
-
-**Opt-in Mechanisms:**
-- [E.g. "Free trial"]
-- [E.g. "Newsletter signup"]
-- [E.g. "Application form"]
-- [E.g. "Free training / lead magnet"]
-
-**Pricing Signal (if observable):** [Tier, ballpark, or "not stated"]
-
----
-
-*End of Brand Profile*
+Only when the user asked for the design layer. Paste the short summary from `design-system` (colors, fonts, style words) and link its full output. Otherwise write `Not run.`
