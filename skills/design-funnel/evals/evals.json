@@ -64,6 +64,33 @@
         "Offers to build once copy exists, or build with marked mock text"
       ],
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Build an opt-in page for my 'Cold Email in 7 Days' course for agency owners. Use the default style. No copy yet.",
+      "expected_output": "Uses the opt-in recipe from references/sections: hero-B with capture block, quotes (placeholders), footer. Follows design-rules: one accent, 8px spacing steps, text-4xl md:text-6xl H1, one primary button style. Mock text marked // MOCK. Testimonials are placeholders.",
+      "assertions": [
+        "Builds from section library blocks, not a new layout",
+        "Uses CSS variables from the style tokens",
+        "H1, spacing, and button follow design-rules.md",
+        "Alternates bg and surface between sections",
+        "Mock text is marked // MOCK; testimonials are placeholders"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Build a long sales page for my $997 course. Here is the full copy: [pasted copy with headline, 6 modules, 2 bonuses, 3 testimonials, guarantee, FAQ]. Dark, gold accent. HTML.",
+      "expected_output": "Uses the sales page recipe: hero-A, how-it-works, what's inside, quotes, pricing, guarantee, FAQ, final CTA, footer. Gold accent set as --accent, with --accent-fg checked for contrast. Uses pasted copy word for word. CTA after the offer, after proof, and at the end. Single .html file.",
+      "assertions": [
+        "Follows the sales page recipe order",
+        "Uses given copy unchanged",
+        "One accent color only",
+        "Primary CTA appears after proof, after pricing, and at the end",
+        "Single .html file with CONTENT at the top",
+        "Handoff names the blocks used"
+      ],
+      "files": []
     }
   ]
 }

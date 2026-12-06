@@ -27,6 +27,8 @@ Ask only for what is missing. Skip anything already given.
 | Need | Load |
 |---|---|
 | Pick funnel type, page set, CONTENT slots | `references/page-schemas.md` |
+| Compose the page from tested blocks and page recipes | `references/sections/README.md`, then the block files it lists |
+| Look and spacing rules (type, 8px grid, color, rhythm, buttons) | `references/design-rules.md` |
 | JSX or HTML build rules, mobile rules | `references/build-rules.md` |
 | Turn a style input into tokens | `references/style-tokens.md` |
 | Start from a saved layout | `references/templates/README.md`, then the template |
@@ -44,11 +46,11 @@ Warn, recommend, never block: a $1k+ sales funnel with no educational step (sugg
 
 ## Step 3: Build
 
-1. **Template.** List `references/templates/`. Use the one that matches the funnel type and pages. Keep its layout and section order. No match: build from `page-schemas.md`.
+1. **Template.** List `references/templates/`. Use the one that matches the funnel type and pages. Keep its layout and section order. No match: use the page recipe in `sections/README.md`.
 2. **Style.** Turn the style input into tokens with `style-tokens.md`. Order when several are given: design system, then inspiration, then description, then default.
 3. **Copy.** Map given copy into `CONTENT` word for word. Fill gaps with mock text or placeholders (Rule 3).
-4. **Build** the file with `build-rules.md`.
-5. **Check** with the done list below.
+4. **Build** the page from section blocks, following `design-rules.md` and `build-rules.md`. Do not invent layouts the library already has. A new layout is fine only when no block fits, and it still follows `design-rules.md`.
+5. **Check** `design-rules.md`'s closing check and the done list below.
 
 ## Rules
 
@@ -58,7 +60,7 @@ Warn, recommend, never block: a $1k+ sales funnel with no educational step (sugg
 4. **Never fake proof.** No invented testimonials, counts, logos, or results, even as mock.
 5. **Style from input, not taste.** Use the given tokens exactly. Only fall back to the default palette when no style input exists.
 6. **Read URLs with Firecrawl first** (`firecrawl_scrape` with `branding` and `screenshot` formats). Fallback: WebFetch, or ask for a screenshot.
-7. **Mobile first.** Every page works at 375px.
+7. **Blocks and rules first.** Build from `sections/` and `design-rules.md`. Mobile first: every page works at 375px.
 8. **One CTA target per page.** It can repeat, never split.
 
 ## Output
@@ -69,7 +71,7 @@ The single `.jsx` or `.html` file, then a short handoff note:
 2. Copy status: which `CONTENT` slots are given copy, `// MOCK`, or `[PLACEHOLDER]`.
 3. Production to-dos: wire forms and CTAs, embed calendar or video, add real proof, remove prototype step nav.
 
-Done when: the file runs with no errors, every visible word is in `CONTENT`, given copy is unchanged, no proof is invented, every mock is marked, the page works at 375px, and the handoff lists every placeholder.
+Done when: the file runs with no errors, it passes the `design-rules.md` check, every visible word is in `CONTENT`, given copy is unchanged, no proof is invented, every mock is marked, the page works at 375px, and the handoff lists every placeholder.
 
 ## Pairs with
 

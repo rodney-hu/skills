@@ -6,6 +6,20 @@ Turn whatever style input you have into the same small token set, then build wit
 
 `bg`, `surface`, `border`, `text`, `textMuted`, `accent`, `accentLight`, `accentDim`, `fontHeading`, `fontBody`, `radius`.
 
+## CSS variables
+
+Write the tokens once on `:root` (a `<style>` block in HTML, an inline style block in JSX). The section library reads these names:
+
+```css
+:root {
+  --bg:#09090b; --surface:#18181b; --border:#27272a; --text:#fafafa; --muted:#a1a1aa;
+  --accent:#6366f1; --accent-fg:#ffffff; --radius:12px;
+  --font-heading:system-ui; --font-body:system-ui;
+}
+```
+
+`--accent-fg` is the text color on the accent button: white or near-black, whichever passes 4.5:1.
+
 ## Sources, in priority order
 
 | Input | How to read it |
