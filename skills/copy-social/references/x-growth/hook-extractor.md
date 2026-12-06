@@ -18,7 +18,7 @@ the URL of the first tweet is best.
 
 ## Output
 
-- **Formula identified** (X1-X10 from `references/hook-formulas.md`) with a
+- **Formula identified** (X1-X10 from `references/x-growth/hook-formulas.md`) with a
   confidence score
 - **Container:** single tweet vs thread, and why that container fit the idea
 - **Structural breakdown:**
@@ -63,18 +63,18 @@ the URL of the first tweet is best.
 
 ## Example
 
-See `references/hook-examples.md` for worked teardowns.
+See `references/x-growth/hook-examples.md` for worked teardowns.
 
 ## Formulas reference
 
-See `references/hook-formulas.md` for the 11 canonical X formulas with full
+See `references/x-growth/hook-formulas.md` for the 11 canonical X formulas with full
 skeletons and goal tags.
 
 ## Files
 
 - `SKILL.md` - this file
-- `references/hook-classification.md` - feature extraction + scoring heuristics
-- `references/hook-examples.md` - worked teardowns (single tweet and thread)
+- `references/x-growth/hook-classification.md` - feature extraction + scoring heuristics
+- `references/x-growth/hook-examples.md` - worked teardowns (single tweet and thread)
 
 
 ## Related skills
