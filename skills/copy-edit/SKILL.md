@@ -1,6 +1,6 @@
 ---
 name: copy-edit
-description: "Humanizes existing copy: strips AI tells and slop while keeping the writer's voice, audits drafts for AI patterns without rewriting, makes point edits, and runs an optional polish pass. Use for \"humanize this\", \"de-AI this\", \"does this sound like AI\", \"tighten this\", or a final pass before shipping; not for writing new copy (use copy-funnel, copy-social, or gtm-cold-email) or adding persuasion (use copy-hypnotic)."
+description: "Humanizes existing copy: strips AI tells and slop while keeping the writer's voice, audits drafts for AI patterns without rewriting, makes point edits, and runs an optional polish pass. Use for \"humanize this\", \"de-AI this\", \"does this sound like AI\", \"tighten this\", or a final pass before shipping; not for writing new copy (use copy-funnel, copy-social, or gtm-cold-email)."
 ---
 
 # Copy Edit
@@ -9,7 +9,7 @@ Makes existing copy read like a sharp human wrote it. Strip the AI tells, keep t
 
 **Runs after the root rules.** Your global No AI Slop rules (`CLAUDE.md` or `AGENTS.md`) are the base layer and win any conflict. This skill does not repeat them. It adds edit-only rules and the patterns they miss. For voice, a voice skill or sample wins.
 
-**Not for:** writing new copy from scratch (use `copy-funnel`, `copy-social`, or `gtm-cold-email`), adding persuasion layers (use `copy-hypnotic`), pricing or offer design (use `copy-offer`), researching a brand's voice (use `research-brand`).
+**Not for:** writing new copy from scratch (use `copy-funnel`, `copy-social`, or `gtm-cold-email`), pricing or offer design (use `copy-offer`), researching a brand's voice (use `research-brand`).
 
 ## Step 1: Intake
 
@@ -68,4 +68,4 @@ Common chain: `copy-funnel` or `copy-social` draft → Polish → Humanize → s
 
 ## Pairs with
 
-`copy-funnel` · `copy-social` · `gtm-cold-email` (write the draft, then edit here) · `copy-hypnotic` (persuasion before the final edit) · `research-brand` (voice to match)
+`copy-funnel` · `copy-social` · `gtm-cold-email` (write the draft, then edit here) · `research-brand` (voice to match)

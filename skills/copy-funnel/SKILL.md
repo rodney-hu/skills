@@ -79,4 +79,4 @@ Run `python3 scripts/eec_tools.py <command> --help` for flags.
 
 ## Pairs with
 
-`copy-offer` (build the paid offer first) · `design-funnel` (render pages from this copy) · `copy-hypnotic` (add persuasion layers) · `copy-edit` (final polish)
+`copy-offer` (build the paid offer first) · `design-funnel` (render pages from this copy) · `copy-edit` (final polish)

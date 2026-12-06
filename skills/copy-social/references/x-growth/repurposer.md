@@ -64,5 +64,4 @@ Skill-specific rules:
 ## Related skills
 
 - `copy-edit` - tighten and de-AI the repurposed draft before posting
-- `copy-hypnotic` - sharpen persuasion on the hook and CTA
 - `x-humanizer` - scrub AI tells, plus `--mode audit` to review the result

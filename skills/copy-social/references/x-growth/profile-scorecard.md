@@ -10,7 +10,7 @@ Audit the seven parts of an X profile (photo, header, display name, @handle, bio
 - User is starting to post seriously and wants the profile to match
 - Any of: "review my X profile", "optimize my header", "profile audit"
 
-Not for writing original posts or threads from scratch (use `copy-hypnotic` or your own voice brief).
+Not for writing original posts or threads from scratch (use the copy-social post or thread modes).
 
 ## Input
 

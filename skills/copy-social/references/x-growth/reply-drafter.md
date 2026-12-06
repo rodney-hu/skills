@@ -108,6 +108,5 @@ Skill-specific rules:
 
 ## Related skills
 
-- `copy-hypnotic` - for persuasive standalone posts rather than a reply
 - `copy-edit` - for tightening and de-AI-ing an existing draft
 - `x-humanizer` - scrub the reply before posting
