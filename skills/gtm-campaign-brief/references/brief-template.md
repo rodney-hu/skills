@@ -2,7 +2,7 @@
 
 ## Key map: where each field comes from
 
-| Brief field | gtm-brand-intel Handoff key | research-audience JSON key |
+| Brief field | research-brand Handoff key | research-audience JSON key |
 |---|---|---|
 | Brand, one line | brand_name, url, one_line | |
 | Niche, positioning | niche, who_they_serve, positioning | |
