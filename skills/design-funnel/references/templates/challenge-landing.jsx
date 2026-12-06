@@ -1,3 +1,8 @@
+// Template: challenge-landing
+// Type: offer page (single page). Framing: challenge (works for course, sprint, bootcamp, workshop)
+// Pages: hero + email opt-in, 5-day list, proof, author, second CTA, success state
+// Style: dark + gold, Cormorant Garamond + DM Sans. Restyle via the :root variables.
+
 import { useState } from "react";
 
 const CONTENT = {
