@@ -39,7 +39,7 @@ Pull from 5-star reviews for desires and results, and from 1 to 3-star reviews f
 
 ## 4. Category pain (optional, light)
 
-If brand sources are thin, read 1 to 3-star reviews of one or two common alternatives to learn the category's pains. Only collect pain language here. Deeper competitor analysis belongs to the future competitor intel skill.
+If brand sources are thin, read 1 to 3-star reviews of one or two common alternatives to learn the category's pains. Only collect pain language here. Deeper competitor analysis belongs to `research-competitor`.
 
 ## Saving what you find
 

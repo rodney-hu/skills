@@ -25,6 +25,15 @@
 | Gaps | Gaps section, quality | |
 | Visual | Design section (optional) | |
 
+Optional `research-competitor` JSON keys:
+
+| Brief field | research-competitor JSON key |
+|---|---|
+| Competitor angle | differentiation_angles (pick one), market_gaps |
+| Concept ideas to model | winning_campaigns (strong or medium only), best_practices |
+| Quick wins | low_hanging_fruit |
+| Gaps and risks | market_gaps, quality_notes |
+
 Read the brand Handoff block and the audience JSON first; fall back to the report text. If a key is missing, map by meaning and note the mismatch under Open questions.
 
 ## Output 1: Campaign brief
@@ -71,7 +80,8 @@ Week 1: ... Week 2: ... Launch: ...
 {palette, type, components to reuse}
 
 ## 10. Competitor angle
-{from competitor intel, or "Not researched. Check later: {list}"}
+{angle} fills {gap}, vs {rivals}. Model: {winning campaign or best practice}.
+Or, without research-competitor: "Not researched. Run research-competitor."
 
 ## 11. Gaps and risks
 - {missing proof, unclear offer, channel risk}
@@ -101,7 +111,7 @@ Week 1: ... Week 2: ... Launch: ...
   "message": { "big_idea": "", "angle": "pain | desire | identity", "mechanism": "", "proof_points": [], "cta": "" },
   "concept": { "hero_asset": "", "arc": [] },
   "assets": [ { "name": "", "job": "", "channel": "", "skill": "" } ],
-  "competitor_angle": null,
+  "competitor_angle": { "angle": "", "gap": "", "rivals": [], "model_on": "" },
   "open_questions": [],
   "confidence": { "field_name": "HIGH | MEDIUM | INFERRED" }
 }
@@ -116,5 +126,5 @@ Week 1: ... Week 2: ... Launch: ...
 - At least 3 verbatim audience quotes, desires and fears mirror each other, transformation reads "From X to Y".
 - Every proof point traces to an input. No invented numbers.
 - Every asset names the skill that makes it.
-- Competitor angle is real research or says "Not researched".
+- Competitor angle comes from research-competitor JSON or says "Not researched". (`competitor_angle` is `null` when not researched.)
 - JSON is valid and matches the brief.

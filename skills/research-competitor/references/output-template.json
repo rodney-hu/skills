@@ -1,0 +1,48 @@
+{
+  "skill": "research-competitor",
+  "brand_name": "",
+  "url": "",
+  "input_type": "url | text",
+  "date": "YYYY-MM-DD",
+  "quality": "PASS | THIN_DATA | INSUFFICIENT_DATA",
+  "quality_notes": [],
+  "market": "",
+  "market_scope": "",
+  "competitors": [
+    {
+      "name": "",
+      "url": "",
+      "type": "direct | leader | alternative",
+      "why_included": "",
+      "core_offer": "",
+      "price": "",
+      "promise": "",
+      "mechanism": "",
+      "lead_magnet": "",
+      "funnel_path": "",
+      "proof": [],
+      "channels": [],
+      "ads": [ { "hook": "", "offer": "", "platform": "", "source": "" } ],
+      "strengths": [],
+      "weaknesses": [],
+      "review_complaints": [ { "text": "", "source": "" } ],
+      "sources": []
+    }
+  ],
+  "winning_campaigns": [
+    { "competitor": "", "campaign": "", "why_it_works": "", "signal": "", "evidence_strength": "strong | medium | weak", "source": "" }
+  ],
+  "best_practices": [
+    { "practice": "", "seen_in": [], "how_to_model": "" }
+  ],
+  "market_gaps": [
+    { "gap": "", "type": "complaint | buyer | promise | channel | offer", "evidence": "", "sources": [] }
+  ],
+  "differentiation_angles": [
+    { "angle": "", "gap_it_fills": "", "why_brand_can_win": "", "basis": "sourced | inferred" }
+  ],
+  "low_hanging_fruit": [
+    { "action": "", "modeled_on": "", "effort": "low | medium | high", "impact": "low | medium | high" }
+  ],
+  "summary": ""
+}

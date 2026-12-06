@@ -7,7 +7,7 @@ description: "Researches who a brand sells to and packages it as one JSON file: 
 
 Finds out who a brand sells to, what hurts, what it costs them to wait, and what to say. One brand in, one JSON file out, ready for agents.
 
-**Not for:** researching the brand's offer, niche, or voice (use `research-brand`), writing finished emails, pages, or sequences (use `copy-funnel`), writing posts for a platform (use `copy-social`), cold emails (use `gtm-cold-email`), pricing the offer (use `copy-offer`), studying competitors' campaigns (future competitor intel skill).
+**Not for:** researching the brand's offer, niche, or voice (use `research-brand`), writing finished emails, pages, or sequences (use `copy-funnel`), writing posts for a platform (use `copy-social`), cold emails (use `gtm-cold-email`), pricing the offer (use `copy-offer`), studying competitors' campaigns (use `research-competitor`).
 
 ## Step 1: Intake
 
