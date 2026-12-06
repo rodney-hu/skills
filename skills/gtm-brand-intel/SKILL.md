@@ -14,7 +14,7 @@ A **URL-aware brand research skill**. Detects the type of URL provided and route
 | Website (any `https://` URL not matching below) | `references/website-extraction.md` | Python scripts in `scripts/` |
 | YouTube channel (`youtube.com/@...`, `youtube.com/c/...`, `youtube.com/channel/...`) | `references/youtube-extraction.md` | Markdown workflow, public page fetches |
 
-This is **brand-side only**. It does not extract audience intelligence (ICA, pains, fears, activation moments). For that, run `gtm-audience-intel` — it can take this skill's output as input or run from the same URL standalone.
+This is **brand-side only**. It does not extract audience intelligence (ICA, pains, fears, activation moments). For that, run `research-audience` — it can take this skill's output as input or run from the same URL standalone.
 
 ---
 
@@ -118,7 +118,7 @@ For `PASS`:
 
 | Downstream Skill | What This Feeds |
 |---|---|
-| `gtm-audience-intel` | Takes this output as optional input to skip redundant extraction |
+| `research-audience` | Takes this output as optional input to skip redundant extraction |
 | `design-funnel` | Niche + mechanism + offer → funnel positioning brief |
 | `gtm-cold-email` | Brand voice + CTA strategy → cold outreach personalization |
 

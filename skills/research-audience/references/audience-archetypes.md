@@ -1,6 +1,6 @@
-# Audience Archetypes — Asset B (Viewer / Buyer Side)
+# Audience archetypes (B2C buyers)
 
-*The identity and stage the audience occupies. This is who you're writing TO. Match 3+ signals before assigning.*
+The identity and stage the audience is in. Use for B2C audiences (including creators and coaches); B2B buyers use the B2B ICP template instead. Match 3+ signals before assigning.
 
 ---
 
@@ -71,7 +71,7 @@
 
 1. Match 3+ signals to a single archetype
 2. If the channel serves multiple, name the primary × secondary (e.g. "Frustrated Expert × Aspiring Operator")
-3. Always include one sentence of reasoning in Asset B
+3. Always include one sentence of reasoning in the ICP section
 
 > Example: *"Audience Archetype: The Frustrated Expert. Channel consistently addresses skilled operators who lack visibility — content rarely covers craft (assumed mastered) and instead focuses on positioning, distribution, and personal brand."*
 
@@ -85,4 +85,3 @@ The audience archetype determines:
 - **What identity to honor** (current state) and what identity to promise (aspirational)
 - **What proof format works** (Disillusioned Pros need receipts; Reluctant Beginners need permission)
 
-Get this right and every piece of copy lands harder.
