@@ -2,7 +2,7 @@
 
 ## Key map: where each field comes from
 
-| Brief field | gtm-brand-intel Handoff key | gtm-audience-intel Handoff key |
+| Brief field | gtm-brand-intel Handoff key | research-audience JSON key |
 |---|---|---|
 | Brand, one line | brand_name, url, one_line | |
 | Niche, positioning | niche, who_they_serve, positioning | |
@@ -10,10 +10,11 @@
 | Mechanism | core_mechanism | |
 | Voice | brand_voice, voice_do, voice_dont, voice_samples | messaging.words_use, words_avoid |
 | Proof | proof_signals | messaging.proof_points (real only) |
-| ICP | | icp, target_archetype, audience_identity_trigger |
-| Problem | | audience_problem |
+| ICP | | icp.in_their_words, icp.b2b or icp.b2c, target_archetype, audience_identity_trigger |
+| Problem | | audience_problem, pains[].pain |
+| Cost of inaction | | pains[].cost_of_inaction, messaging.cost_of_inaction |
 | Desires / fears | | audience_desires, audience_fears |
-| Their words | | activation_language (3+ verbatim) |
+| Their words | | activation_language[].quote (3+ verbatim, with source) |
 | Transformation | | transformation_statement ("From X to Y") |
 | Core insight | | core_insight |
 | Angle options | | messaging.angles (pain, desire, identity) |
@@ -24,7 +25,7 @@
 | Gaps | Gaps section, quality | |
 | Visual | Design section (optional) | |
 
-Read the Handoff blocks first; fall back to the report sections. If a key is missing, map by meaning and note the mismatch under Open questions.
+Read the brand Handoff block and the audience JSON first; fall back to the report text. If a key is missing, map by meaning and note the mismatch under Open questions.
 
 ## Output 1: Campaign brief
 
@@ -40,7 +41,7 @@ Goal: {one goal}    KPI: {metric + target}    Window: {weeks}
 
 ## 3. Audience
 Who: {icp}
-Problem: {audience_problem}
+Problem: {audience_problem}    Cost of waiting: {cost_of_inaction}
 Wants: {desires}    Fears: {fears}
 Their words: "{quote 1}" · "{quote 2}" · "{quote 3}"
 
@@ -90,6 +91,7 @@ Week 1: ... Week 2: ... Launch: ...
   "audience": {
     "target_archetype": "",
     "audience_problem": "",
+    "cost_of_inaction": "",
     "audience_desires": [],
     "audience_fears": [],
     "activation_language": [],

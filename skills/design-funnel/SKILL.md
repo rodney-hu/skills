@@ -28,7 +28,7 @@ Ask all missing questions together — never stagger them, and skip anything alr
 
 ## Phase 2 — Brand Research & Auto-Detection
 
-Fetch the URL (or consume `gtm-brand-intel` / `gtm-audience-intel` output if present) and extract: brand name + tagline, core offer/mechanism, primary CTA pattern, audience language, primary pain, proof signals, tone, price signals, and brand colors/typography.
+Fetch the URL (or consume `gtm-brand-intel` / `research-audience` output if present) and extract: brand name + tagline, core offer/mechanism, primary CTA pattern, audience language, primary pain, proof signals, tone, price signals, and brand colors/typography.
 
 | Primary CTA Signal | Inferred Funnel Category |
 |---|---|
