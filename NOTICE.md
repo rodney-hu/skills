@@ -10,3 +10,8 @@ MIT License. Merges and adapts:
 
 ## copy-social
 MIT License. The `references/x-growth/` files are adapted from `sergebulaev/x-skills` (Creative Content Crafts, MIT License).
+
+## rules/anti-slop-rules.md
+MIT License. Condenses rules from:
+- `hardikpandya/stop-slop` (MIT License)
+- `blader/humanizer` (MIT License)

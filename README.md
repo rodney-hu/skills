@@ -17,6 +17,7 @@
 |---|---|
 | Any agent, any machine | `npx skills add rodney-hu/skills` |
 | Claude Code / Antigravity on Rodney's Mac | `scripts/link.sh` (or `00 Foundations/scripts/link.sh`) symlinks `skills/*` into `~/.claude/skills` and `~/.gemini/config/skills`, and `skills/*/agents/*.md` into `~/.claude/agents` |
+| Always-on writing rules | Add `@~/<path-to-repo>/rules/anti-slop-rules.md` to `~/.claude/CLAUDE.md`; paste the same text into claude.ai Settings → Instructions for Claude |
 | claude.ai (chat, Cowork) | `scripts/package.sh <name>` builds `dist/<name>.zip`; upload at Settings → Capabilities → Skills |
 
 ## Catalog
@@ -61,6 +62,7 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 
 ```
 skills/<name>/SKILL.md     the skill (plus references/, scripts/, assets/, agents/ as needed)
+rules/anti-slop-rules.md   always-on writing rules; load from ~/.claude/CLAUDE.md with an @ import
 scripts/link.sh            symlink skills into local agent folders and prune stale links
 scripts/package.sh         zip skills for claude.ai upload
 ```
