@@ -2,26 +2,29 @@
 
 ## Key map: where each field comes from
 
-| Brief field | gtm-audience-intel Handoff key | gtm-brand-intel Brand Profile |
+| Brief field | gtm-brand-intel Handoff key | gtm-audience-intel Handoff key |
 |---|---|---|
-| Brand, contact | | identity (name, founder/POC) |
-| Niche | | niche / positioning |
-| Offer | | offer (name, price, CTA) |
-| Voice | messaging.words_use, words_avoid | voice |
-| Proof | messaging.proof_points | proof / authority |
-| ICP | icp, target_archetype, audience_identity_trigger | |
-| Problem | audience_problem | |
-| Desires / fears | audience_desires, audience_fears | |
-| Their words | activation_language (3+ verbatim) | |
-| Transformation | transformation_statement ("From X to Y") | |
-| Core insight | core_insight | |
-| Angle options | messaging.angles (pain, desire, identity) | |
-| Hooks | messaging.hooks | |
-| Objections | messaging.objections | |
-| CTA options | messaging.cta_options | current CTA |
-| Visual | | design system (optional) |
+| Brand, one line | brand_name, url, one_line | |
+| Niche, positioning | niche, who_they_serve, positioning | |
+| Offer | core_offer, price_signal, cta_pattern | |
+| Mechanism | core_mechanism | |
+| Voice | brand_voice, voice_do, voice_dont, voice_samples | messaging.words_use, words_avoid |
+| Proof | proof_signals | messaging.proof_points (real only) |
+| ICP | | icp, target_archetype, audience_identity_trigger |
+| Problem | | audience_problem |
+| Desires / fears | | audience_desires, audience_fears |
+| Their words | | activation_language (3+ verbatim) |
+| Transformation | | transformation_statement ("From X to Y") |
+| Core insight | | core_insight |
+| Angle options | | messaging.angles (pain, desire, identity) |
+| Positioning, promise | | messaging.positioning, core_promise |
+| Hooks | | messaging.hooks |
+| Objections | | messaging.objections |
+| CTA options | cta_pattern (current) | messaging.cta_options |
+| Gaps | Gaps section, quality | |
+| Visual | Design section (optional) | |
 
-If a source uses different headings, map by meaning and note the mismatch under Open questions.
+Read the Handoff blocks first; fall back to the report sections. If a key is missing, map by meaning and note the mismatch under Open questions.
 
 ## Output 1: Campaign brief
 
