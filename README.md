@@ -30,7 +30,7 @@
 | [gtm-youtube-scout](skills/gtm-youtube-scout) | Finds and qualifies YouTube channels (10K–50K subs, long-form ≥7m) with real audiences and no conversion funnel | Finding YouTube creators to pitch | Researching one known company |
 | [gtm-campaign-brief](skills/gtm-campaign-brief) | Builds a one-page campaign brief (goal, audience, offer, core message, concept, channels, asset list, timeline) from research-brand and research-audience outputs, with a funnel gap check and JSON handoff | Planning a campaign for a client or prospect; run after research-brand and research-audience | Writing the assets (use copy-funnel) or cold outreach (use gtm-cold-email) |
 | [gtm-cold-email](skills/gtm-cold-email) | Writes short, deliverability-safe cold outreach emails (gap pitch, no-pitch validation, same-thread follow-ups) | Before drafting any cold email or follow-up | Newsletters or warm emails |
-| [gtm-clay-challenge](skills/gtm-clay-challenge) | Generates Clay Cup-style practice briefs with rubrics or timed 30-question data drills | Clay practice, drills, hints | Real prospecting |
+| [gtm-clay-challenge](skills/gtm-clay-challenge) | Generates Clay Cup-style practice briefs with rubrics or timed 30-question data drills; Clay by default, any GTM tool works | Clay or GTM practice, drills, hints | Real prospecting |
 
 ### Copy & Offers (`copy-*`)
 Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`, or `gtm-cold-email` (the asset) → `copy-hypnotic` (persuasion layer) → `copy-edit` (final polish).
