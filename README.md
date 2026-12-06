@@ -46,7 +46,7 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 ### Design & Funnels (`design-*`)
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
-| [design-funnel](skills/design-funnel) | Builds a working React JSX or HTML funnel or offer landing page from given copy (or marked mock text) and a style (design system, inspiration URL or screenshot, or a plain description), with a drop-in templates folder | Building or mocking up a funnel or landing page | Writing the copy (use copy-funnel); making a design system (use design-system) |
+| [design-funnel](skills/design-funnel) | Builds a working React JSX or HTML funnel or offer landing page from given copy (or marked mock text) and a style (design system, inspiration URL or screenshot, or a plain description), with a section library, design rules, and a drop-in templates folder | Building or mocking up a funnel or landing page | Writing the copy (use copy-funnel); making a design system (use design-system) |
 | [design-system](skills/design-system) | Pulls a design system from a website (Firecrawl) or a brief, packages it as portable `SKILL.md` + `DESIGN.md` files, and optionally ships it as code (tokens CSS, Tailwind preset, guard script); also audits an existing system | A design system, style guide, tokens, a site's colors and fonts, a design skill, or hardening a component library | Building pages (use design-funnel) |
 
 ### Build & QA (`build-*`)
