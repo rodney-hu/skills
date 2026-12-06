@@ -1,6 +1,6 @@
 # Agent Skills (`rodney-hu/skills`)
 
-17 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
+18 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
 *(Personal & private skills, including spec-demo, live separately in `my-skills/` of the private `rodney-hu/foundations` repo. Install them the same way with that repo's link script.)*
 
@@ -27,6 +27,7 @@
 | [gtm-brand-intel](skills/gtm-brand-intel) | Extracts a unified Brand Profile (identity, niche, voice, mechanism, authority, CTAs) from a website, YouTube channel, or LinkedIn URL | Researching a company or creator from a URL | Audience personas (use gtm-audience-intel) |
 | [gtm-audience-intel](skills/gtm-audience-intel) | Builds an Audience Intelligence Report (ICA, fears, desires, activation moments) and Strategic Insight Bridge; chains with `gtm-brand-intel` | Personas, fears and desires, messaging angles; run after gtm-brand-intel | Researching the company itself |
 | [gtm-youtube-scout](skills/gtm-youtube-scout) | Finds and qualifies YouTube channels (10K–50K subs, long-form ≥7m) with real audiences and no conversion funnel | Finding YouTube creators to pitch | Researching one known company |
+| [gtm-prospect-brief](skills/gtm-prospect-brief) | Builds a one-page campaign brief (goal, audience, offer, core message, concept, channels, asset list, timeline) from gtm-brand-intel and gtm-audience-intel outputs, with a funnel gap check and JSON handoff | Planning a campaign for a client or prospect; run after gtm-brand-intel and gtm-audience-intel | Writing the assets (use copy-funnel) or cold outreach (use gtm-cold-email) |
 | [gtm-cold-email](skills/gtm-cold-email) | Writes short, deliverability-safe cold outreach emails (gap pitch, no-pitch validation, same-thread follow-ups) | Before drafting any cold email or follow-up | Newsletters or warm emails |
 | [gtm-clay-challenge](skills/gtm-clay-challenge) | Generates Clay Cup-style practice briefs with rubrics or timed 30-question data drills | Clay practice, drills, hints | Real prospecting |
 
