@@ -16,6 +16,6 @@ Optional full edit for a sales page, landing page, or email before it ships. Run
 
 After sweep 7, re-check sweeps 1 to 6 so later fixes didn't break earlier ones.
 
-**Line checks:** sentences usually 25 words or fewer, mix short and long, front-load the point, 2 to 4 sentences per web paragraph, nominalizations to verbs ("make a decision" → "decide"), cut unneeded "that".
+**Line checks:** sentences usually 25 words or fewer, front-load the point, 2 to 4 sentences per web paragraph, nominalizations to verbs ("make a decision" → "decide"), cut unneeded "that".
 
 **Final checks:** no typos, consistent formatting, links work, core message unchanged.

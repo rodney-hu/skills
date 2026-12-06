@@ -7,6 +7,8 @@ description: "Humanizes existing copy: strips AI tells and slop while keeping th
 
 Makes existing copy read like a sharp human wrote it. Strip the AI tells, keep the writer's voice, change no facts. One intake, then load **only** the files the mode needs.
 
+**Runs after the root rules.** Your global No AI Slop rules (`CLAUDE.md` or `AGENTS.md`) are the base layer and win any conflict. This skill does not repeat them. It adds edit-only rules and the patterns they miss. For voice, a voice skill or sample wins.
+
 **Not for:** writing new copy from scratch (use `copy-funnel`, `copy-social`, or `gtm-cold-email`), adding persuasion layers (use `copy-hypnotic`), pricing or offer design (use `copy-offer`), researching a brand's voice (use `research-brand`).
 
 ## Step 1: Intake
@@ -36,25 +38,25 @@ Common chain: `copy-funnel` or `copy-social` draft → Polish → Humanize → s
 
 ## Step 3: Steps
 
-1. **Read it all first.** Note the audience, the point, and the writer's real voice: words, rhythm, bluntness, humor.
-2. **Match the voice.** If there is a sample, copy its sentence length, word choice, and openings.
-3. **Edit by mode.**
-   - Humanize: apply the rules, smallest edit that fixes each problem.
-   - Detect: quote each flagged line, name the pattern, give a short fix. Do not rewrite.
+1. **Apply the root rules.** Run your global No AI Slop rules on the text first.
+2. **Read it all first.** Note the audience, the point, and the writer's real voice: words, rhythm, bluntness, humor.
+3. **Match the voice.** If there is a sample, copy its sentence length, word choice, and openings.
+4. **Edit by mode.**
+   - Humanize: apply `humanize-rules.md`, smallest edit that fixes each problem.
+   - Detect: quote each flagged line, name the pattern (root rule or extra), give a short fix. Do not rewrite.
    - Point edit: change only what was named, plus the minimum around it (a pronoun, a transition).
    - Polish: run the sweeps, then Humanize.
-4. **Check.** Run `slop-check.md`. Fix any fail before you return.
+5. **Check.** Run the root rules' score, then `slop-check.md`. Fix any fail before you return.
 
 ## Rules
 
 1. **Keep the facts.** Never add stats, quotes, examples, customers, or opinions. If a claim needs proof, flag it as `[NEED: source]`.
 2. **Keep the voice.** Their words stay ("stuff" and "ship" are choices). Do not polish every line into the same smooth tone.
 3. **Smallest edit that works.** Leave strong human sentences alone. If you can't say why a change is better, undo it.
-4. **Portability test.** A sentence that could move unchanged to another company is filler. Cut it or make it specific.
-5. **Delete AI tells on sight.** Contrast reveals, negation lists, colon reveals, throat-clearing, puffery, fake kickers, summary endings (full list in `humanize-rules.md`).
-6. **Em dashes:** none in short copy (headlines, CTAs, ads, posts, subject lines), 1 to 2 max in long copy.
-7. **Detect never rewrites.** No % AI score, no claim about who wrote it. Offer to edit after.
-8. **Point edits stay small.** Mention a serious problem elsewhere in one line. Do not fix it unasked.
+4. **Root rules first, no repeats.** Slop rules live in the root file. Add only what `humanize-rules.md` holds.
+5. **Portability test.** A sentence that could move unchanged to another company is filler. Cut it or make it specific.
+6. **Detect never rewrites.** No % AI score, no claim about who wrote it. Offer to edit after.
+7. **Point edits stay small.** Mention a serious problem elsewhere in one line. Do not fix it unasked.
 
 ## Output
 
@@ -62,7 +64,7 @@ Common chain: `copy-funnel` or `copy-social` draft → Polish → Humanize → s
 - **Detect:** a list of `"quoted line"` · pattern · fix. End with one line offering to edit.
 - **Point edit:** only the changed lines, one-line reason each, and one alternative if the choice is close.
 
-**Done when:** every `slop-check.md` item passes, no fact was added, and the writer would still recognize it as theirs.
+**Done when:** the root score passes, every `slop-check.md` item passes, no fact was added, and the writer would still recognize it as theirs.
 
 ## Pairs with
 
