@@ -1,6 +1,6 @@
 # Agent Skills (`rodney-hu/skills`)
 
-18 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
+17 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
 *(Personal & private skills, including spec-demo, live separately in `my-skills/` of the private `rodney-hu/foundations` repo. Install them the same way with that repo's link script.)*
 
@@ -17,6 +17,7 @@
 |---|---|
 | Any agent, any machine | `npx skills add rodney-hu/skills` |
 | Claude Code / Antigravity on Rodney's Mac | `scripts/link.sh` (or `00 Foundations/scripts/link.sh`) symlinks `skills/*` into `~/.claude/skills` and `~/.gemini/config/skills`, and `skills/*/agents/*.md` into `~/.claude/agents` |
+| Always-on writing rules | Add `@~/<path-to-repo>/rules/anti-slop-rules.md` to `~/.claude/CLAUDE.md`; paste the same text into claude.ai Settings → Instructions for Claude |
 | claude.ai (chat, Cowork) | `scripts/package.sh <name>` builds `dist/<name>.zip`; upload at Settings → Capabilities → Skills |
 
 ## Catalog
@@ -37,8 +38,8 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
 | [copy-hypnotic](skills/copy-hypnotic) | Writes persuasive copy using presuppositions, pacing and leading, embedded commands, and open loops | Writing persuasive sales pages, VSLs, emails | Tightening or auditing existing copy (use copy-edit) |
-| [copy-offer](skills/copy-offer) | Builds a productized service offer: V5 offer script, package naming, two-tier pricing, anchoring, and objection handling | Pricing or packaging a service offer | Writing the landing page itself |
-| [copy-edit](skills/copy-edit) | Runs Seven Sweeps editing, Expert Panel scoring, content refreshes, and anti-AI slop detection/humanizing | Editing, de-AI-ing, or auditing any copy, including landing page copy audits | Writing new copy from scratch |
+| [copy-offer](skills/copy-offer) | Builds and prices a productized service offer: positioning line, V5 offer script, named package, two tiers, anchored price, and close scripts. Reads research-brand and research-audience JSON | Pricing or packaging a service, or fixing "too expensive" | Free lead magnets or funnel pages (use copy-funnel); posts (use copy-social) |
+| [copy-edit](skills/copy-edit) | Humanizes existing copy: strips AI tells and slop while keeping the writer's voice, flags AI patterns without rewriting, makes point edits, and runs an optional polish pass | "Humanize this", "de-AI this", "does this read as AI", or a final pass before shipping | Writing new copy (use copy-funnel, copy-social, gtm-cold-email); adding persuasion (use copy-hypnotic) |
 | [copy-funnel](skills/copy-funnel) | Writes owned-funnel copy: lead magnet offers, 5-day email courses, opt-in/bridge/thank-you/sales pages, and welcome, abandoned cart, book-a-call, pre-launch, launch, broadcast, and nurture emails | Building a funnel, lead magnet, email course, or lifecycle/launch emails | Cold outreach (use gtm-cold-email) |
 | [copy-social](skills/copy-social) | Writes LinkedIn and X hooks, short and long posts, threads, replies, repurposing, hook teardowns, profile audits, 4-week content calendars, and content interview questions | Any social post, hook, thread, reply, or content plan | Emails and pages (use copy-funnel) |
 
@@ -46,8 +47,7 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
 | [design-funnel](skills/design-funnel) | Builds a working React JSX or HTML funnel or offer landing page from given copy (or marked mock text) and a style (design system, inspiration URL or screenshot, or a plain description), with a drop-in templates folder | Building or mocking up a funnel or landing page | Writing the copy (use copy-funnel); making a design system (use design-system) |
-| [design-system](skills/design-system) | Builds a reusable design system from scratch, or audits and hardens an existing one with automated token guards | Building tokens or components, or auditing visual consistency | One-off page builds |
-| [design-skill-packager](skills/design-skill-packager) | Packages any design system from a custom prompt or website URL into portable `SKILL.md` + `DESIGN.md` files (TypeUI / `awesome-design-skills` format) | Turning a site or design system into a portable design skill | Building pages |
+| [design-system](skills/design-system) | Pulls a design system from a website (Firecrawl) or a brief, packages it as portable `SKILL.md` + `DESIGN.md` files, and optionally ships it as code (tokens CSS, Tailwind preset, guard script); also audits an existing system | A design system, style guide, tokens, a site's colors and fonts, a design skill, or hardening a component library | Building pages (use design-funnel) |
 
 ### Build & QA (`build-*`)
 | Skill | What it does | Use when | Not for |
@@ -61,6 +61,7 @@ Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`,
 
 ```
 skills/<name>/SKILL.md     the skill (plus references/, scripts/, assets/, agents/ as needed)
+rules/anti-slop-rules.md   always-on writing rules; load from ~/.claude/CLAUDE.md with an @ import
 scripts/link.sh            symlink skills into local agent folders and prune stale links
 scripts/package.sh         zip skills for claude.ai upload
 ```

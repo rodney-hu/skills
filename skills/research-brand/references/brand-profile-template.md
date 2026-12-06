@@ -111,4 +111,4 @@ Write `<brand-slug>-brand.json` from `output-template.json`. Copy values from th
 
 ## Design (optional)
 
-Only when the user asked for the design layer. Paste the short summary from `design-system` (colors, fonts, style words) and link its full output. Firecrawl's `branding` scrape format is a quick way to pull colors and fonts. Otherwise write `Not run.`
+Only when the user asked for the design layer. Paste the token line from `design-system` (surface, text, primary, secondary, fonts, style words) and link its `DESIGN.md`. Firecrawl's `branding` scrape format is a quick way to pull colors and fonts. Otherwise write `Not run.`
