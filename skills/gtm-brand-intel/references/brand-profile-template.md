@@ -93,7 +93,7 @@ Fill every section. If a field does not apply, write `N/A: <reason>`. If you gue
 
 ## 6. Handoff
 
-Short fields for `gtm-audience-intel` and `gtm-prospect-brief`. Copy from the sections above. Do not add new facts here.
+Short fields for `gtm-audience-intel` and `gtm-campaign-brief`. Copy from the sections above. Do not add new facts here.
 
 ```yaml
 brand_name:
