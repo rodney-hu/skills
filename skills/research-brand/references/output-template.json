@@ -1,0 +1,61 @@
+{
+  "skill": "research-brand",
+  "brand_name": "",
+  "url": "",
+  "source_type": "website | youtube | linkedin | other",
+  "date": "YYYY-MM-DD",
+  "quality": "PASS | THIN_DATA | INSUFFICIENT_DATA",
+  "quality_notes": [],
+  "inferred_fields": [],
+  "sources": [
+    { "url": "", "type": "website | youtube | linkedin | search | user_provided" }
+  ],
+  "one_line": "",
+  "core_offer": "",
+  "offer_type": "",
+  "promise": "",
+  "price_signal": "",
+  "core_mechanism": "",
+  "mechanism_steps": [],
+  "cta_pattern": "",
+  "friction": "low | medium | high",
+  "other_ways_in": [],
+  "niche": "",
+  "who_they_serve": "",
+  "positioning": "",
+  "differentiators": [],
+  "themes": [],
+  "owned_channels": [
+    { "name": "", "url": "" }
+  ],
+  "brand_voice": "",
+  "voice_dials": {
+    "formality": "",
+    "complexity": "",
+    "energy": "",
+    "pov": "",
+    "sentence_length": ""
+  },
+  "archetype": { "name": "", "reason": "" },
+  "voice_do": [],
+  "voice_dont": [],
+  "words_use": [],
+  "words_avoid": [],
+  "voice_samples": [
+    { "text": "", "source": "" }
+  ],
+  "proof_signals": [
+    { "type": "number | client | testimonial | press | credential", "text": "", "source": "" }
+  ],
+  "observations": [
+    { "text": "", "source": "" }
+  ],
+  "relevance": [
+    { "opening": "", "because": "" }
+  ],
+  "gaps": {
+    "not_found": [],
+    "weak_spots": []
+  },
+  "design": "not run"
+}

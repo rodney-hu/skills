@@ -1,0 +1,71 @@
+{
+  "skill": "research-audience",
+  "brand": "",
+  "url": "",
+  "buyer_type": "b2b | b2c",
+  "focus_offer": "",
+  "quality": "PASS | THIN_DATA | INSUFFICIENT_DATA",
+  "quality_notes": [],
+  "sources": [
+    { "url": "", "type": "website | review | community | case_study | user_provided" }
+  ],
+  "icp": {
+    "in_their_words": "",
+    "who_to_skip": [],
+    "b2b": {
+      "company_type": "",
+      "size_and_stage": "",
+      "job_titles": [],
+      "economic_buyer": "",
+      "buying_triggers": [],
+      "buying_process": "",
+      "where_they_look": []
+    },
+    "b2c": {
+      "who_they_are": "",
+      "where_they_are_stuck": "",
+      "archetype": { "name": "", "reason": "" },
+      "budget_and_buying": "",
+      "where_they_look": []
+    }
+  },
+  "target_archetype": "",
+  "audience_problem": "",
+  "pains": [
+    {
+      "pain": "",
+      "fear": "",
+      "desire": "",
+      "cost_of_inaction": { "what_they_lose": "", "basis": "source | estimate", "source": "" }
+    }
+  ],
+  "audience_desires": [],
+  "audience_fears": [],
+  "voice_of_customer": [
+    { "quote": "", "tag": "verbatim | synthesized", "source": "", "theme": "pain | fear | desire | objection | trigger | result" }
+  ],
+  "activation_language": [
+    { "quote": "", "source": "" }
+  ],
+  "activation_moments": [
+    { "moment": "", "what_happens": "" }
+  ],
+  "old_way_new_way": [
+    { "old_way": "", "old_result": "", "new_way": "", "new_result": "" }
+  ],
+  "transformation_statement": "From ... to ...",
+  "audience_identity_trigger": "",
+  "core_insight": "",
+  "messaging": {
+    "positioning": "For [ICP] who [pain], [brand] is the [category] that [key difference]",
+    "core_promise": "",
+    "cost_of_inaction": "",
+    "angles": { "pain": "", "desire": "", "identity": "" },
+    "hooks": [],
+    "objections": [ { "objection": "", "answer": "" } ],
+    "proof_points": [],
+    "cta_options": [],
+    "words_use": [],
+    "words_avoid": []
+  }
+}

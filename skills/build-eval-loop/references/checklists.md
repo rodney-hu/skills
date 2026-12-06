@@ -10,7 +10,7 @@ Pick the checks a task needs and copy them into the contract with an ID. Each is
 | C2 | Written in the buyer's words; no jargon ("leverage", "seamless", "unlock") | reviewer + grep for banned words |
 | C3 | One call to action per page or section | reviewer counts CTAs |
 | C4 | Every claim is backed by a number, example, or source; no invented stats | reviewer lists each claim and its backing |
-| C5 | No AI tells (`copy-edit` Mode D/E anti-slop pass) | reviewer or script output |
+| C5 | No AI tells (`copy-edit` Humanize or Detect pass) | reviewer or script output |
 | C6 | Tight: no sentence that doesn't move the reader forward | reviewer flags cuttable lines |
 
 ## Design (D)

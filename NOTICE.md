@@ -5,6 +5,16 @@ MIT License. Merges and adapts:
 - `coreyhaines31/marketingskills` (`copy-editing`, MIT License)
 - `petergyang/no-ai-slop` (MIT License)
 - `blader/humanizer` (MIT License)
+- Edit modes adapted from Profound's `improved-copywriting` and Wispr Flow's `copy-editing` skills (`retieedra-profound/skills-marketing-library`, MIT License)
+- Word swaps drawn from the Plain English Campaign A-Z of Alternative Words, the Australian Government Style Manual, and plainlanguage.gov
 
 ## copy-social
 MIT License. The `references/x-growth/` files are adapted from `sergebulaev/x-skills` (Creative Content Crafts, MIT License).
+
+## rules/anti-slop-rules.md
+MIT License. Condenses rules from:
+- `hardikpandya/stop-slop` (MIT License)
+- `blader/humanizer` (MIT License)
+
+## design-system
+MIT License. The `SKILL.md` + `DESIGN.md` package format in `references/package-templates.md` follows `bergside/awesome-design-skills` (TypeUI, MIT License).

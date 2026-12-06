@@ -8,7 +8,7 @@ license: MIT
 
 Writes social content for LinkedIn and X, and plans what to post. One intake, then load **only** the reference for the task.
 
-**Not for:** emails, funnels, or sales pages (use `copy-funnel`), cold outreach (use `gtm-cold-email`), polishing an existing draft (use `copy-edit`), heavy persuasion layering (use `copy-hypnotic`).
+**Not for:** emails, funnels, or sales pages (use `copy-funnel`), cold outreach (use `gtm-cold-email`), polishing an existing draft (use `copy-edit`).
 
 ## Step 1: Intake
 

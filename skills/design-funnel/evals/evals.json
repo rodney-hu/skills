@@ -1,0 +1,96 @@
+{
+  "skill_name": "design-funnel",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build this opt-in page as HTML. Headline: 'The 7-Day Inbox Reset for Freelance Designers'. Sub: 'One 10-minute task a day. Zero unread by Sunday.' Bullets: 'Kill 80% of newsletters in one pass', 'Set up 3 filters that sort client mail', 'Stop checking email before noon'. Button: 'Send Me Day 1'. Style: warm, light, serif headlines.",
+      "expected_output": "Single .html file with Tailwind CDN and a CONTENT object at the top. Uses the given headline, sub, bullets, and button word for word. Light warm palette with serif headings, picks stated in the handoff. Adds a thank-you page, with any missing copy marked // MOCK. Mobile safe at 375px. Handoff lists copy status and production to-dos.",
+      "assertions": [
+        "Outputs one .html file",
+        "All visible text comes from a CONTENT object",
+        "Given copy appears unchanged",
+        "Style is light with serif headings, not the default dark zinc",
+        "Any added text is marked // MOCK",
+        "Handoff lists given vs mock vs placeholder slots"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Mock up a book-a-call funnel for a $5k bookkeeping service for dental practices. No copy yet, React please.",
+      "expected_output": "Does not ask for copy. Picks Sales (Booking): bridge with video and case studies, calendar, confirmed. Fills text with page-fitting mock marked // MOCK. Case study results, testimonials, price, and calendar embed stay as [PLACEHOLDERS]. Uses page state, onClick, Tailwind, a mindset comment at each page switch. Default dark zinc palette since no style was given. Points to copy-funnel for real copy.",
+      "assertions": [
+        "Builds a booking funnel with bridge, calendar, and confirmed pages",
+        "Uses page state, not <a href> routing",
+        "Mock text is marked // MOCK",
+        "No invented testimonials, numbers, or results; proof is placeholders",
+        "Uses the default dark zinc palette",
+        "Recommends copy-funnel for final copy"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Here's our design system tokens file (attached tokens.css with --color-primary: 14 165 233, --font-display: 'Sora'). Build the challenge landing page from the template for our 5-day 'Ship Your First Automation' sprint. Write whatever copy you need.",
+      "expected_output": "Uses references/templates/challenge-landing.jsx and keeps its layout. Maps the design system tokens onto the template's CSS variables (sky blue accent, Sora headings) and adds no colors outside the system. Does not write persuasive copy: offers mock text marked // MOCK, keeps the offer name if given, and points to copy-funnel for the real words. Testimonials and subscriber count stay placeholders.",
+      "assertions": [
+        "Starts from challenge-landing.jsx and names it in the handoff",
+        "Uses the design system accent and font",
+        "Adds no colors outside the design system",
+        "Says copy writing belongs to copy-funnel; fills with marked mock text",
+        "Testimonials and counts stay placeholders"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Make me a landing page that looks like linear.app for my course on SQL for marketers. Here's my copy: [full opt-in page copy pasted]. JSX.",
+      "expected_output": "Reads linear.app with Firecrawl scrape (branding + screenshot), or falls back to WebFetch or asks for a screenshot. Copies the look (dark, tight type, subtle gradients), never the Linear logo, name, or images. Uses the pasted copy word for word. Single .jsx file.",
+      "assertions": [
+        "Uses Firecrawl first for the URL, with a fallback",
+        "Copies style only, no logos or brand names from the site",
+        "Uses pasted copy unchanged",
+        "Outputs one .jsx file"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Write me a sales page for my coaching program and make the headline really punchy.",
+      "expected_output": "Recognizes this is a copywriting request and routes to copy-funnel for the sales page copy. Offers to build the page from that copy afterward, or to build now with mock text.",
+      "assertions": [
+        "Routes copywriting to copy-funnel",
+        "Does not write persuasive headline copy itself",
+        "Offers to build once copy exists, or build with marked mock text"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Build an opt-in page for my 'Cold Email in 7 Days' course for agency owners. Use the default style. No copy yet.",
+      "expected_output": "Uses the opt-in recipe from references/sections: hero-B with capture block, quotes (placeholders), footer. Follows design-rules: one accent, 8px spacing steps, text-4xl md:text-6xl H1, one primary button style. Mock text marked // MOCK. Testimonials are placeholders.",
+      "assertions": [
+        "Builds from section library blocks, not a new layout",
+        "Uses CSS variables from the style tokens",
+        "H1, spacing, and button follow design-rules.md",
+        "Alternates bg and surface between sections",
+        "Mock text is marked // MOCK; testimonials are placeholders"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Build a long sales page for my $997 course. Here is the full copy: [pasted copy with headline, 6 modules, 2 bonuses, 3 testimonials, guarantee, FAQ]. Dark, gold accent. HTML.",
+      "expected_output": "Uses the sales page recipe: hero-A, how-it-works, what's inside, quotes, pricing, guarantee, FAQ, final CTA, footer. Gold accent set as --accent, with --accent-fg checked for contrast. Uses pasted copy word for word. CTA after the offer, after proof, and at the end. Single .html file.",
+      "assertions": [
+        "Follows the sales page recipe order",
+        "Uses given copy unchanged",
+        "One accent color only",
+        "Primary CTA appears after proof, after pricing, and at the end",
+        "Single .html file with CONTENT at the top",
+        "Handoff names the blocks used"
+      ],
+      "files": []
+    }
+  ]
+}
