@@ -1,13 +1,13 @@
 ---
 name: research-audience
-description: "Researches who a brand sells to and packages it as one JSON file: ICP (B2B or B2C template), pains with cost of inaction, fears, desires, real quotes from reviews and testimonials, and core messaging elements (positioning, promise, angles, objections, hooks, CTAs). Uses Firecrawl by default. Use when you need audience research or messaging inputs for a brand, after gtm-brand-intel; not for researching the brand itself (use gtm-brand-intel) or writing finished emails, pages, or posts (use copy-funnel or copy-social)."
+description: "Researches who a brand sells to and packages it as one JSON file: ICP (B2B or B2C template), pains with cost of inaction, fears, desires, real quotes from reviews and testimonials, and core messaging elements (positioning, promise, angles, objections, hooks, CTAs). Uses Firecrawl by default. Use when you need audience research or messaging inputs for a brand, after research-brand; not for researching the brand itself (use research-brand) or writing finished emails, pages, or posts (use copy-funnel or copy-social)."
 ---
 
 # Research Audience
 
 Finds out who a brand sells to, what hurts, what it costs them to wait, and what to say. One brand in, one JSON file out, ready for agents.
 
-**Not for:** researching the brand's offer, niche, or voice (use `gtm-brand-intel`), writing finished emails, pages, or sequences (use `copy-funnel`), writing posts for a platform (use `copy-social`), cold emails (use `gtm-cold-email`), pricing the offer (use `copy-offer`), studying competitors' campaigns (future competitor intel skill).
+**Not for:** researching the brand's offer, niche, or voice (use `research-brand`), writing finished emails, pages, or sequences (use `copy-funnel`), writing posts for a platform (use `copy-social`), cold emails (use `gtm-cold-email`), pricing the offer (use `copy-offer`), studying competitors' campaigns (future competitor intel skill).
 
 ## Step 1: Intake
 
@@ -15,7 +15,7 @@ Ask only for what is missing. Never invent facts.
 
 | Input | Notes |
 |---|---|
-| Brand Profile | Output of `gtm-brand-intel`. Required. Read its Handoff: `brand_name`, `url`, `core_offer`, `niche`, `who_they_serve`, `positioning`, `core_mechanism`, `proof_signals`, `cta_pattern`, `brand_voice`. If missing, run `gtm-brand-intel` first. Do not do brand research here |
+| Brand Profile | Output of `research-brand` (`<brand-slug>-brand.json`). Required. Read its keys: `brand_name`, `url`, `core_offer`, `niche`, `who_they_serve`, `positioning`, `core_mechanism`, `proof_signals`, `cta_pattern`, `brand_voice`. If missing, run `research-brand` first. Do not do brand research here |
 | Buyer type | `b2b` (a company buys) or `b2c` (a person buys, including creators and coaches). Infer from the Brand Profile if not given |
 | Focus offer | Which offer to research for, if the brand has more than one |
 | Extra sources | Optional: call notes, survey answers, support tickets, review exports. Treat as the best source of real quotes |
@@ -44,7 +44,7 @@ Ask only for what is missing. Never invent facts.
 ## Rules
 
 1. **Real quotes beat made-up ones.** Every quote has `tag` `verbatim` (with `source` URL) or `synthesized`. `activation_language` holds only verbatim quotes, 3 or more. If you cannot find 3, set `quality` to `THIN_DATA` and say why.
-2. **No invented proof or numbers.** Proof comes from the Brand Profile or sources. A cost of inaction may be estimated only if marked `"basis": "estimate"` with the reasoning.
+2. **No invented proof or numbers.** Proof comes from the brand file's `proof_signals` (list of {type, text, source}) or audience sources. A cost of inaction may be estimated only if marked `"basis": "estimate"` with the reasoning.
 3. **Pain and cost of inaction lead.** They are the core of the messaging. Never drop them to make room.
 4. **Specific beats general.** "Month 6 with no new clients", not "struggling to grow". If a line fits any audience, rewrite it.
 5. **Use their words.** Pains, desires, and hooks use the buyer's phrasing, not marketing words.
@@ -69,4 +69,4 @@ A JSON file named `<brand-slug>-audience.json`, matching `references/output-temp
 
 ## Pairs with
 
-`gtm-brand-intel` (run first) · `gtm-campaign-brief` (reads this JSON) · `copy-funnel` (turns the messaging into funnels and emails) · `copy-social` (turns hooks and angles into posts) · `gtm-cold-email` (uses pains and real quotes) · `design-funnel` (uses core insight and transformation)
+`research-brand` (run first) · `gtm-campaign-brief` (reads this JSON) · `copy-funnel` (turns the messaging into funnels and emails) · `copy-social` (turns hooks and angles into posts) · `gtm-cold-email` (uses pains and real quotes) · `design-funnel` (uses core insight and transformation)
