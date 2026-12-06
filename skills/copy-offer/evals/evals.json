@@ -1,0 +1,70 @@
+{
+  "skill_name": "copy-offer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me price my service. I build email funnels for online fitness coaches who sell programs. They have Instagram followers but no email list, so launches flop. I can handle about 6 clients and want $20k a month.",
+      "expected_output": "Should run the full build. Should write a positioning line that names the way, the problem, and the person. Should build a V5 script with a root cause and a 3-step consequence chain. Should list deliverables in 4 groups, name the package in 2 to 4 words, split into 2 tiers with one price each (Tier 2 at 2 to 3x), run worth-to-me math (20k / price) and worth-to-client math, give an anchor before the price, and return the 10-part output.",
+      "assertions": [
+        "Positioning line names a specific way, problem, and person",
+        "V5 script includes a root cause and a consequence chain",
+        "Deliverables grouped as core, supporting, strategic, infrastructure",
+        "Exactly 2 named tiers, one monthly price each, Tier 2 at 2 to 3x",
+        "Shows income math using the $20k goal and 6-client capacity",
+        "Anchor statement comes before the price",
+        "No hourly rates or line-item pricing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Clients keep telling me my $4,000/month LinkedIn ghostwriting is too expensive. What do I do?",
+      "expected_output": "Should take the diagnose route. Should treat 'too expensive' as unclear value, not a reason to cut price. Should check for an outcome anchor, the consequence chain, a named package, and a Ferrari tier, using the diagnose table. Should give a re-anchor script (hire cost or the client's key outcome) and a stronger V5 script. Should load the social ghostwriting example.",
+      "assertions": [
+        "Does not recommend lowering the price as the first fix",
+        "Uses the diagnose table (anchor, consequence chain, package, Ferrari tier)",
+        "Gives a re-anchor script tied to an outcome or hire cost",
+        "Rewrites or strengthens the V5 script",
+        "Suggests adding a Ferrari tier if one does not exist"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to offer done-for-you bookkeeping. What should I charge?",
+      "expected_output": "Should ask one intake message for the missing inputs (audience, problem, outcome, capacity, income goal) instead of guessing. Should not build tiers or quote a price before the audience and problem are known.",
+      "assertions": [
+        "Asks for missing inputs in one message",
+        "Asks who the audience is and what problem it solves",
+        "Asks for capacity and income goal",
+        "Does not invent an audience or quote a price yet"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Build an offer for Acme Studio using these files. [acme-brand.json has core_offer 'brand video production', who_they_serve 'Series A SaaS companies', proof_signals with 2 case studies. acme-audience.json has pains with cost_of_inaction like 'demo calls drag on because buyers don't get the product', and objections 'too pricey vs freelancers'.]",
+      "expected_output": "Should fill service, audience, problem, and proof from the brand and audience files before asking anything. Should use the audience pains and cost of inaction in the V5 consequence chain and the objections in the close scripts. Should only use the 2 real case studies as proof and not invent results. Should ask only for what the files do not hold (capacity, income goal).",
+      "assertions": [
+        "Reads inputs from brand.json and audience.json instead of re-asking",
+        "Uses cost_of_inaction in the V5 consequence chain",
+        "Handles the 'too pricey vs freelancers' objection with an anchor",
+        "Uses only the given proof; invents no client results",
+        "Asks only for missing inputs such as capacity and income goal"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I sell a newsletter package at $3k and a social package at $3k. A client wants both. How do I price that, and how do I raise my prices over time? I'm at 9 of 10 client slots.",
+      "expected_output": "Should apply the bundle rule (10 to 20% off for separate services bought together) and show the math. Should explain the 80% capacity rule: at 9 of 10 they are past 80%, so the next inquiry gets the next price tier, and base-rate clients are replaced over time. Should not offer a per-unit break, since the work is different.",
+      "assertions": [
+        "Applies a 10 to 20% bundle discount with the math shown",
+        "Does not use a per-unit break for different services",
+        "Explains the 80% capacity rule",
+        "Says the next inquiry should be quoted at a higher price"
+      ],
+      "files": []
+    }
+  ]
+}

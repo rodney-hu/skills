@@ -1,69 +1,78 @@
 ---
 name: design-funnel
-description: "Builds a working, deployable React JSX or HTML funnel prototype or brand-matched offer landing page (challenge, course, sprint, bootcamp, workshop). Use when building or mocking up a funnel or landing page."
+description: "Builds a working React JSX or HTML funnel prototype or offer landing page from copy you give it (or mock text) and a style (design system, inspiration, or a plain description), with optional templates. Use when building or mocking up a funnel or landing page; not for writing the copy (use copy-funnel) or making a design system (use design-system)."
 ---
 
 # Design Funnel
 
-Builds deployable, conversion-architecture-correct funnels and offer landing pages from a URL or brief. All copy lives in a single top-level `CONTENT` object so re-branding is a one-block edit.
+Builds the funnel. It does not write the copy. Copy in (or mock text), style in, one working `.jsx` or `.html` file out. All words live in one `CONTENT` object at the top, so swapping copy is a one-block edit.
 
-## Choose the Mode
+**Not for:** writing headlines, emails, or page copy (use `copy-funnel`), making, auditing, or packaging a design system (use `design-system`), planning the campaign (use `gtm-campaign-brief`).
 
-| Mode | Use When | Reference / Template |
+## Step 1: Intake (one message)
+
+Ask only for what is missing. Skip anything already given.
+
+| Input | Accepts | If missing |
 |---|---|---|
-| **Mode 1: Multi-Step Funnel Prototype** | Booking funnel, VSL bridge, opt-in → thank you, or full sales flow | [references/content-schemas.md](references/content-schemas.md) |
-| **Mode 2: Offer / EEC Landing Page** | Single brand-matched page framed as `challenge`, `course`, `sprint`, `bootcamp`, or `workshop` | [assets/eec-template.jsx](assets/eec-template.jsx), [references/framing-modes.md](references/framing-modes.md), [references/token-mapping.md](references/token-mapping.md), [references/copy-principles.md](references/copy-principles.md) |
+| Goal | Collect emails, book calls, sell, educate | Infer from the CTA (Step 2) |
+| Build | Multi-step funnel or single offer page, and which pages | Ask |
+| Copy | `copy-funnel` output, `gtm-campaign-brief` JSON, pasted text, a doc | Mock text (Rule 3) |
+| Style | Design system, inspiration (URL or screenshot), or a plain description | Default palette in `references/style-tokens.md` |
+| Template | A file in `references/templates/`, or "none" | Pick the closest match, or build from schemas |
+| Format | React JSX or standalone HTML | Ask |
 
----
+## Step 2: Route
 
-## Phase 1 — Intake Interview (4 Questions, One Message)
-
-Ask all missing questions together — never stagger them, and skip anything already answered:
-1. **Goal** — What should this accomplish? *(collect emails, book calls, sell a course, launch a challenge)*
-2. **Offer & Framing** — What is the visitor getting, and (for landing pages) which framing (`challenge` default, `course`, `sprint`, `bootcamp`, `workshop`)?
-3. **URL** — Company/brand URL for brand voice, visual tokens, audience language, and proof.
-4. **Output format** — React JSX (single `.jsx` file) or standalone HTML (single `.html` file)?
-
----
-
-## Phase 2 — Brand Research & Auto-Detection
-
-Fetch the URL (or consume `research-brand` / `research-audience` output if present) and extract: brand name + tagline, core offer/mechanism, primary CTA pattern, audience language, primary pain, proof signals, tone, price signals, and brand colors/typography.
-
-| Primary CTA Signal | Inferred Funnel Category |
+| Need | Load |
 |---|---|
-| "Book a call", "Schedule", "Apply" | **Sales (Booking)** |
-| "Download", "Get free", "Join challenge", "Register" | **Leads** |
-| "Buy now", "Get instant access", "Enroll", "Start today" | **Sales (Direct)** |
-| "Watch", "Learn", "Get the training", "Free workshop" | **Educational** |
+| Pick funnel type, page set, CONTENT slots | `references/page-schemas.md` |
+| Compose the page from tested blocks and page recipes | `references/sections/README.md`, then the block files it lists |
+| Look and spacing rules (type, 8px grid, color, rhythm, buttons) | `references/design-rules.md` |
+| JSX or HTML build rules, mobile rules | `references/build-rules.md` |
+| Turn a style input into tokens | `references/style-tokens.md` |
+| Start from a saved layout | `references/templates/README.md`, then the template |
 
-**Category mismatch warnings (warn, recommend, never block):**
-- High-ticket ($1k+) Sales funnel without an Educational layer → suggest VSL Bridge / Mini-Training first.
-- Free offer in a Sales funnel → suggest Leads category.
+CTA to funnel category, when the goal is not stated:
 
----
+| CTA says | Category |
+|---|---|
+| "Book a call", "Schedule", "Apply" | Sales (Booking) |
+| "Download", "Get free", "Join", "Register" | Leads |
+| "Buy now", "Enroll", "Get instant access" | Sales (Direct) |
+| "Watch", "Get the training", "Free workshop" | Educational |
 
-## Phase 3 — Architecture & Build
+Warn, recommend, never block: a $1k+ sales funnel with no educational step (suggest a VSL bridge or mini-training first); a free offer in a sales funnel (suggest Leads).
 
-### Mode 1: Multi-Step Funnel Prototype
-- Select funnel type: **Leads** (Opt-in, Challenge, Webinar), **Educational** (VSL Bridge, Mini-Training, Case Study), or **Sales** (Booking, Long-form Sales, Course Launch).
-- Populate `CONTENT` from [references/content-schemas.md](references/content-schemas.md) using real brand language (brackets only for missing data).
-- **JSX rules:** single `.jsx`, `page` state for multi-view navigation (no `<a href>` routing), Tailwind utilities only, `onClick` instead of `<form>`, all copy from `CONTENT`, 1-line psychological transition comment at each page switch.
-- **HTML rules:** single `.html`, Tailwind Play CDN, `display: none` page toggles, `CONTENT` JS object at top.
-- **Mobile & visual defaults:** 375px-safe (`text-3xl` H1, `text-base` body, `w-full md:w-auto` CTAs, `flex-col md:flex-row`), dark zinc system (`#09090b` bg, `#18181b` surface, `#27272a` border) + brand accent (`#6366f1` fallback).
+## Step 3: Build
 
-### Mode 2: Offer / EEC Landing Page
-- Load [references/framing-modes.md](references/framing-modes.md) to match vocabulary (`challenge` / `course` / `sprint` / `bootcamp` / `workshop`), [references/token-mapping.md](references/token-mapping.md) to extract brand colors/fonts into tokens, and [references/copy-principles.md](references/copy-principles.md) for headline/bullet/CTA craft.
-- Start from [assets/eec-template.jsx](assets/eec-template.jsx) and populate every slot in `CONTENT` from brand + audience research.
+1. **Template.** List `references/templates/`. Use the one that matches the funnel type and pages. Keep its layout and section order. No match: use the page recipe in `sections/README.md`.
+2. **Style.** Turn the style input into tokens with `style-tokens.md`. Order when several are given: design system, then inspiration, then description, then default.
+3. **Copy.** Map given copy into `CONTENT` word for word. Fill gaps with mock text or placeholders (Rule 3).
+4. **Build** the page from section blocks, following `design-rules.md` and `build-rules.md`. Do not invent layouts the library already has. A new layout is fine only when no block fits, and it still follows `design-rules.md`.
+5. **Check** `design-rules.md`'s closing check and the done list below.
 
----
+## Rules
 
-## Phase 4 — Output & Handoff
+1. **Build only.** Never rewrite given copy. If copy is weak or missing a section, say so in the handoff and point to `copy-funnel`.
+2. **One file, one CONTENT object.** Every visible word comes from `CONTENT`. Never multi-file.
+3. **Copy order: given copy first, then mock, then placeholder.** Mock text fits the page and is marked `// MOCK` in `CONTENT`. Proof, numbers, names, prices, dates, and links are always `[PLACEHOLDERS]`, never mocked.
+4. **Never fake proof.** No invented testimonials, counts, logos, or results, even as mock.
+5. **Style from input, not taste.** Use the given tokens exactly. Only fall back to the default palette when no style input exists.
+6. **Read URLs with Firecrawl first** (`firecrawl_scrape` with `branding` and `screenshot` formats). Fallback: WebFetch, or ask for a screenshot.
+7. **Blocks and rules first.** Build from `sections/` and `design-rules.md`. Mobile first: every page works at 375px.
+8. **One CTA target per page.** It can repeat, never split.
 
-Deliver the single `.jsx` or `.html` artifact with a brief handoff note:
-1. Mode, category/framing, and one-sentence rationale (plus any mismatch warning).
-2. Slots populated from brand research vs. remaining `[PLACEHOLDERS]`.
-3. Production TODOs (wire form/CTA to email platform, embed calendar/VSL, swap proof screenshots, strip prototype step-nav).
+## Output
 
-## Constraints
-- Never build before intake is complete. Never invent brand copy or metrics (use `[PLACEHOLDERS]`). Never multi-file.
+The single `.jsx` or `.html` file, then a short handoff note:
+
+1. Funnel type and pages built, template used (or "none"), style source, and any category warning.
+2. Copy status: which `CONTENT` slots are given copy, `// MOCK`, or `[PLACEHOLDER]`.
+3. Production to-dos: wire forms and CTAs, embed calendar or video, add real proof, remove prototype step nav.
+
+Done when: the file runs with no errors, it passes the `design-rules.md` check, every visible word is in `CONTENT`, given copy is unchanged, no proof is invented, every mock is marked, the page works at 375px, and the handoff lists every placeholder.
+
+## Pairs with
+
+`copy-funnel` (writes the copy first) · `gtm-campaign-brief` (plan and asset list) · `design-system` (style input: DESIGN.md or tokens CSS) · `copy-edit` (polish copy before the build)

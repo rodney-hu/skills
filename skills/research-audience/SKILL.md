@@ -69,4 +69,4 @@ A JSON file named `<brand-slug>-audience.json`, matching `references/output-temp
 
 ## Pairs with
 
-`research-brand` (run first) · `gtm-campaign-brief` (reads this JSON) · `copy-funnel` (turns the messaging into funnels and emails) · `copy-social` (turns hooks and angles into posts) · `gtm-cold-email` (uses pains and real quotes) · `design-funnel` (uses core insight and transformation)
+`research-brand` (run first) · `gtm-campaign-brief` (reads this JSON) · `copy-funnel` (turns the messaging into funnels and emails) · `copy-social` (turns hooks and angles into posts) · `gtm-cold-email` (uses pains and real quotes)

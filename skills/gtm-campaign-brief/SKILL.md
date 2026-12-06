@@ -19,7 +19,7 @@ Ask only for what is missing. Never invent facts.
 | Audience JSON (`<brand>-audience.json`): ICP, pains with cost of inaction, desires/fears, voice of customer, messaging | `research-audience` | Yes |
 | Campaign goal | User: leads, sales, signups, calls, or reactivation | Yes (default: leads) |
 | Constraints | User: budget, timeline, channels on/off, who builds | No |
-| Design system | `design-system` or `design-skill-packager` | No: adds a Visual line |
+| Design system | `design-system` (its `DESIGN.md`) | No: adds a Visual line |
 | Competitor JSON (`<brand>-competitors.json`): gaps, angles, proven campaigns, quick wins | `research-competitor` | No: fills the Competitor angle, see Rules |
 | Mode | Client (we run it) or Prospect (we pitch it) | No (default: Client) |
 
