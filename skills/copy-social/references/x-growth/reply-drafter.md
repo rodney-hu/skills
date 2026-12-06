@@ -55,7 +55,7 @@ small account; add value or skip it.
    most one per reply, never swap one for a period), strip reveal bridges and
    sincerity openers ("not gonna lie", "let me be honest"). Leave the rhythm
    alone; never insert a fragment for punch. Keep each variant under 280
-   chars (emoji = 2). One idea per reply. Canonical rules: `copy-edit` (Mode D anti-slop).
+   chars (emoji = 2). One idea per reply. Canonical rules: `copy-edit` (Humanize mode).
 6. **Approval card.** Show the thread context, the variants, the reply-vs-quote
    recommendation, and the target URL.
 9. **On approval.** Return the final post/thread or reply as clean copy-paste blocks ready for X or Buffer.

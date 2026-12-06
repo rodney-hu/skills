@@ -32,7 +32,7 @@ The live NeoSoft demo page at https://neosoft-demo.vercel.app, with the hero h1 
 - C1 | A reader gets the point in 5 seconds: the headline states the outcome | reviewer reads headline only
 - C2 | Written in the buyer's words; no jargon ("leverage", "seamless", "unlock") | reviewer + grep for banned words
 - C4 | Every claim is backed by a number, example, or source; no invented stats | reviewer lists each claim and its backing
-- C5 | No AI tells (`copy-edit` Mode D/E anti-slop pass) | reviewer or script output
+- C5 | No AI tells (`copy-edit` Humanize or Detect pass) | reviewer or script output
 - D1 | 375px wide: no horizontal scroll | screenshot + `scrollWidth <= 375`
 - D2 | Hierarchy reads headline, then proof, then CTA | 375px and 1280px screenshots
 - D5 | Mobile and desktop screenshots saved this round | files in `.eval/rounds/<n>/`
