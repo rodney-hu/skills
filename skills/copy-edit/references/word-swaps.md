@@ -1,6 +1,6 @@
 # Word swaps
 
-Plain words for stiff ones. Swap only when the plain word reads better in the writer's voice. Sources: Plain English Campaign A-Z of Alternative Words, Australian Government Style Manual, plainlanguage.gov.
+Plain words for stiff ones. Swaps only: which words to cut is set by the root No AI Slop rules and `humanize-rules.md`. Swap only when the plain word reads better in the writer's voice. Sources: Plain English Campaign A-Z of Alternative Words, Australian Government Style Manual, plainlanguage.gov.
 
 ## AI and corporate words
 
@@ -68,4 +68,4 @@ accelerate, expedite → speed up · accomplish → do, finish · accordingly, c
 
 ## Cut entirely
 
-a total of · absolutely · as a matter of fact · all things being equal · at the end of the day · basically · in the final analysis · it should be understood · last but not least · obviously · of course · quite · the fact of the matter is · to all intents and purposes · very · really
+a total of · as a matter of fact · all things being equal · at the end of the day · basically · in the final analysis · it should be understood · last but not least · obviously · of course · quite · the fact of the matter is · to all intents and purposes · very
