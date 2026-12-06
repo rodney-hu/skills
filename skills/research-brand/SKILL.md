@@ -1,13 +1,13 @@
 ---
 name: research-brand
-description: "Researches a company or creator and writes a Brand Profile that shows we understand them: their offer, niche, voice, proof, and where we are relevant, plus a JSON handoff file. Uses Firecrawl by default. Use when researching a brand before outreach, copy, or a campaign brief; not for audience personas or messaging (use research-audience), visual style (use design-system), or competitor research."
+description: "Researches a company or creator and writes a Brand Profile that shows we understand them: their offer, niche, voice, proof, and where we are relevant, plus a JSON handoff file. Uses Firecrawl by default. Use when researching a brand before outreach, copy, or a campaign brief; not for audience personas or messaging (use research-audience), visual style (use design-system), or competitor research (use research-competitor)."
 ---
 
 # Research Brand
 
 Reads a brand's public pages and writes one Brand Profile. The goal is to **show we understand them and show why we are relevant**: what they sell, who they sell to, how they sound, and what we noticed that most people would miss. Every source ends in the same output, so the next skill always gets the same shape.
 
-**Not for:** audience personas, pains, or messaging (use `research-audience`), colors, fonts, and visual style (use `design-system`), campaign briefs (use `gtm-campaign-brief`), competitor or market research (future competitor intel skill).
+**Not for:** audience personas, pains, or messaging (use `research-audience`), colors, fonts, and visual style (use `design-system`), campaign briefs (use `gtm-campaign-brief`), competitor or market research (use `research-competitor`).
 
 ## Step 1: Intake
 
