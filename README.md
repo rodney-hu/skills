@@ -1,6 +1,6 @@
 # Agent Skills (`rodney-hu/skills`)
 
-17 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
+16 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
 *(Personal & private skills, including spec-demo, live separately in `my-skills/` of the private `rodney-hu/foundations` repo. Install them the same way with that repo's link script.)*
 
@@ -33,13 +33,12 @@
 | [gtm-clay-challenge](skills/gtm-clay-challenge) | Generates Clay Cup-style practice briefs with rubrics or timed 30-question data drills; Clay by default, any GTM tool works | Clay or GTM practice, drills, hints | Real prospecting |
 
 ### Copy & Offers (`copy-*`)
-Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`, or `gtm-cold-email` (the asset) → `copy-hypnotic` (persuasion layer) → `copy-edit` (final polish).
+Copy stack order: `copy-offer` (what you sell) → `copy-funnel`, `copy-social`, or `gtm-cold-email` (the asset) → `copy-edit` (final polish).
 
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
-| [copy-hypnotic](skills/copy-hypnotic) | Writes persuasive copy using presuppositions, pacing and leading, embedded commands, and open loops | Writing persuasive sales pages, VSLs, emails | Tightening or auditing existing copy (use copy-edit) |
 | [copy-offer](skills/copy-offer) | Builds and prices a productized service offer: positioning line, V5 offer script, named package, two tiers, anchored price, and close scripts. Reads research-brand and research-audience JSON | Pricing or packaging a service, or fixing "too expensive" | Free lead magnets or funnel pages (use copy-funnel); posts (use copy-social) |
-| [copy-edit](skills/copy-edit) | Humanizes existing copy: strips AI tells and slop while keeping the writer's voice, flags AI patterns without rewriting, makes point edits, and runs an optional polish pass | "Humanize this", "de-AI this", "does this read as AI", or a final pass before shipping | Writing new copy (use copy-funnel, copy-social, gtm-cold-email); adding persuasion (use copy-hypnotic) |
+| [copy-edit](skills/copy-edit) | Humanizes existing copy: strips AI tells and slop while keeping the writer's voice, flags AI patterns without rewriting, makes point edits, and runs an optional polish pass | "Humanize this", "de-AI this", "does this read as AI", or a final pass before shipping | Writing new copy (use copy-funnel, copy-social, gtm-cold-email) |
 | [copy-funnel](skills/copy-funnel) | Writes owned-funnel copy: lead magnet offers, 5-day email courses, opt-in/bridge/thank-you/sales pages, and welcome, abandoned cart, book-a-call, pre-launch, launch, broadcast, and nurture emails | Building a funnel, lead magnet, email course, or lifecycle/launch emails | Cold outreach (use gtm-cold-email) |
 | [copy-social](skills/copy-social) | Writes LinkedIn and X hooks, short and long posts, threads, replies, repurposing, hook teardowns, profile audits, 4-week content calendars, and content interview questions | Any social post, hook, thread, reply, or content plan | Emails and pages (use copy-funnel) |
 

@@ -79,5 +79,4 @@ skeletons and goal tags.
 
 ## Related skills
 
-- `copy-hypnotic` - apply persuasive framing to the extracted template
 - `copy-edit` (Detect or Humanize mode) - audit your draft before shipping

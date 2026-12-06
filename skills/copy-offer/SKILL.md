@@ -88,4 +88,4 @@ For partial routes, return only the matching parts. End with a short list of pla
 
 ## Pairs with
 
-`research-brand` + `research-audience` (inputs) · `gtm-campaign-brief` (sends `NO_CLEAR_OFFER` here) · `copy-funnel` (sales page and emails from the V5 script) · `design-funnel` (offer page) · `copy-hypnotic` (persuasion layer) · `copy-edit` (final polish)
+`research-brand` + `research-audience` (inputs) · `gtm-campaign-brief` (sends `NO_CLEAR_OFFER` here) · `copy-funnel` (sales page and emails from the V5 script) · `design-funnel` (offer page) · `copy-edit` (final polish)
