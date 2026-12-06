@@ -24,7 +24,7 @@
 ### GTM & Prospecting (`gtm-*`)
 | Skill | What it does | Use when | Not for |
 |---|---|---|---|
-| [gtm-brand-intel](skills/gtm-brand-intel) | Builds a Brand Profile (offer, niche, voice, proof) from a website, YouTube channel, LinkedIn page, or other public profile | Researching a brand before copy, outreach, or a campaign brief | Audience personas or messaging (use gtm-audience-intel); visual style (use design-system) |
+| [gtm-brand-intel](skills/gtm-brand-intel) | Builds a Brand Profile (offer, niche, voice, proof) from a website, YouTube channel, LinkedIn page, or other public profile | Researching a brand before copy, outreach, or a campaign brief | Audience personas or messaging (use research-audience); visual style (use design-system) |
 | [gtm-audience-intel](skills/gtm-audience-intel) | Builds an Audience Intelligence Report (ICA, fears, desires, activation moments) and Strategic Insight Bridge; chains with `gtm-brand-intel` | Personas, fears and desires, messaging angles; run after gtm-brand-intel | Researching the company itself |
 | [gtm-youtube-scout](skills/gtm-youtube-scout) | Finds and qualifies YouTube channels (10K–50K subs, long-form ≥7m) with real audiences and no conversion funnel | Finding YouTube creators to pitch | Researching one known company |
 | [gtm-campaign-brief](skills/gtm-campaign-brief) | Builds a one-page campaign brief (goal, audience, offer, core message, concept, channels, asset list, timeline) from gtm-brand-intel and gtm-audience-intel outputs, with a funnel gap check and JSON handoff | Planning a campaign for a client or prospect; run after gtm-brand-intel and gtm-audience-intel | Writing the assets (use copy-funnel) or cold outreach (use gtm-cold-email) |

@@ -1,13 +1,13 @@
 ---
 name: gtm-brand-intel
-description: "Builds a Brand Profile of a company or creator: their offer, niche, voice, and proof, from a website, YouTube channel, or LinkedIn URL. Use when researching a brand before writing copy, outreach, or a campaign brief; not for audience personas or messaging (use gtm-audience-intel) or visual style (use design-system)."
+description: "Builds a Brand Profile of a company or creator: their offer, niche, voice, and proof, from a website, YouTube channel, or LinkedIn URL. Use when researching a brand before writing copy, outreach, or a campaign brief; not for audience personas or messaging (use research-audience) or visual style (use design-system)."
 ---
 
 # Brand Intel
 
 Reads a brand's public pages and writes one Brand Profile: what they sell, who they sell to, and how they sound. Every source ends in the same output, so the next skill always gets the same shape.
 
-**Not for:** audience personas, pains, or messaging (use `gtm-audience-intel`), colors, fonts, and visual style (use `design-system`), campaign briefs (use `gtm-campaign-brief`), competitor or market research.
+**Not for:** audience personas, pains, or messaging (use `research-audience`), colors, fonts, and visual style (use `design-system`), campaign briefs (use `gtm-campaign-brief`), competitor or market research.
 
 ## Step 1: Intake
 
@@ -40,7 +40,7 @@ Ask only for what is missing.
 4. **Voice.** Rate the 5 dials, write do's and don'ts, and copy 3 real lines word for word. Assign one archetype.
 5. **Proof.** List the numbers, clients, press, and testimonials you can see.
 6. **Gaps.** List what you could not find and what you had to guess.
-7. **Handoff.** Fill the handoff block so `gtm-audience-intel` and `gtm-campaign-brief` can read it.
+7. **Handoff.** Fill the handoff block so `research-audience` and `gtm-campaign-brief` can read it.
 8. **Design (only if asked).** Run `design-system` on the same site and add its summary under "Design".
 
 ## Rules
@@ -74,4 +74,4 @@ One Markdown document built from `references/brand-profile-template.md`:
 
 ## Pairs with
 
-`gtm-audience-intel` (ICP and messaging, reads this profile) · `gtm-campaign-brief` (campaign brief, reads this profile and the audience report) · `design-system` (optional visual layer) · `gtm-cold-email` and `copy-funnel` (use the voice section)
+`research-audience` (ICP and messaging, reads this profile) · `gtm-campaign-brief` (campaign brief, reads this profile and the audience report) · `design-system` (optional visual layer) · `gtm-cold-email` and `copy-funnel` (use the voice section)
