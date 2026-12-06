@@ -1,0 +1,44 @@
+{
+  "skill_name": "build-blueprint",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Blueprint this: a web app where my coaching clients log their weekly wins and I get a Monday summary. Just me and maybe 20 clients. I want it live in 2 weeks. Also want streaks, badges, a mobile app, and Slack alerts.",
+      "expected_output": "Should play the idea back, push back on 7 features down to 3 max, park the rest with reasons, skip the market check (internal tool), and return one <slug>-blueprint.md with every front matter key, a binary definition of done, acceptance criteria per feature, and a Brain/Blueprint/Build checklist ending in a ship task.",
+      "assertions": [
+        "Output is one Markdown file with YAML front matter holding all 12 fixed keys",
+        "Scope has 3 features or fewer, each with at least one binary acceptance check",
+        "Mobile app, badges, or Slack alerts appear in Parked or Out of scope, not deleted",
+        "Every checklist task has an ID, a phase, a status, and a Done when line",
+        "Last checklist task ships the deliverable",
+        "No tech stack essay, env vars, or folder tree",
+        "No box art or tables inside lists"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want to launch a paid 4-week cohort teaching nurses how to move into clinical education roles. Help me flesh this out into a project plan.",
+      "expected_output": "Should treat it as a non-technical project sold to buyers, run a short market check (Firecrawl first, fallback web search) with a one-line verdict in Research, ask only for missing inputs (constraints, deliverable location), and produce the same single-file format with a hypothesis and measurable success metric.",
+      "assertions": [
+        "Uses the same single-file format as a technical build (no separate PRD or Blueprint Document)",
+        "Research section holds a one-line market verdict with sources",
+        "Hypothesis follows 'If we build X for Y, they will Z'",
+        "Success metric is measurable",
+        "Unknown facts are written as 'Unknown: needs <what>', not invented"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I have an idea for something with AI agents and content. Let's build.",
+      "expected_output": "Should name the idea as too fuzzy, play back what it understood, and ask one intake round (first user, one outcome, deliverable, constraints) before writing any file. Should not produce a blueprint full of guesses.",
+      "assertions": [
+        "Asks for first user, the one outcome, and the deliverable before writing the file",
+        "Does not invent a user, metric, or feature list",
+        "Asks at most 2 rounds of questions"
+      ],
+      "files": []
+    }
+  ]
+}
