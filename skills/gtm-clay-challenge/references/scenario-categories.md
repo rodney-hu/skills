@@ -14,8 +14,8 @@ vs. constructed for the exercise.]
 [accounts/candidates/companies] and build [outreach/a scored list/a brief] for
 each."]
 
-**Time box:** [X] minutes. Build only in Clay — one attempt, no pre-built
-templates.
+**Time box:** [X] minutes. Build only in [Clay / your tool]: one attempt, no
+pre-built templates.
 
 **Deliverables:**
 1. **Define the ICP** — not just "a good [target]," the *ideal* one.
@@ -63,7 +63,7 @@ If the user names a real company without specifying a category, look for the str
 
 State the pick and the one-line reason in the brief's scenario line — don't silently decide.
 
-## Writing the model solution (on request only — see SKILL.md Step 6)
+## Writing the model solution (on request only, see SKILL.md Step 3)
 
 When the user asks to check their work, write the reference in the same 4-part shape as the brief, but as one strong worked example rather than instructions:
 
