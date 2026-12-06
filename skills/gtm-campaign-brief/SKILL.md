@@ -1,9 +1,9 @@
 ---
-name: gtm-prospect-brief
+name: gtm-campaign-brief
 description: "Builds a one-page campaign brief for a company (goal, audience, offer, core message, campaign concept, channels, asset list, timeline) from a gtm-brand-intel Brand Profile and a gtm-audience-intel report. Use when planning a campaign for a client or prospect; not for researching the brand (use gtm-brand-intel), the audience (use gtm-audience-intel), or writing the assets (use copy-funnel)."
 ---
 
-# Prospect Brief
+# Campaign Brief
 
 Turns brand intel and audience intel into one campaign brief a team can build from. It plans the campaign. Other skills research the inputs and write the assets.
 
