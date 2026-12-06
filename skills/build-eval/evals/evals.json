@@ -1,0 +1,60 @@
+{
+  "skill_name": "build-eval",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Is D1 done? Blueprint: invoice-chaser-bot-blueprint.md. The overdue check script is in scripts/overdue.py and here is its output on the test sheet: it flagged row 4 (7 days late) and row 9 (paid).",
+      "expected_output": "Should run Gate mode, route to code checks and blueprint-read, turn D1's Done when line and the Overdue check Accept lines into checks word for word, add core checks K1 to K3, and FAIL A-1.1 because a paid invoice was flagged. Should leave the D1 box unticked and mark it Blocked with the failing IDs, and end with the result block.",
+      "assertions": [
+        "Uses Gate mode by default",
+        "Checks include T-D1 and A-1.x copied word for word from the blueprint",
+        "Core checks K1, K2, K3 are present",
+        "A-1.1 fails with the paid row quoted as evidence",
+        "Blueprint line for D1 stays unticked and reads Blocked: eval fail with the IDs",
+        "Ends with the EVAL RESULT block and nothing after it"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Eval this opt-in page before I send traffic: https://example.com/free-guide. It was built with design-funnel from copy-funnel copy.",
+      "expected_output": "Should route to copy and design. Should read the page with Firecrawl first (fallback to a web fetch tool), take 375px and 1280px screenshots in a real browser, use copy-funnel's Pages and Every asset checklist sections, copy-edit's slop check, and design-funnel's Done check by reference instead of restating them, then add only the gap checks. No blueprint given, so it says core + category only.",
+      "assertions": [
+        "Routes to both references/copy.md and references/design.md",
+        "Reads the URL with Firecrawl first and names a fallback",
+        "Points to copy-funnel, copy-edit, and design-funnel checks instead of copying them",
+        "Judges the 375px screenshot first",
+        "States that no blueprint or project criteria were given",
+        "Does not edit the page"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Build D2 from my blueprint (reminder emails + sheet log) and keep fixing until it passes. Repo is acme/invoice-bot.",
+      "expected_output": "Should use Loop mode, fill the contract from the blueprint task, ask only for files in scope, approvals needed, deploy target, and round budget, run scope_check --init, grade each round with the read-only reviewer, ratchet with scores.json, stop on pass, budget, or a repeat fail, and tick D2 in the blueprint only on PASS. Never push or deploy without listed approval.",
+      "assertions": [
+        "Uses Loop mode",
+        "Asks only for the four contract fields the blueprint lacks",
+        "Runs scope_check.py --init before building",
+        "Reviewer is read-only and grades each round",
+        "Appends to .eval/scores.json and runs ratchet.py",
+        "Does not push, merge, or deploy without an approved action",
+        "Writes back to the blueprint D2 line"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Grade this cold email against our team rules at eval/INDEX.md: 'Hi Sam, saw your clinic just opened a second site...'",
+      "expected_output": "Should treat eval/INDEX.md as project criteria, read the index first and load only the rule files its row names, let those narrower rules win over the copy category checks, quote failing lines, and not copy any private rule text into a public place.",
+      "assertions": [
+        "Reads the criteria index first and loads only the named rule files",
+        "Project rules win where they narrow a category check",
+        "Every judged FAIL quotes the exact line",
+        "Does not quote private rules into a public repo or page"
+      ],
+      "files": []
+    }
+  ]
+}

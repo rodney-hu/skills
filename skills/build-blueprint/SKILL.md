@@ -1,13 +1,13 @@
 ---
 name: build-blueprint
-description: "Turns a raw idea into one project source of truth: a <slug>-blueprint.md with fixed tracker keys, an MVP brief, a phase-tagged checklist with Done-when conditions, decisions, and research links. Agents read it, and it pastes into Notion or any tracker. Use when \"I have an idea\", \"blueprint this\", \"flesh this out\", or starting a build project; not for build contracts or eval loops (use build-eval-loop) or campaign plans (use gtm-campaign-brief)."
+description: "Turns a raw idea into one project source of truth: a <slug>-blueprint.md with fixed tracker keys, an MVP brief, a phase-tagged checklist with Done-when conditions, decisions, and research links. Agents read it, and it pastes into Notion or any tracker. Use when \"I have an idea\", \"blueprint this\", \"flesh this out\", or starting a build project; not for grading outputs or eval loops (use build-eval) or campaign plans (use gtm-campaign-brief)."
 ---
 
 # Build Blueprint
 
 Turns a raw idea into one file that every agent and tracker reads: `<slug>-blueprint.md`. It plans the project. It does not build it.
 
-**Not for:** a build contract with pass/fail checks (use `build-eval-loop`), a marketing campaign plan (use `gtm-campaign-brief`), closing out a session or writing build logs (use your close-out routine), design tokens (use `design-system`), deep competitor or audience research (use `research-competitor` or `research-audience`).
+**Not for:** grading an output or running an eval loop (use `build-eval`), a marketing campaign plan (use `gtm-campaign-brief`), closing out a session or writing build logs (use your close-out routine), design tokens (use `design-system`), deep competitor or audience research (use `research-competitor` or `research-audience`).
 
 ## Step 1: Intake (one message)
 
@@ -52,7 +52,7 @@ See `references/example.md` for a filled file.
 4. **Binary checks.** Definition of done, acceptance criteria, and every `Done when` must be true or false. No "looks good".
 5. **No padding.** Unknown fields say `Unknown: needs <what>`. Never guess numbers, users, or dates.
 6. **Leverage check.** If the output is one-time and not reusable, say so in Why.
-7. **Plan, not build.** No tech stack essays, env vars, folder trees, or code steps. Those go in the build contract.
+7. **Plan, not build.** No tech stack essays, env vars, folder trees, or code steps. Those go in the `build-eval` Loop contract.
 8. **Notion-safe Markdown.** Plain headings, native `- [ ]` checkboxes, short lines, no box art, no tables inside lists.
 
 ## Output
@@ -65,4 +65,4 @@ To track it: paste the body into a Notion page or any tracker; the front matter 
 
 ## Pairs with
 
-`build-eval-loop` (turn the Scope and checklist into a build contract with checks) · `research-competitor` / `research-audience` (optional inputs) · `design-system` (UI builds) · your close-out routine (updates checklist status and decisions after each session)
+`build-eval` (grades each task against its Done when and Accept lines, then ticks or blocks it) · `research-competitor` / `research-audience` (optional inputs) · `design-system` (UI builds) · your close-out routine (updates checklist status and decisions after each session)
