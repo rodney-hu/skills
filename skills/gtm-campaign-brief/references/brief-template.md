@@ -117,7 +117,7 @@ Or, without research-competitor: "Not researched. Run research-competitor."
 }
 ```
 
-`copy-funnel` reads `audience`, `offer`, `message`, `concept`. `design-funnel` reads `goal`, `offer`, `concept`, the `assets` rows where `skill` is `design-funnel`, and the design system for style. `gtm-cold-email` reads `gap`, `audience.target_archetype`, `audience.audience_problem`, and `concept.hero_asset`.
+`copy-asset` reads `audience`, `offer`, `message`, `concept`. `design-funnel` reads `goal`, `offer`, `concept`, the `assets` rows where `skill` is `design-funnel`, and the design system for style. `copy-outreach` reads `gap`, `audience.target_archetype`, `audience.audience_problem`, and `concept.hero_asset`.
 
 ## Definition of done
 

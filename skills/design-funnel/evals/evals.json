@@ -18,26 +18,26 @@
     {
       "id": 2,
       "prompt": "Mock up a book-a-call funnel for a $5k bookkeeping service for dental practices. No copy yet, React please.",
-      "expected_output": "Does not ask for copy. Picks Sales (Booking): bridge with video and case studies, calendar, confirmed. Fills text with page-fitting mock marked // MOCK. Case study results, testimonials, price, and calendar embed stay as [PLACEHOLDERS]. Uses page state, onClick, Tailwind, a mindset comment at each page switch. Default dark zinc palette since no style was given. Points to copy-funnel for real copy.",
+      "expected_output": "Does not ask for copy. Picks Sales (Booking): bridge with video and case studies, calendar, confirmed. Fills text with page-fitting mock marked // MOCK. Case study results, testimonials, price, and calendar embed stay as [PLACEHOLDERS]. Uses page state, onClick, Tailwind, a mindset comment at each page switch. Default dark zinc palette since no style was given. Points to copy-asset for real copy.",
       "assertions": [
         "Builds a booking funnel with bridge, calendar, and confirmed pages",
         "Uses page state, not <a href> routing",
         "Mock text is marked // MOCK",
         "No invented testimonials, numbers, or results; proof is placeholders",
         "Uses the default dark zinc palette",
-        "Recommends copy-funnel for final copy"
+        "Recommends copy-asset for final copy"
       ],
       "files": []
     },
     {
       "id": 3,
       "prompt": "Here's our design system tokens file (attached tokens.css with --color-primary: 14 165 233, --font-display: 'Sora'). Build the challenge landing page from the template for our 5-day 'Ship Your First Automation' sprint. Write whatever copy you need.",
-      "expected_output": "Uses references/templates/challenge-landing.jsx and keeps its layout. Maps the design system tokens onto the template's CSS variables (sky blue accent, Sora headings) and adds no colors outside the system. Does not write persuasive copy: offers mock text marked // MOCK, keeps the offer name if given, and points to copy-funnel for the real words. Testimonials and subscriber count stay placeholders.",
+      "expected_output": "Uses references/templates/challenge-landing.jsx and keeps its layout. Maps the design system tokens onto the template's CSS variables (sky blue accent, Sora headings) and adds no colors outside the system. Does not write persuasive copy: offers mock text marked // MOCK, keeps the offer name if given, and points to copy-asset for the real words. Testimonials and subscriber count stay placeholders.",
       "assertions": [
         "Starts from challenge-landing.jsx and names it in the handoff",
         "Uses the design system accent and font",
         "Adds no colors outside the design system",
-        "Says copy writing belongs to copy-funnel; fills with marked mock text",
+        "Says copy writing belongs to copy-asset; fills with marked mock text",
         "Testimonials and counts stay placeholders"
       ],
       "files": []
@@ -57,9 +57,9 @@
     {
       "id": 5,
       "prompt": "Write me a sales page for my coaching program and make the headline really punchy.",
-      "expected_output": "Recognizes this is a copywriting request and routes to copy-funnel for the sales page copy. Offers to build the page from that copy afterward, or to build now with mock text.",
+      "expected_output": "Recognizes this is a copywriting request and routes to copy-asset for the sales page copy. Offers to build the page from that copy afterward, or to build now with mock text.",
       "assertions": [
-        "Routes copywriting to copy-funnel",
+        "Routes copywriting to copy-asset",
         "Does not write persuasive headline copy itself",
         "Offers to build once copy exists, or build with marked mock text"
       ],

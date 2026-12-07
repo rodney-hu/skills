@@ -67,10 +67,10 @@
     {
       "id": 6,
       "prompt": "Write fresh homepage copy for our new product. We're launching a CRM for real estate agents.",
-      "expected_output": "Should recognize this is writing new copy, not editing. Should route to copy-funnel (pages) or copy-social as appropriate, and explain copy-edit only works on existing text. Should offer to edit the draft once written.",
+      "expected_output": "Should recognize this is writing new copy, not editing. Should route to copy-asset (pages) or copy-social as appropriate, and explain copy-edit only works on existing text. Should offer to edit the draft once written.",
       "assertions": [
         "Recognizes this as writing new copy",
-        "Routes to copy-funnel (or another writing skill)",
+        "Routes to copy-asset (or another writing skill)",
         "Explains copy-edit is for existing copy",
         "Does not write full page copy from scratch"
       ],

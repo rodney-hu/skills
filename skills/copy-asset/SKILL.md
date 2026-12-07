@@ -1,13 +1,13 @@
 ---
-name: copy-funnel
-description: "Writes owned-funnel copy: lead magnet offers, 5-day email courses, opt-in/bridge/thank-you/sales pages, and email sequences (welcome, abandoned cart, book-a-call, pre-launch, launch, broadcast, nurture). Use when building a funnel, lead magnet, email course, or lifecycle/launch emails."
+name: copy-asset
+description: "Writes 1-to-many owned conversion assets: lead magnet offers, 5-day email courses, landing/website/opt-in/bridge/VSL/thank-you/sales pages, newsletters, and email sequences (welcome, abandoned cart, book-a-call, pre-launch, launch, broadcast, nurture). Use when writing owned web pages, funnels, lead magnets, email courses, newsletters, or lifecycle/launch emails; not for public social content (use copy-social), 1-to-1 outreach (use copy-outreach), offer pricing (use copy-offer), or editing drafts (use copy-edit)."
 ---
 
-# Funnel Copy
+# Asset Copy
 
-Writes the copy for a funnel you own: the free offer, the pages, and every email from sign-up to sale. One intake, then load **only** the playbook for the asset requested.
+Writes 1-to-many owned conversion assets: the free offer, landing and website pages, newsletters, and every email from sign-up to sale. One intake, then load **only** the playbook for the asset requested.
 
-**Not for:** cold outreach (use `gtm-cold-email`), social posts (use `copy-social`), pricing or packaging the paid offer (use `copy-offer`), editing an existing draft (use `copy-edit`).
+**Not for:** public social posts or video scripts (use `copy-social`), 1-to-1 cold or warm outreach (use `copy-outreach`), pricing or packaging the paid offer (use `copy-offer`), editing an existing draft (use `copy-edit`).
 
 ## Step 1: Intake (one message)
 
@@ -31,13 +31,13 @@ If the user gives a brand voice guide or a voice skill, apply it to tone. Struct
 |---|---|
 | Free offer / lead magnet name and promise | `references/lead-magnet-offer.md` |
 | 5-day email course (EEC) + welcome email + PS selling | `references/eec.md` (needs the offer first) |
-| Opt-in, bridge/VSL, thank-you, or sales page | `references/pages.md` |
+| Opt-in, bridge/VSL, thank-you, sales, or website page | `references/pages.md` |
 | New subscriber welcome (4 emails) | `references/sequences/welcome.md` |
 | Checkout drop-off (4 emails) | `references/sequences/abandoned-cart.md` |
 | Lead applied but did not book a call, $1k+ offers (5 emails) | `references/sequences/book-a-call.md` |
 | Waitlist warm-up before launch (up to 10 emails) | `references/sequences/pre-launch.md` |
 | Cart-open sales window (up to 10 emails) | `references/sequences/launch.md` |
-| One-off broadcast or nurture series | `references/sequences/broadcast-nurture.md` |
+| Newsletter, one-off broadcast, or nurture series | `references/sequences/broadcast-nurture.md` |
 | Worked examples (fictional brand) | `references/examples.md` |
 | Final quality check | `references/checklist.md` |
 
@@ -76,6 +76,8 @@ Pages: section headers in order, copy under each. End with a short list of every
 - `package` turns approved emails into Markdown, CSV (for email platforms), and JSON.
 
 Run `python3 scripts/eec_tools.py <command> --help` for flags.
+
+**Done when:** every rule above passes, `references/checklist.md` passes, one CTA target is used, no proof is invented, and every placeholder is listed at the end.
 
 ## Pairs with
 

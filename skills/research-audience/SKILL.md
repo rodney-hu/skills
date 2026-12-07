@@ -1,13 +1,13 @@
 ---
 name: research-audience
-description: "Researches who a brand sells to and packages it as one JSON file: ICP (B2B or B2C template), pains with cost of inaction, fears, desires, real quotes from reviews and testimonials, and core messaging elements (positioning, promise, angles, objections, hooks, CTAs). Uses Firecrawl by default. Use when you need audience research or messaging inputs for a brand, after research-brand; not for researching the brand itself (use research-brand) or writing finished emails, pages, or posts (use copy-funnel or copy-social)."
+description: "Researches who a brand sells to and packages it as one JSON file: ICP (B2B or B2C template), pains with cost of inaction, fears, desires, real quotes from reviews and testimonials, and core messaging elements (positioning, promise, angles, objections, hooks, CTAs). Uses Firecrawl by default. Use when you need audience research or messaging inputs for a brand, after research-brand; not for researching the brand itself (use research-brand) or writing finished emails, pages, or posts (use copy-asset or copy-social)."
 ---
 
 # Research Audience
 
 Finds out who a brand sells to, what hurts, what it costs them to wait, and what to say. One brand in, one JSON file out, ready for agents.
 
-**Not for:** researching the brand's offer, niche, or voice (use `research-brand`), writing finished emails, pages, or sequences (use `copy-funnel`), writing posts for a platform (use `copy-social`), cold emails (use `gtm-cold-email`), pricing the offer (use `copy-offer`), studying competitors' campaigns (use `research-competitor`).
+**Not for:** researching the brand's offer, niche, or voice (use `research-brand`), writing finished emails, pages, or sequences (use `copy-asset`), writing posts for a platform (use `copy-social`), cold emails (use `copy-outreach`), pricing the offer (use `copy-offer`), studying competitors' campaigns (use `research-competitor`).
 
 ## Step 1: Intake
 
@@ -69,4 +69,4 @@ A JSON file named `<brand-slug>-audience.json`, matching `references/output-temp
 
 ## Pairs with
 
-`research-brand` (run first) · `gtm-campaign-brief` (reads this JSON) · `copy-funnel` (turns the messaging into funnels and emails) · `copy-social` (turns hooks and angles into posts) · `gtm-cold-email` (uses pains and real quotes)
+`research-brand` (run first) · `gtm-campaign-brief` (reads this JSON) · `copy-asset` (turns the messaging into funnels and emails) · `copy-social` (turns hooks and angles into posts) · `copy-outreach` (uses pains and real quotes)

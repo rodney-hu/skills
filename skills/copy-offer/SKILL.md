@@ -1,13 +1,13 @@
 ---
 name: copy-offer
-description: "Builds and prices a productized service offer: positioning line, V5 offer script, named package, two tiers, intentional price with an anchor, and close scripts (six-month frame, prepay, DIY objection, price raises). Reads research-brand and research-audience JSON. Use when pricing or packaging a service, or when clients say it's too expensive; not for free lead magnets or funnel pages (use copy-funnel) or posts (use copy-social)."
+description: "Builds and prices a productized service offer: positioning line, V5 offer script, named package, two tiers, intentional price with an anchor, and close scripts (six-month frame, prepay, DIY objection, price raises). Reads research-brand and research-audience JSON. Use when pricing or packaging a service, or when clients say it's too expensive; not for free lead magnets or funnel pages (use copy-asset) or posts (use copy-social)."
 ---
 
 # Copy Offer
 
 Turns a raw service into one named, premium offer with a clear price. Clients buy a problem solved, not hours. The work stays the same; the frame sets the price.
 
-**Not for:** free lead magnets, pages, or emails (use `copy-funnel`), social posts (use `copy-social`), cold outreach (use `gtm-cold-email`), audience research (use `research-audience`), editing finished copy (use `copy-edit`).
+**Not for:** free lead magnets, pages, or emails (use `copy-asset`), social posts (use `copy-social`), cold outreach (use `copy-outreach`), audience research (use `research-audience`), editing finished copy (use `copy-edit`).
 
 ## Step 1: Intake (one message)
 
@@ -88,4 +88,4 @@ For partial routes, return only the matching parts. End with a short list of pla
 
 ## Pairs with
 
-`research-brand` + `research-audience` (inputs) · `gtm-campaign-brief` (sends `NO_CLEAR_OFFER` here) · `copy-funnel` (sales page and emails from the V5 script) · `design-funnel` (offer page) · `copy-edit` (final polish)
+`research-brand` + `research-audience` (inputs) · `gtm-campaign-brief` (sends `NO_CLEAR_OFFER` here) · `copy-asset` (sales page and emails from the V5 script) · `design-funnel` (offer page) · `copy-edit` (final polish)

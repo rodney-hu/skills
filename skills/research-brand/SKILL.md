@@ -78,4 +78,4 @@ Two files:
 
 ## Pairs with
 
-`research-audience` (ICP and messaging, reads this profile) · `gtm-campaign-brief` (campaign brief, reads this profile and the audience file) · `design-system` (optional visual layer) · `gtm-cold-email` (uses Relevance and Voice) · `copy-funnel` (uses Voice)
+`research-audience` (ICP and messaging, reads this profile) · `gtm-campaign-brief` (campaign brief, reads this profile and the audience file) · `design-system` (optional visual layer) · `copy-outreach` (uses Relevance and Voice) · `copy-asset` (uses Voice)

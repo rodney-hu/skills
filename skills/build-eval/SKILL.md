@@ -97,4 +97,4 @@ Needs user: <none | the decision>
 
 ## Pairs with
 
-`build-blueprint` (acceptance criteria and checklist in) · `copy-edit` · `copy-offer` · `copy-funnel` (copy standards) · `design-funnel` · `design-system` (design standards) · your close-out routine (logs the verdict)
+`build-blueprint` (acceptance criteria and checklist in) · `copy-edit` · `copy-offer` · `copy-asset` (copy standards) · `design-funnel` · `design-system` (design standards) · your close-out routine (logs the verdict)

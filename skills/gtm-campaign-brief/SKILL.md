@@ -1,13 +1,13 @@
 ---
 name: gtm-campaign-brief
-description: "Builds a one-page campaign brief for a company (goal, audience, offer, core message, campaign concept, channels, asset list, timeline) from a research-brand Brand Profile and a research-audience JSON file, plus research-competitor JSON when available. Use when planning a campaign for a client or prospect; not for researching the brand (use research-brand), the audience (use research-audience), or writing the assets (use copy-funnel)."
+description: "Builds a one-page campaign brief for a company (goal, audience, offer, core message, campaign concept, channels, asset list, timeline) from a research-brand Brand Profile and a research-audience JSON file, plus research-competitor JSON when available. Use when planning a campaign for a client or prospect; not for researching the brand (use research-brand), the audience (use research-audience), or writing the assets (use copy-asset)."
 ---
 
 # Campaign Brief
 
 Turns brand intel and audience intel into one campaign brief a team can build from. It plans the campaign. Other skills research the inputs and write the assets.
 
-**Not for:** researching a brand from scratch (use `research-brand`), building personas (use `research-audience`), writing pages or emails (use `copy-funnel`), cold outreach (use `gtm-cold-email`), pricing the offer (use `copy-offer`).
+**Not for:** researching a brand from scratch (use `research-brand`), building personas (use `research-audience`), writing pages or emails (use `copy-asset`), cold outreach (use `copy-outreach`), pricing the offer (use `copy-offer`).
 
 ## Step 1: Intake
 
@@ -55,11 +55,11 @@ Ask only for what is missing. Never invent facts.
 ## Output
 
 1. **Campaign brief** (Markdown, sections in template order).
-2. **JSON handoff** for `copy-funnel`, `design-funnel`, and `gtm-cold-email`.
+2. **JSON handoff** for `copy-asset`, `design-funnel`, and `copy-outreach`.
 3. **Open questions** the client must answer before build.
 
 Done when every template section is filled or marked as a gap, every asset has an owner skill, and the JSON validates.
 
 ## Pairs with
 
-`research-brand` + `research-audience` (inputs) · `research-competitor` (optional input: gaps and angles) · `copy-offer` (shape the offer first) · `copy-funnel` (write the assets) · `design-funnel` (build the pages) · `gtm-cold-email` (pitch it in Prospect mode)
+`research-brand` + `research-audience` (inputs) · `research-competitor` (optional input: gaps and angles) · `copy-offer` (shape the offer first) · `copy-asset` (write the assets) · `design-funnel` (build the pages) · `copy-outreach` (pitch it in Prospect mode)

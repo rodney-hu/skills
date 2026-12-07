@@ -1,13 +1,13 @@
 ---
 name: design-funnel
-description: "Builds a working React JSX or HTML funnel prototype or offer landing page from copy you give it (or mock text) and a style (design system, inspiration, or a plain description), with optional templates. Use when building or mocking up a funnel or landing page; not for writing the copy (use copy-funnel) or making a design system (use design-system)."
+description: "Builds a working React JSX or HTML funnel prototype or offer landing page from copy you give it (or mock text) and a style (design system, inspiration, or a plain description), with optional templates. Use when building or mocking up a funnel or landing page; not for writing the copy (use copy-asset) or making a design system (use design-system)."
 ---
 
 # Design Funnel
 
 Builds the funnel. It does not write the copy. Copy in (or mock text), style in, one working `.jsx` or `.html` file out. All words live in one `CONTENT` object at the top, so swapping copy is a one-block edit.
 
-**Not for:** writing headlines, emails, or page copy (use `copy-funnel`), making, auditing, or packaging a design system (use `design-system`), planning the campaign (use `gtm-campaign-brief`).
+**Not for:** writing headlines, emails, or page copy (use `copy-asset`), making, auditing, or packaging a design system (use `design-system`), planning the campaign (use `gtm-campaign-brief`).
 
 ## Step 1: Intake (one message)
 
@@ -17,7 +17,7 @@ Ask only for what is missing. Skip anything already given.
 |---|---|---|
 | Goal | Collect emails, book calls, sell, educate | Infer from the CTA (Step 2) |
 | Build | Multi-step funnel or single offer page, and which pages | Ask |
-| Copy | `copy-funnel` output, `gtm-campaign-brief` JSON, pasted text, a doc | Mock text (Rule 3) |
+| Copy | `copy-asset` output, `gtm-campaign-brief` JSON, pasted text, a doc | Mock text (Rule 3) |
 | Style | Design system, inspiration (URL or screenshot), or a plain description | Default palette in `references/style-tokens.md` |
 | Template | A file in `references/templates/`, or "none" | Pick the closest match, or build from schemas |
 | Format | React JSX or standalone HTML | Ask |
@@ -54,7 +54,7 @@ Warn, recommend, never block: a $1k+ sales funnel with no educational step (sugg
 
 ## Rules
 
-1. **Build only.** Never rewrite given copy. If copy is weak or missing a section, say so in the handoff and point to `copy-funnel`.
+1. **Build only.** Never rewrite given copy. If copy is weak or missing a section, say so in the handoff and point to `copy-asset`.
 2. **One file, one CONTENT object.** Every visible word comes from `CONTENT`. Never multi-file.
 3. **Copy order: given copy first, then mock, then placeholder.** Mock text fits the page and is marked `// MOCK` in `CONTENT`. Proof, numbers, names, prices, dates, and links are always `[PLACEHOLDERS]`, never mocked.
 4. **Never fake proof.** No invented testimonials, counts, logos, or results, even as mock.
@@ -75,4 +75,4 @@ Done when: the file runs with no errors, it passes the `design-rules.md` check, 
 
 ## Pairs with
 
-`copy-funnel` (writes the copy first) · `gtm-campaign-brief` (plan and asset list) · `design-system` (style input: DESIGN.md or tokens CSS) · `copy-edit` (polish copy before the build)
+`copy-asset` (writes the copy first) · `gtm-campaign-brief` (plan and asset list) · `design-system` (style input: DESIGN.md or tokens CSS) · `copy-edit` (polish copy before the build)

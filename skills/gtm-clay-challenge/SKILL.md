@@ -1,13 +1,13 @@
 ---
 name: gtm-clay-challenge
-description: "Generates a Clay Cup-style GTM practice challenge: a 1-page business brief with a self-score rubric, or a 30-question timed data drill, plus hints and checks on request. Use for Clay or GTM-engineering practice, drills, or hints; not for real prospecting or outreach (use gtm-campaign-brief or gtm-cold-email)."
+description: "Generates a Clay Cup-style GTM practice challenge: a 1-page business brief with a self-score rubric, or a 30-question timed data drill, plus hints and checks on request. Use for Clay or GTM-engineering practice, drills, or hints; not for real prospecting or outreach (use gtm-campaign-brief or copy-outreach)."
 ---
 
 # Clay Cup-Style Challenge
 
 Makes a fresh, realistic GTM practice problem in the Clay Cup format: one scenario, one objective, a hard time box, fixed deliverables, and a rubric. Same reps every time (ICP, signals, scored list, a message that is not generic), new material each time. Built for Clay, works with any enrichment or automation tool.
 
-**Not for:** real prospecting or campaigns (use `gtm-campaign-brief`), sending real outreach (use `gtm-cold-email`), researching a real company for sales (use `research-brand`).
+**Not for:** real prospecting or campaigns (use `gtm-campaign-brief`), sending real outreach (use `copy-outreach`), researching a real company for sales (use `research-brand`).
 
 ## Step 1: Intake (one short message)
 
@@ -73,4 +73,4 @@ One Markdown challenge doc: title, scenario, objective, time box + constraint, d
 
 - `research-brand`: deeper grounding when the practice company is real.
 - `research-competitor`: real rivals for a market-research brief or a themed data race.
-- `gtm-campaign-brief` and `gtm-cold-email`: when practice turns into a real campaign.
+- `gtm-campaign-brief` and `copy-outreach`: when practice turns into a real campaign.

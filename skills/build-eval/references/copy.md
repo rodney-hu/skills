@@ -9,8 +9,8 @@ Copy standards live in the copy skills. Use the owning skill's check as written.
 | Any prose | Your root writing rules (anti-slop), when the project has them | `C-ROOT` |
 | Any edited or final prose | `copy-edit/references/slop-check.md`, all items | `C-SLOP1` to `C-SLOP8` |
 | Offer, pricing, packages | `copy-offer` Done check | `C-OFFER` |
-| Funnel copy: lead magnet, EEC, pages, sequences | `copy-funnel/references/checklist.md`: the section for the asset (Offer, EEC, Sequences, Pages) plus Every asset | `C-FUN-<section>.<n>` |
-| Cold email | `gtm-cold-email` rules for the angle used | `C-COLD` |
+| Funnel copy: lead magnet, EEC, pages, sequences | `copy-asset/references/checklist.md`: the section for the asset (Offer, EEC, Sequences, Pages) plus Every asset | `C-FUN-<section>.<n>` |
+| Cold email | `copy-outreach` rules for the angle used | `C-COLD` |
 
 If an owning skill is not installed, say so in the verdict and grade with the gap checks only.
 

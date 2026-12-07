@@ -7,7 +7,7 @@ description: "Finds a brand's competitors and market from a company URL or a sho
 
 Finds who a brand competes with, what works for them, and where the openings are. One brand or idea in, one JSON file out, ready for agents.
 
-**Not for:** the brand's own offer, niche, or voice (use `research-brand`), buyer personas, pains, or messaging (use `research-audience`), planning the campaign (use `gtm-campaign-brief`), writing copy (use `copy-funnel`, `copy-social`, or `gtm-cold-email`), pricing the offer (use `copy-offer`).
+**Not for:** the brand's own offer, niche, or voice (use `research-brand`), buyer personas, pains, or messaging (use `research-audience`), planning the campaign (use `gtm-campaign-brief`), writing copy (use `copy-asset`, `copy-social`, or `copy-outreach`), pricing the offer (use `copy-offer`).
 
 ## Step 1: Intake
 
@@ -67,4 +67,4 @@ A JSON file named `<brand-slug>-competitors.json` (or `<idea-slug>-competitors.j
 
 ## Pairs with
 
-`research-brand` (run first for richer angles) · `research-audience` (buyer pains to cross-check gaps) · `gtm-campaign-brief` (reads this JSON for its competitor angle) · `copy-offer` (reshape the offer around a gap) · `copy-funnel` (build the modeled funnel)
+`research-brand` (run first for richer angles) · `research-audience` (buyer pains to cross-check gaps) · `gtm-campaign-brief` (reads this JSON for its competitor angle) · `copy-offer` (reshape the offer around a gap) · `copy-asset` (build the modeled funnel)

@@ -8,7 +8,7 @@ license: MIT
 
 Writes social content for LinkedIn and X, and plans what to post. One intake, then load **only** the reference for the task.
 
-**Not for:** emails, funnels, or sales pages (use `copy-funnel`), cold outreach (use `gtm-cold-email`), polishing an existing draft (use `copy-edit`).
+**Not for:** emails, funnels, or sales pages (use `copy-asset`), cold outreach (use `copy-outreach`), polishing an existing draft (use `copy-edit`).
 
 ## Step 1: Intake
 
@@ -59,6 +59,6 @@ Common chain: interview → calendar → hooks → posts → `copy-edit`.
 
 ## Pairs with
 
-`copy-edit` (final pass, de-AI) · `copy-funnel` (turn a post series into a lead magnet) · `copy-offer` (the offer a post sells)
+`copy-edit` (final pass, de-AI) · `copy-asset` (turn a post series into a lead magnet) · `copy-offer` (the offer a post sells)
 
 The `references/x-growth/` files are adapted from `sergebulaev/x-skills` under the MIT License; see `LICENSE`.

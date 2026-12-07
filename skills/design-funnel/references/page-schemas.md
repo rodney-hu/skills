@@ -43,6 +43,6 @@ const CONTENT = {
 
 ## Mapping given copy
 
-- **copy-funnel pages:** each section header maps to the slot of the same job (Headline to `meta.headline`, Button to `meta.cta`, sales page blocks to `sales.*`).
+- **copy-asset pages:** each section header maps to the slot of the same job (Headline to `meta.headline`, Button to `meta.cta`, sales page blocks to `sales.*`).
 - **gtm-campaign-brief JSON:** `goal.type` picks the category, `assets` rows where `skill` is `design-funnel` list the pages, `concept.hero_asset` is the main page, `offer.name` / `offer.price` fill offer slots, `message.cta` fills every CTA. The brief is a plan, not page copy: anything it does not spell out is mock or placeholder.
 - A section the copy does not cover: mock it (marked `// MOCK`) or leave a placeholder. Never drop a section silently; list it in the handoff.

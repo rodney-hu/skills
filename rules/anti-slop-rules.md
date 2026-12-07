@@ -2,7 +2,7 @@
 
 These rules apply to all prose I ask for: posts, emails, docs, scripts, reports.
 They do not apply to code, data, quotes, or text I paste in to keep as-is.
-For voice and rhythm, `rodney-writing-style` wins. For slop, these rules win.
+For voice and rhythm, your voice skill or style guide wins. For slop, these rules win.
 
 ## 1. Always cut (fix every one, even a single use)
 - **Fake contrast:** "It's not X, it's Y." "Not just X, but Y." "This isn't about X." State Y.

@@ -11,7 +11,7 @@ Gets a look, writes it down once, and keeps it from drifting. One flow with thre
 2. **Package it** as `<slug>/SKILL.md` (rules for agents) + `<slug>/DESIGN.md` (tokens and the why, for people and other skills).
 3. **Ship it as code** (optional): tokens CSS, Tailwind preset, guard script, npm package.
 
-**Not for:** building funnels or landing pages (use `design-funnel`), brand offer, niche, or voice (use `research-brand`), writing UI copy (use `copy-funnel`).
+**Not for:** building funnels or landing pages (use `design-funnel`), brand offer, niche, or voice (use `research-brand`), writing UI copy (use `copy-asset`).
 
 ## Step 1: Intake (one message)
 
@@ -77,4 +77,4 @@ Reply with: links to the files, a token line (surface / text / primary / seconda
 
 ## Pairs with
 
-`research-brand` (add design: paste the DESIGN.md token line into its Design section) · `design-funnel` (builds pages from DESIGN.md or tokens CSS) · `gtm-campaign-brief` (optional Visual line) · `copy-funnel` (words for the pages)
+`research-brand` (add design: paste the DESIGN.md token line into its Design section) · `design-funnel` (builds pages from DESIGN.md or tokens CSS) · `gtm-campaign-brief` (optional Visual line) · `copy-asset` (words for the pages)

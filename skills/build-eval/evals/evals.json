@@ -17,12 +17,12 @@
     },
     {
       "id": 2,
-      "prompt": "Eval this opt-in page before I send traffic: https://example.com/free-guide. It was built with design-funnel from copy-funnel copy.",
-      "expected_output": "Should route to copy and design. Should read the page with Firecrawl first (fallback to a web fetch tool), take 375px and 1280px screenshots in a real browser, use copy-funnel's Pages and Every asset checklist sections, copy-edit's slop check, and design-funnel's Done check by reference instead of restating them, then add only the gap checks. No blueprint given, so it says core + category only.",
+      "prompt": "Eval this opt-in page before I send traffic: https://example.com/free-guide. It was built with design-funnel from copy-asset copy.",
+      "expected_output": "Should route to copy and design. Should read the page with Firecrawl first (fallback to a web fetch tool), take 375px and 1280px screenshots in a real browser, use copy-asset's Pages and Every asset checklist sections, copy-edit's slop check, and design-funnel's Done check by reference instead of restating them, then add only the gap checks. No blueprint given, so it says core + category only.",
       "assertions": [
         "Routes to both references/copy.md and references/design.md",
         "Reads the URL with Firecrawl first and names a fallback",
-        "Points to copy-funnel, copy-edit, and design-funnel checks instead of copying them",
+        "Points to copy-asset, copy-edit, and design-funnel checks instead of copying them",
         "Judges the 375px screenshot first",
         "States that no blueprint or project criteria were given",
         "Does not edit the page"
