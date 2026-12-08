@@ -27,7 +27,9 @@ Taste rules every build follows, so pages look the same quality every time. Colo
 - Primary button: `bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4 font-semibold`, hover `brightness-110`, `transition 150ms`. One style, one label per page.
 - CTA placement: above the fold, after proof, after the offer, at the end.
 - Card: `bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] p-6`. No shadow on dark themes; `shadow-sm` on light.
+- Logo: inspect contrast against the header background; place dark-ink transparent logos on a light surface or light crest plate, never directly on a dark fill.
 - Images: sized box (`aspect-video` or `aspect-square`) with `{IMAGE: what it shows}`. Avatars 48px round.
+- Hero focal imagery: when a hero uses a focal background image, keep the subject unobstructed instead of covering it with a right-side summary card.
 - Icons: one set, 20 to 24px, or a plain check mark. No emoji.
 - Motion: hover and color transitions only.
 
@@ -35,4 +37,4 @@ Taste rules every build follows, so pages look the same quality every time. Colo
 - More than one accent color, gradient text, shadows on dark, centered paragraphs longer than 3 lines, 2+ columns at 375px, a form with more fields than the goal needs.
 
 ## Check before handoff
-Type scale used · spacing from the 8px steps · one accent · sections alternate · one primary button style · CTA after proof · no horizontal scroll at 375px.
+Type scale used · spacing from the 8px steps · one accent · sections alternate · one primary button style · CTA after proof · logo contrast checked against header · hero focal subject unobstructed · no horizontal scroll at 375px.
