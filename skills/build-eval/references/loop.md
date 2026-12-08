@@ -29,10 +29,10 @@ The contract's budget wins if lower.
 
 ## Each round
 
-1. **Build:** round 1 does the task. Later rounds fix only failing checks. Edit only files in scope.
+1. **Build:** round 1 does the task. Later rounds fix only the items on the last verdict's Fix list. Edit only files in scope.
 2. **Scope guard:** `python3 scripts/scope_check.py .eval/contract.md`. Revert any out-of-scope change before going on.
 3. **Checks:** run every command check. Save output and screenshots to `.eval/rounds/<n>/`.
-4. **Review:** run the reviewer with `"Grade round <n>. Contract: .eval/contract.md. Evidence: .eval/rounds/<n>/."` Save its verdict to `.eval/rounds/<n>/verdict.md`.
+4. **Review:** spawn a new reviewer subagent with exactly `"Grade round <n>. Contract: .eval/contract.md. Evidence: .eval/rounds/<n>/."` Add nothing about what the builder did or why. Never reuse a reviewer from an earlier round. Save its verdict to `.eval/rounds/<n>/verdict.md`.
 5. **Ratchet:** if a check that passed before now fails, revert that change.
 6. **Stop** when every check passes, the budget is spent, the same check fails 2 rounds in a row, or a human decision is needed (scope, money, brand, a trade-off).
 

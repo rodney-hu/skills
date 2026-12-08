@@ -50,9 +50,11 @@ Every check has an ID, one yes/no line, and the evidence that proves it (a comma
 
 ## Step 4: Grade
 
-1. Collect evidence. Run commands. Take 375px and 1280px screenshots for anything with a UI. To read a live URL's text, use Firecrawl first; if it is not connected, use any web fetch tool. Screenshots need a real browser.
-2. Run the reviewer: spawn `agents/eval-reviewer.md` as a read-only subagent (read, search, and run checks only; no edits). If subagents are not available, grade in a fresh pass that reads only the check list and the evidence.
-3. The reviewer's verdict is final. No evidence means FAIL.
+The builder and the reviewer are always separate agents. The builder never grades its own work. The reviewer never edits.
+
+1. **Builder collects evidence.** Run commands. Take 375px and 1280px screenshots for anything with a UI. To read a live URL's text, use Firecrawl first; if it is not connected, use any web fetch tool. Screenshots need a real browser. Save raw evidence only. Do not score it, and do not write why it should pass.
+2. **Spawn a new reviewer.** Start `agents/eval-reviewer.md` as a fresh read-only subagent for every review (read, search, and run checks only; no edits). Pass it only three things: the check list, the evidence path, and the output path. Never pass the builder's summary, reasoning, or opinion of the work. If subagents are not available, end with `STOPPED: no reviewer available`. Never grade in the builder's context.
+3. **The verdict is final.** No evidence means FAIL. The builder applies the reviewer's Fix list as written. It does not re-grade, argue, or mark a check passed. If the builder disagrees with a FAIL, put it under Needs user.
 
 Gate mode stops here. Loop mode continues in `references/loop.md`.
 
@@ -74,6 +76,7 @@ Gate mode stops here. Loop mode continues in `references/loop.md`.
 5. **Ideas are not work.** Improvements no check asks for go to Parked, one line each.
 6. **Private criteria stay private.** Read a private rules file by path. Never quote it into a public repo or page.
 7. **Never deploy, merge, push to main, delete data, spend money, or contact anyone** unless the user approved that exact action.
+8. **Builder builds, reviewer grades.** The builder never reviews its own output. The reviewer never edits it. Each review is a new subagent with no build history, so the builder's bias never reaches the grade.
 
 ## Output
 
