@@ -73,6 +73,24 @@ Best when the strongest hook is helping their clients, readers, or audience dire
 >
 > Want me to send it over to see if it's useful for your people?
 
+### 5. Finished-Asset Drop (Warm, 3 Touches, 5 Messages)
+
+Best for 1st-degree connections when the custom asset is already live (for example a calculator built for their audience). The asset is the message, so the link goes in touch 1. This is the one exception to "no links in touch 1". Lowercase, casual, each message one line. Load each message into its own field in your DM sender tool.
+
+| Touch | When | Field | Message |
+|---|---|---|---|
+| 1 | Day 1 | `asset_dm` | `hey <First>, I made a calculator to help your <audience> <specific outcome>` |
+| 1 | Right after | `asset_link` | `lmk if this is useful: <url>` |
+| 2 | Day 4, no reply | `offer` | `its made for your brand and your audience` |
+| 2 | Right after | `offer_bonus` | `i can send over the email copy too if you want` |
+| 3 | Day 7, no reply | `referral` | `is there a better person on the team to share this with?` |
+
+- Only touch 1 changes per lead. Touches 2 and 3 stay word for word.
+- Write the bonus (the email copy) only after a yes.
+- A reply stops the sequence. Never send a later touch to someone who replied.
+- Never say "AI" in the messages. One link only.
+- CSV header for upload: `linkedin_url,first_name,last_name,title,company,asset_dm,asset_link,offer,offer_bonus,referral`
+
 ## DM Follow-Ups (Touches 2 to 3)
 
 Keep DM follow-ups lighter and fewer than email. Two follow-ups max unless they engage.
@@ -95,6 +113,6 @@ Under 15 words. Assume timing is off, leave the door open.
 
 - Under 50 words?
 - Reads like a real chat message, not a pasted email?
-- No links, no bullets, no em dashes, no formal sign-off?
+- No links (except the Finished-Asset Drop's `asset_link`), no bullets, no em dashes, no formal sign-off?
 - Specific trigger grounded in real research?
 - Low-friction ask (never "got 15 minutes this week?")?

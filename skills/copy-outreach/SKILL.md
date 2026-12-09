@@ -32,6 +32,7 @@ Ask only for what is missing. Never invent facts or proof.
 | Cold email: touches 2 to 4 in the same thread | `references/angles/follow-up.md` |
 | Full cold email rules and framework library | `references/cold-email-sop.md` |
 | Cold or warm DM (platform-agnostic) + DM follow-ups | `references/dm-outreach.md` |
+| DM drop of a finished custom asset (3 touches, 5 messages) | `references/dm-outreach.md` (angle 5) |
 
 ## Step 3: Steps
 
@@ -46,7 +47,7 @@ Ask only for what is missing. Never invent facts or proof.
 ## Rules
 
 1. **Conversation first, never pitch-slap.** The goal of touch 1 is a reply, not a booked call.
-2. **No links, bold text, bullets, or em dashes in touch 1.** Plain text only.
+2. **No links, bold text, bullets, or em dashes in touch 1.** Plain text only. Exception: the finished-asset DM drop (angle 5) sends its one link in touch 1.
 3. **No fake pleasantries.** Never open with "I hope this finds you well", "Sorry for the cold message", or generic flattery.
 4. **One sentence per paragraph (email).** Short 1 to 3 line bursts (DM). 4th-grade reading level, active voice.
 5. **No AI tells.** Follow the global No AI Slop rules. Cut "leverage", "streamline", "optimize", "synergize", "moreover", "furthermore", "crucial".
