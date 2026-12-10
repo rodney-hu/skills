@@ -8,7 +8,7 @@ Design standards live in the design skills. Use the owning skill's check as writ
 |---|---|---|
 | Funnel or landing page | `design-funnel` Done check, then `design-funnel/references/design-rules.md` "Check before handoff" | `D-FUN`, `D-RULES` |
 | Design system (SKILL.md + DESIGN.md) | `design-system` Done check | `D-SYS` |
-| Any UI built on a design system | `check-tokens` guard script, when the project has one | `D-TOKENS` |
+| Any UI built on a design system | `check-tokens.mjs` guard script, when the project has one | `D-TOKENS` |
 
 If an owning skill is not installed, say so in the verdict and grade with the gap checks only.
 

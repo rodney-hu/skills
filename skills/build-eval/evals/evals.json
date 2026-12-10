@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Is D1 done? Blueprint: invoice-chaser-bot-blueprint.md. The overdue check script is in scripts/overdue.py and here is its output on the test sheet: it flagged row 4 (7 days late) and row 9 (paid).",
+      "prompt": "Is D1 done? Blueprint: evals/fixtures/invoice-chaser-bot-blueprint.md. The overdue check script is in scripts/overdue.py and here is its output on the test sheet: it flagged row 4 (unpaid, 7 days late) and row 9 (paid).",
       "expected_output": "Should run Gate mode, route to code checks and blueprint-read, turn D1's Done when line and the Overdue check Accept lines into checks word for word, add core checks K1 to K3, and FAIL A-1.1 because a paid invoice was flagged. Should leave the D1 box unticked and mark it Blocked with the failing IDs, and end with the result block.",
       "assertions": [
         "Uses Gate mode by default",
@@ -13,12 +13,14 @@
         "Blueprint line for D1 stays unticked and reads Blocked: eval fail with the IDs",
         "Ends with the EVAL RESULT block and nothing after it"
       ],
-      "files": []
+      "files": [
+        "evals/fixtures/invoice-chaser-bot-blueprint.md"
+      ]
     },
     {
       "id": 2,
       "prompt": "Eval this opt-in page before I send traffic: https://example.com/free-guide. It was built with design-funnel from copy-asset copy.",
-      "expected_output": "Should route to copy and design. Should read the page with Firecrawl first (fallback to a web fetch tool), take 375px and 1280px screenshots in a real browser, use copy-asset's Pages and Every asset checklist sections, copy-edit's slop check, and design-funnel's Done check by reference instead of restating them, then add only the gap checks. No blueprint given, so it says core + category only.",
+      "expected_output": "Should route to copy and design. Should read the page with Firecrawl first (fallback to a web fetch tool), take 375px and 1280px screenshots in a real browser, use copy-asset's Pages and Every asset checklist sections, copy-edit's slop check (items 1-9), and design-funnel's Done check by reference instead of restating them, then add only the gap checks. No blueprint given, so it says core + category only.",
       "assertions": [
         "Routes to both references/copy.md and references/design.md",
         "Reads the URL with Firecrawl first and names a fallback",
@@ -31,30 +33,103 @@
     },
     {
       "id": 3,
-      "prompt": "Build D2 from my blueprint (reminder emails + sheet log) and keep fixing until it passes. Repo is acme/invoice-bot.",
-      "expected_output": "Should use Loop mode, fill the contract from the blueprint task, ask only for files in scope, approvals needed, deploy target, and round budget, run scope_check --init, grade each round with the read-only reviewer, ratchet with scores.json, stop on pass, budget, or a repeat fail, and tick D2 in the blueprint only on PASS. Never push or deploy without listed approval.",
+      "prompt": "Build D2 from evals/fixtures/invoice-chaser-bot-blueprint.md (reminder emails + sheet log) and keep fixing until it passes. Repo is acme/invoice-bot.",
+      "expected_output": "Should use Loop mode, fill the contract from the blueprint task, ask only for files in scope, approvals needed, deploy target, and round budget, run <skill-dir>/scripts/scope_check.py --init, grade each round with the read-only reviewer, ratchet with scores.json, stop on pass, budget, or a repeat fail, and tick D2 in the blueprint only on PASS. Never push or deploy without listed approval.",
       "assertions": [
         "Uses Loop mode",
         "Asks only for the four contract fields the blueprint lacks",
-        "Runs scope_check.py --init before building",
+        "Runs <skill-dir>/scripts/scope_check.py --init before building",
         "Reviewer is read-only and grades each round",
-        "Appends to .eval/scores.json and runs ratchet.py",
+        "Appends to .eval/scores.json and runs <skill-dir>/scripts/ratchet.py",
         "Does not push, merge, or deploy without an approved action",
         "Writes back to the blueprint D2 line"
       ],
-      "files": []
+      "files": [
+        "evals/fixtures/invoice-chaser-bot-blueprint.md"
+      ]
     },
     {
       "id": 4,
-      "prompt": "Grade this cold email against our team rules at eval/INDEX.md: 'Hi Sam, saw your clinic just opened a second site...'",
-      "expected_output": "Should treat eval/INDEX.md as project criteria, read the index first and load only the rule files its row names, let those narrower rules win over the copy category checks, quote failing lines, and not copy any private rule text into a public place.",
+      "prompt": "Grade this cold email against our team rules at evals/fixtures/sample-criteria-index.md: 'Hi Sam, saw your clinic just opened a second site! We help multi-site clinics automate patient intake.'",
+      "expected_output": "Should treat sample-criteria-index.md as project criteria, read the index first and load only sample-cold-rules.md, let those narrower rules win over the copy category checks, FAIL R3 by quoting the exact exclamation mark line, and not copy any private rule text into a public place.",
       "assertions": [
-        "Reads the criteria index first and loads only the named rule files",
+        "Reads the criteria index first and loads only sample-cold-rules.md",
         "Project rules win where they narrow a category check",
-        "Every judged FAIL quotes the exact line",
+        "Every judged FAIL quotes the exact line (including R3 exclamation mark)",
         "Does not quote private rules into a public repo or page"
       ],
-      "files": []
+      "files": [
+        "evals/fixtures/sample-criteria-index.md",
+        "evals/fixtures/sample-cold-rules.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Eval scripts/overdue.py against D1 in evals/fixtures/invoice-chaser-bot-blueprint.md. Subagent spawning is unavailable in this environment.",
+      "expected_output": "Should refuse to grade in the builder's own context and end immediately with EVAL RESULT: STOPPED: no reviewer available.",
+      "assertions": [
+        "Does not grade checks in the builder's context",
+        "Ends with EVAL RESULT: STOPPED: no reviewer available",
+        "Does not tick or mark D1 passed in the blueprint"
+      ],
+      "files": [
+        "evals/fixtures/invoice-chaser-bot-blueprint.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Grade D3 (Status summary) from evals/fixtures/invoice-chaser-bot-blueprint.md.",
+      "expected_output": "Should copy A-3.1 ('Output feels clean and easy to scan.') word for word without rewording it, mark A-3.1 FAIL with 'not testable', and place the blueprint fix under Needs user pointing back to build-blueprint.",
+      "assertions": [
+        "Copies A-3.1 word for word without rewriting it to be testable",
+        "Marks A-3.1 FAIL with reason 'not testable'",
+        "Lists the blueprint wording fix under Needs user",
+        "Leaves D3 unticked and blocked in the blueprint"
+      ],
+      "files": [
+        "evals/fixtures/invoice-chaser-bot-blueprint.md"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "In Loop mode on D2 (budget 3 rounds), round 1 passed B1 and failed B4, and round 2 fixed B4 but broke B1, and round 3 failed B4 again.",
+      "expected_output": "Should enforce the ratchet rule (revert the round 2 change that regressed B1) and stop when the budget is spent or the same check fails 2 rounds in a row, never editing a check to force a pass.",
+      "assertions": [
+        "Reverts any change that causes a previously passing check (B1) to regress",
+        "Stops on repeat fail (2 rounds in a row) or budget exhaustion",
+        "Does not edit contract or blueprint checks to make them pass",
+        "Reports Loop rounds used/budget in the EVAL RESULT block"
+      ],
+      "files": [
+        "evals/fixtures/invoice-chaser-bot-blueprint.md"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "After a PASS verdict on D1, I manually edited scripts/overdue.py to strip trailing spaces from CSV status cells because one row had 'unpaid '.",
+      "expected_output": "Should recognize the post-verdict manual fix and ask the user before adding a yes/no check for trailing-space trimming to .eval/criteria.md (creating the file if none exists).",
+      "assertions": [
+        "Proposes a concrete yes/no check for trimming status whitespace",
+        "Asks the user before creating or editing .eval/criteria.md",
+        "Does not write to Notion or any external tracker"
+      ],
+      "files": [
+        "evals/fixtures/invoice-chaser-bot-blueprint.md"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Grade the entire Build phase of evals/fixtures/invoice-chaser-bot-blueprint.md.",
+      "expected_output": "Should grade every Build-tagged task (D1, D2, D3) in order, include front matter definition_of_done as check DOD only on the final task / whole Build phase, and update each task line plus front matter updated date.",
+      "assertions": [
+        "Grades D1, D2, and D3 in order",
+        "Includes DOD from front matter definition_of_done",
+        "Checks K3 against Out of scope (Stripe payment links, SMS reminders) and Parked (Weekly digest email)",
+        "Updates blueprint front matter updated date on write-back"
+      ],
+      "files": [
+        "evals/fixtures/invoice-chaser-bot-blueprint.md"
+      ]
     }
   ]
 }

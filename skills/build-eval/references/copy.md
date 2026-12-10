@@ -7,9 +7,10 @@ Copy standards live in the copy skills. Use the owning skill's check as written.
 | Output | Standard | IDs |
 |---|---|---|
 | Any prose | Your root writing rules (anti-slop), when the project has them | `C-ROOT` |
-| Any edited or final prose | `copy-edit/references/slop-check.md`, all items | `C-SLOP1` to `C-SLOP8` |
+| Any edited or final prose | `copy-edit/references/slop-check.md`, Edit checks and Extra patterns (items 1 to 9) | `C-SLOP1` to `C-SLOP9` |
 | Offer, pricing, packages | `copy-offer` Done check | `C-OFFER` |
 | Funnel copy: lead magnet, EEC, pages, sequences | `copy-asset/references/checklist.md`: the section for the asset (Offer, EEC, Sequences, Pages) plus Every asset | `C-FUN-<section>.<n>` |
+| Social posts, hooks, threads | `copy-social` Rules (1 to 8) | `C-SOC` |
 | Cold email | `copy-outreach` rules for the angle used | `C-COLD` |
 
 If an owning skill is not installed, say so in the verdict and grade with the gap checks only.

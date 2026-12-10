@@ -5,13 +5,27 @@ Usage:
   scope_check.py --init            record the baseline (run once at loop start)
   scope_check.py .eval/contract.md  print out-of-scope files; exit 1 if any
 """
-import fnmatch, pathlib, re, subprocess, sys
+import fnmatch, hashlib, pathlib, re, subprocess, sys
 
 BASE = pathlib.Path(".eval/rounds/baseline.txt")
 
 
 def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+
+
+def head_sha():
+    try:
+        return git("rev-parse", "HEAD").strip()
+    except subprocess.CalledProcessError:
+        return "NONE"
+
+
+def file_hash(path):
+    p = pathlib.Path(path)
+    if not p.exists() or p.is_dir():
+        return "DELETED"
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def changed():
@@ -46,17 +60,30 @@ def in_scope(path, globs):
 def main():
     if sys.argv[1:] == ["--init"]:
         BASE.parent.mkdir(parents=True, exist_ok=True)
-        head = git("rev-parse", "HEAD").strip()
-        BASE.write_text(head + "\n" + "\n".join(sorted(changed())) + "\n")
-        print(f"baseline {head[:7]}, {len(changed())} pre-existing changed files ignored")
+        head = head_sha()
+        dirty = sorted(changed())
+        entries = [f"{file_hash(f)}\t{f}" for f in dirty]
+        BASE.write_text(head + "\n" + "\n".join(entries) + "\n")
+        label = head[:7] if head != "NONE" else "no-commits"
+        print(f"baseline {label}, {len(dirty)} pre-existing changed files snapshotted")
         return
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     globs = scope_globs(sys.argv[1])
-    lines = BASE.read_text().splitlines() if BASE.exists() else []
-    head, pre = (lines[0], set(lines[1:])) if lines else (None, set())
-    files = changed() - pre
-    if head:
+    lines = [l for l in BASE.read_text().splitlines() if l] if BASE.exists() else []
+    head = lines[0] if lines and lines[0] != "NONE" else None
+    pre_hashes = {}
+    for line in lines[1:]:
+        if "\t" in line:
+            digest, path = line.split("\t", 1)
+            pre_hashes[path] = digest
+        else:
+            pre_hashes[line] = None
+    files = {
+        f for f in changed()
+        if f not in pre_hashes or (pre_hashes[f] is not None and file_hash(f) != pre_hashes[f])
+    }
+    if head and head_sha() != "NONE":
         files |= {f for f in git("diff", "--name-only", head, "HEAD").splitlines() if not f.startswith(".eval/")}
     out = sorted(f for f in files if not in_scope(f, globs))
     for f in out:
