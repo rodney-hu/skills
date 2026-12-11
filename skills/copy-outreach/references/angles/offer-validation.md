@@ -35,9 +35,9 @@ No solution pitch. No proof. Just an invitation to share their experience.
 ---
 
 ## Subject Line for This Angle
-Keep it conversational and question-adjacent.
+1 to 5 words, lowercase. Keep it conversational and question-adjacent.
 - "quick question for coaches"
-- "something I'm testing"
+- "something i'm testing"
 - "a question about [their niche]"
 
 ---

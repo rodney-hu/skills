@@ -1,4 +1,4 @@
-# Angle: Follow-Up Sequence (Touches 2–4)
+# Angle: Follow-Up Sequence (Touches 2 to 4)
 
 ## When to Use
 When a prospect hasn't replied to Touch 1. Send in the same thread. The goal is not to re-pitch, it's to give them a different reason to respond.
@@ -7,7 +7,7 @@ Each touch should shift the angle meaningfully. If Touch 1 called out the fricti
 
 ---
 
-## Touch 2: Social Proof or Consequence (Day 3–5)
+## Touch 2: Social Proof or Consequence (Day 3 to 5)
 
 **Frame:** A different angle on why this matters. Could be a result from a similar client, or a reframe of the consequence from Touch 1.
 
@@ -18,16 +18,16 @@ Each touch should shift the angle meaningfully. If Touch 1 called out the fricti
 **Rules:**
 - Under 30 words
 - Don't re-state the problem from Touch 1 word-for-word
-- If citing a result, make it specific and real
+- If citing a result, make it specific and real. No real result? Reframe the cost from Touch 1 instead. Never invent one
 
-**Example:**
-> A mindset coach in a similar niche sent this to her list and had 40 people reply in the first 48 hours.
+**Example (no real result, so a cost reframe):**
+> Every visitor who leaves without booking is someone you paid to reach and never hear from again.
 >
 > Still happy to send it over if relevant.
 
 ---
 
-## Touch 3: Resource Share (Day 8–10)
+## Touch 3: Resource Share (Day 8 to 10)
 
 **Frame:** Share something genuinely useful. A neutral third-party resource, a relevant insight, or a market observation. Not a Trojan horse, actually useful.
 
@@ -48,7 +48,7 @@ Each touch should shift the angle meaningfully. If Touch 1 called out the fricti
 
 ---
 
-## Touch 4: Breakup (Day 14–18)
+## Touch 4: Breakup (Day 14 to 18)
 
 **Frame:** Acknowledge you haven't heard back. Assume timing is off, not that they're uninterested. Leave the door open cleanly. This touch often gets the most replies because it's honest.
 
@@ -74,9 +74,9 @@ Each touch should shift the angle meaningfully. If Touch 1 called out the fricti
 | Touch | Days After Prior Touch | Angle |
 |---|---|---|
 | Touch 1 | Day 1 | Core friction + offer |
-| Touch 2 | Day 3–5 | Social proof or consequence reframe |
-| Touch 3 | Day 8–10 | Resource share or market insight |
-| Touch 4 | Day 14–18 | Breakup / timing-off close |
+| Touch 2 | Day 3 to 5 | Social proof or consequence reframe |
+| Touch 3 | Day 8 to 10 | Resource share or market insight |
+| Touch 4 | Day 14 to 18 | Breakup / timing-off close |
 
 ---
 

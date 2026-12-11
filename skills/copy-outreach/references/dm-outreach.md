@@ -79,7 +79,7 @@ Best for 1st-degree connections when the custom asset is already live (for examp
 
 | Touch | When | Field | Message |
 |---|---|---|---|
-| 1 | Day 1 | `asset_dm` | `hey <First>, I made a calculator to help your <audience> <specific outcome>` |
+| 1 | Day 1 | `asset_dm` | `hey <First>, i made a calculator to help your <audience> <specific outcome>` |
 | 1 | Right after | `asset_link` | `lmk if this is useful: <url>` |
 | 2 | Day 4, no reply | `offer` | `its made for your brand and your audience` |
 | 2 | Right after | `offer_bonus` | `i can send over the email copy too if you want` |

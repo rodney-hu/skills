@@ -1,0 +1,77 @@
+{
+  "skill_name": "copy-outreach",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a cold email to Priya Nair, founder of Northbeam Fitness Coaching (online strength coaching for women over 40). Trigger: her site's only call to action is 'Book a free consult', with no free guide or email signup anywhere. I build pre-sell content systems that warm visitors before they book. I have no client results to cite yet. Sign it Sam.",
+      "expected_output": "Routes to the conversion-gap pitch angle. Subject line of 1 to 5 words that reads like an internal note. Body 25 to 50 words (never over 100), one sentence per paragraph, opens on the observed gap with no pleasantry, names the likely cost, states what Sam does in plain words, ends with one interest-based question. No proof line because none exists. No links, bold, bullets, exclamation points, or em dashes. Signs off with first name only.",
+      "assertions": [
+        "Subject line is 1 to 5 words",
+        "Body is 25 to 50 words and never over 100",
+        "Opens with the specific booking-only gap, no pleasantry or flattery",
+        "Does not invent a client result or metric",
+        "Ends with one interest-based question, no meeting request",
+        "No links, bold, bullets, exclamation points, or em dashes",
+        "Never names the deliverable format (email course, funnel, sequence)",
+        "Signs off with first name only"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm testing a new offer: done-for-you client onboarding emails for independent bookkeepers. I haven't built it yet. Write a cold email to Marcus Lee, who runs Ledgerly Books, a two-person bookkeeping firm for restaurants. I want to know if the problem is real, not sell anything. Sign it Sam.",
+      "expected_output": "Routes to the no-pitch offer validation angle. Names a concrete problem in the prospect's world, says briefly what is being tested as early-stage, and asks for perspective, not business. No solution pitch, no proof, no meeting ask. Subject 1 to 5 words. Body short, one sentence per paragraph, plain text, first-name sign-off.",
+      "assertions": [
+        "Uses the offer validation angle: asks for perspective, not business",
+        "No pitch, proof, or social validation",
+        "Problem is specific to restaurant bookkeeping, not generic",
+        "Subject line is 1 to 5 words",
+        "Body under 100 words, one sentence per paragraph",
+        "No em dashes, bold, bullets, links, or exclamation points",
+        "Signs off with first name only"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write touch 2 for this cold email thread. Touch 1, sent 4 days ago to Elena Ruiz (owner of Fernwood Pilates studio), no reply: 'Subject: class pack drop-off / Hi Elena, / noticed your intro offer goes straight to a $180 class pack with no free first class, which usually means curious locals leave before they try a session. / I help boutique studios turn first-time visitors into regulars before they commit. / Want me to send over how it works? / Thanks, / Sam'. I have no client results to cite.",
+      "expected_output": "Routes to the follow-up angle, touch 2. Same thread (no new subject or marked as reply). Under 30 words, shorter than touch 1. Shifts the angle (consequence reframe since no real result exists) instead of repeating the touch 1 problem word for word. Soft re-offer. No invented result, no call request.",
+      "assertions": [
+        "Written as a same-thread reply, not a new email",
+        "Under 30 words and shorter than touch 1",
+        "Shifts the angle instead of restating touch 1",
+        "Does not invent a client result",
+        "No meeting or call request",
+        "No em dashes, bold, bullets, or exclamation points"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write a cold LinkedIn DM to Jordan Pike, head of growth at Tallyhook (a B2B invoicing SaaS). Trigger: yesterday Jordan posted that their free-trial-to-paid rate dropped after they removed the onboarding call. I run trial-onboarding email audits. Not connected yet.",
+      "expected_output": "Routes to the DM reference, warm/engagement trigger angle. 15 to 50 words, 1 to 3 short lines, reads like a chat message. References the specific post detail, opens a real exchange with one question. No link, no sign-off, no bullets or em dashes, no meeting ask.",
+      "assertions": [
+        "Total length 15 to 50 words in 1 to 3 short lines",
+        "References the specific post, not generic praise",
+        "One question only, no meeting request",
+        "No link, sign-off, bullets, bold, or em dashes",
+        "Reads like a peer chat message, not a pasted email"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I built a live savings calculator for Aisha Bello's audience. Aisha runs Brightpath Tutoring (math tutoring for parents of middle schoolers) and we're 1st-degree LinkedIn connections. The calculator shows parents how much they'd save with group sessions vs 1-on-1. Link: https://example.com/brightpath-calc. Write the full DM sequence.",
+      "expected_output": "Routes to the finished-asset DM drop (angle 5): 3 touches, 5 messages, each in its own field. Touch 1 personalized with the link in its own message; touches 2 and 3 word for word from the reference. Lowercase and casual, one line each. Never says 'AI'. One link only. Notes that a reply stops the sequence and the bonus is written only after a yes.",
+      "assertions": [
+        "Produces 3 touches and 5 messages with the field names",
+        "Touch 1 is personalized to the audience and outcome; link sent in its own message",
+        "Touches 2 and 3 match the reference word for word",
+        "Never says 'AI'; one link only",
+        "Lowercase, casual, one line per message",
+        "States that a reply stops the sequence"
+      ],
+      "files": []
+    }
+  ]
+}

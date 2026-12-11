@@ -30,7 +30,7 @@ Ask only for what is missing. Never invent facts or proof.
 | Cold email: conversion-gap pitch (6 variations) | `references/angles/pre-sold-protocol.md` |
 | Cold email: no-pitch offer validation | `references/angles/offer-validation.md` |
 | Cold email: touches 2 to 4 in the same thread | `references/angles/follow-up.md` |
-| Full cold email rules and framework library | `references/cold-email-sop.md` |
+| Cold email rules, trigger picking, frameworks, playbooks, sequence routing | `references/cold-email-sop.md` |
 | Cold or warm DM (platform-agnostic) + DM follow-ups | `references/dm-outreach.md` |
 | DM drop of a finished custom asset (3 touches, 5 messages) | `references/dm-outreach.md` (angle 5) |
 
@@ -39,7 +39,7 @@ Ask only for what is missing. Never invent facts or proof.
 1. **Pick the channel and angle.** Load only the matching reference file above.
 2. **Ground every line in real research.** Replace every placeholder with the actual trigger, prospect detail, and audience language. Never copy reference examples verbatim.
 3. **Draft to channel length.**
-   - **Cold email:** 25 to 50 words body (100 words hard cap). Subject line 1 to 5 words, lowercase or title case, reads like an internal note.
+   - **Cold email:** 25 to 50 words body (100 words hard cap). Subject line 1 to 5 words, lowercase, reads like an internal note.
    - **DM:** 15 to 50 words total (1 to 3 short lines). Reads like a message from a peer, not a formatted email pasted into chat.
 4. **Use one low-friction ask.** Interest-based question ("Want me to send it over?", "Open to seeing it?", "Worth a look?"). Never ask for a meeting in touch 1.
 5. **Run the self-check** under Done when. Fix any fail before returning.
@@ -63,6 +63,7 @@ Ask only for what is missing. Never invent facts or proof.
 
 **Done when:**
 - Word count fits the channel (email under 100w, target 25 to 50w; DM 15 to 50w)
+- Email subject line is 1 to 5 words, lowercase
 - No em dashes, bold text, bullets, exclamation points, or links in touch 1
 - No pleasantry opener and no banned AI words
 - One low-friction ask only (no meeting request in touch 1)

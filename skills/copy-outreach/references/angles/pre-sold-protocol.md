@@ -2,24 +2,24 @@
 
 ## Principles (Apply to All Variations)
 
-These are not templates to copy verbatim. They are structural guides. Every email must be written fresh from the research — Trigger, Audience Intelligence, Company Intelligence — and personalized to that specific person.
+These are not templates to copy verbatim. They are structural guides. Every email must be written fresh from the research (Trigger, Audience Intelligence, Company Intelligence) and personalized to that specific person.
 
-The tone across all variations is the same: informal, conversational, a concerned peer who noticed something. Not a vendor. Not a pitch. Permissionless or value-first — give before asking.
+The tone across all variations is the same: informal, conversational, a concerned peer who noticed something. Not a vendor. Not a pitch. Permissionless or value-first: give before asking.
 
 **Always:**
 - Capital I
 - One sentence per paragraph, line break after every sentence
-- 25–50 words body, 100 word hard cap
+- 25 to 50 words body, 100 word hard cap
 - No em dashes, no bold, no bullets, no links in first touch
 - No pleasantries, no flattery (unless the compliment is genuinely specific and real)
-- Subject: 1–5 words, lowercase, reads like an internal message
+- Subject: 1 to 5 words, lowercase, reads like an internal message
 - Sign: Thanks, [First name] (first name only)
 
 **Never:**
 - Copy these examples word-for-word
 - Say "Pre-Sold Protocol" or "Pre-Sold Content"
 - Name the deliverable format externally (no "email course", "funnel", "sequence")
-- Fill in [brackets] and send — every placeholder must be replaced with real research
+- Fill in [brackets] and send. Every placeholder must be replaced with real research
 
 ---
 
@@ -40,7 +40,7 @@ Want me to send it over?
 **Example (Booking-only trigger, emerging adults audience):**
 > Subject: discovery call drop-off
 >
-> Hi Camika,
+> Hi Dana,
 >
 > noticed your only CTA is a discovery call, which typically means most visitors leave before they're warm enough to book.
 >
@@ -57,14 +57,16 @@ Want me to send it over?
 
 ## Variation 2: Icebreaker + Compliment + Offer
 
-Best for: prospects where something specific in their content, branding, or approach is genuinely noteworthy. The compliment must be real and specific — not flattery. If you can't find something genuine, use a different variation.
+Best for: prospects where something specific in their content, branding, or approach is genuinely noteworthy. The compliment must be real and specific, not flattery. If you can't find something genuine, use a different variation.
 
 ```
-[One sentence: a specific, real observation about something they're doing well — their framing, their niche, their content style. Not a generic compliment.]
+[One sentence: a specific, real observation about something they're doing well (their framing, their niche, their content style). Not a generic compliment.]
 
 noticed [relevant conversion gap], which typically means [negative consequence].
 
-I built something that helps [their audience] [desired outcome] — want me to send it over?
+I built something that helps [their audience] [desired outcome].
+
+Want me to send it over?
 ```
 
 **Example (YouTube coach, strong niche positioning):**
@@ -76,7 +78,9 @@ I built something that helps [their audience] [desired outcome] — want me to s
 >
 > noticed your YouTube channel has no mechanism to move viewers into a list you own, which typically means the algorithm controls your reach more than you do.
 >
-> I built something that helps your audience stay connected to your work beyond the feed — want me to send it over?
+> I built something that helps your audience stay connected to your work beyond the feed.
+>
+> Want me to send it over?
 >
 > Thanks,
 > Alex
@@ -85,10 +89,10 @@ I built something that helps [their audience] [desired outcome] — want me to s
 
 ## Variation 3: Scarcity / Specific Selection
 
-Best for: when you want to position the outreach as selective rather than broadcast. Creates mild urgency without pressure. Works when you're genuinely working with a small batch.
+Best for: when you want to position the outreach as selective rather than broadcast. Creates mild urgency without pressure. Use only when the batch and the number are true. Never invent scarcity.
 
 ```
-I'm working with [X] [type of business] this [time period] to [solve specific problem] — [their company] fits exactly what I'm looking for.
+I'm working with [X] [type of business] this [time period] to [solve specific problem], and [their company] fits exactly what I'm looking for.
 
 noticed [specific observation] which is one of the signals I look for.
 
@@ -96,11 +100,11 @@ Want me to send over how it works?
 ```
 
 **Example (coaching niche, YouTube trigger):**
-> Subject: working with 5 coaches this quarter
+> Subject: a few coaches this quarter
 >
 > Hi Sarah,
 >
-> I'm selectively working with five coaches in the personal development space this quarter to help their audiences move from passive viewers to active subscribers.
+> I'm selectively working with [true number] coaches in the personal development space this quarter to help their audiences move from passive viewers to active subscribers.
 >
 > noticed your YouTube channel has no email capture layer, which is exactly the gap I look for.
 >
@@ -113,12 +117,12 @@ Want me to send over how it works?
 
 ## Variation 4: Market Research / Interview Request
 
-Best for: early ICP validation, testing a new segment, or when a warm conversation is more valuable than a yes. No pitch — genuine research framing. The goal is a conversation, not a conversion.
+Best for: early ICP validation, testing a new segment, or when a warm conversation is more valuable than a yes. No pitch, just research framing. The goal is a conversation, not a conversion.
 
 ```
 noticed [specific observation about their situation or audience].
 
-I'm talking to [X] [type of business/coach] in [their niche] about how they're handling [specific challenge] — [reason this person is relevant].
+I'm talking to [X] [type of business/coach] in [their niche] about how they're handling [specific challenge], because [reason this person is relevant].
 
 Would you be open to sharing how you're thinking about it?
 ```
@@ -141,7 +145,7 @@ Would you be open to sharing how you're thinking about it?
 
 ## Variation 5: Pre-Built Asset (Asset Created Upfront)
 
-Best for: when you've already built something specific for this prospect — or when leading with the deliverable is the hook. The asset does the qualifying.
+Best for: when you've already built something specific for this prospect, or when leading with the deliverable is the hook. The asset does the qualifying.
 
 ```
 noticed [observation], which typically means [consequence].
@@ -168,7 +172,7 @@ Want me to send you the video?
 >
 > noticed your site sends visitors straight to a high-ticket offer with no capture layer, which typically means you're only converting the people who are already ready to buy.
 >
-> I built a content sequence designed for coaches in your space that captures and warms the rest.
+> I built something for coaches in your space that captures and warms the rest.
 >
 > Want me to send it over?
 >
@@ -186,21 +190,21 @@ noticed [observation about their target audience or who they help].
 
 One of the challenges [their audience] face is [specific challenge they navigate].
 
-I built [asset] to help them [achieve desired outcome] — you can share it with your [clients/audience].
+I built [asset] to help them [achieve desired outcome]. You can share it with your [clients/audience].
 
 Want me to send it over?
 ```
 
 **Example (emerging adults niche):**
-> Subject: for the people you work with
+> Subject: for your people
 >
-> Hi Camika,
+> Hi Dana,
 >
 > noticed you work specifically with young adults navigating one of the hardest stretches of early life, the stretch between who they were and who they're becoming.
 >
 > One of the biggest challenges they face is not having a structured way to move through that transition before they're ready to commit to coaching.
 >
-> I built a content sequence to help them find their footing on their own terms — you can share it with your audience.
+> I built something to help them find their footing on their own terms. You can share it with your audience.
 >
 > Want me to send it over?
 >
