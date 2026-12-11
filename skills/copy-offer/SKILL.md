@@ -31,9 +31,9 @@ Ask only for what is missing. Never guess the audience or the problem: everythin
 | Ask | Do |
 |---|---|
 | "What should I charge?" / "build my offer" | Full build, Steps 1 to 7 |
-| "Clients say it's too expensive" | Diagnose with the table in `references/close-scripts.md`, then redo the anchor and V5 script |
-| "Turn my service into a package" | Steps 3 to 5 |
-| "I want two tiers" / "a Ferrari version" | Step 4 |
+| "Clients say it's too expensive" | Diagnose: check every row of the table in `references/close-scripts.md` (anchor, consequence chain, named package, Ferrari tier), then write a new anchor and a new V5 script. If inputs are missing, write the V5 with `[placeholders]`; never defer it. Output parts 2, 6, 7 |
+| "Turn my service into a package" | Steps 3 to 5. Output parts 3 to 7 |
+| "I want two tiers" / "a Ferrari version" | Step 4. Output parts 4 to 6 only |
 | Pricing, anchors, tier math, bundles | `references/pricing.md` |
 | Six-month frame, prepay, DIY objection, price raises | `references/close-scripts.md` |
 | Newsletter or social ghostwriting offer | `references/examples.md` before Step 3 |
@@ -45,7 +45,7 @@ Ask only for what is missing. Never guess the audience or the problem: everythin
    - V1: I [service] for [audience] to help them [basic outcome].
    - V2: + Most [audience] struggle with [problem].
    - V3: + The reason is [root cause]. (Naming the root cause makes them trust you have the fix.)
-   - V4: + When this isn't solved, [consequence chain] until [worst outcome]. (Use the audience file's cost of inaction.)
+   - V4: + When this isn't solved, [consequence chain] until [worst outcome]. (Fill the chain from the audience file's `cost_of_inaction` and `pains`: each one becomes a consequence step, not only the problem line. Use `[placeholders]` only for steps the files don't cover.)
    - V5, the one to ship:
      > Most [audience] struggle with [problem]. The reason is [root cause]. When this happens, [consequence 1], which creates [consequence 2], which means [consequence 3], until [worst outcome].
      > What I do is [service]. I specialize in this because it is the best way to [solve root cause]. The benefit is [direct benefit]. Which means [benefit of the benefit]. All of which leads to [best outcome].
@@ -74,15 +74,15 @@ OFFER BUILD: <package name>
 2. V5 offer script
 3. Package name
 4. Master deliverables list (core / supporting / strategic / infrastructure)
-5. Tier 1: <name> ($X/month): items
-6. Tier 2 Ferrari: <name> ($2-3X/month): items
-7. Six-month project frame
-8. Price anchor statement
+5. Price anchor statement
+6. Tier 1: <name> ($X/month): items
+7. Tier 2 Ferrari: <name> ($2-3X/month): items
+8. Six-month project frame
 9. Prepay option
 10. DIY objection handler
 ```
 
-For partial routes, return only the matching parts. End with a short list of placeholders the user must fill and any estimate you made.
+For partial routes, return only the parts the route names, plus any script the user asked for (such as the DIY handler). Show every calculation with its result, and check the arithmetic. End with a short list of placeholders the user must fill and any estimate you made.
 
 **Done when:** the positioning line passes all 3 tests, the V5 script has a root cause and a 3-step consequence chain, there are exactly 2 named tiers with one price each, the price has an anchor and both worth answers, and no proof was invented.
 

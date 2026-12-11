@@ -47,7 +47,7 @@ Tier 1: Newsletter Autopilot  $3,500/month
 Tier 2: Newsletter + Social   $7,000/month   (not discounted)
 ```
 
-**Bundle discount.** When one client buys several separate services, take 10 to 20% off the total.
+**Bundle discount.** When one client buys several separate services that you also sell alone, take 10 to 20% off the total. Show both ends: total x 0.9 and total x 0.8. This is a different case from Tier 2, which is one package priced as a premium.
 ```
 A + B alone: $8,000/month → bundle: $6,500/month
 "Since you're giving me volume across everything, I'm happy to meet you in the middle."
