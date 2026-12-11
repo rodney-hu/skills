@@ -9,6 +9,14 @@ Wins back people who started checkout and left. Sent to everyone who abandoned, 
 **Links:** checkout · testimonials page.  **Voice:** 1 to 3 sample emails.
 **Confirm truth:** is a price increase actually coming? If not, drop every price-rise line.
 
+## Hard rule: customer feelings and results
+
+You may state what customers felt, thought, or got **only if the user's proof input contains it word for word**. A customer count proves a count. It proves nothing about how those people felt. No quote in the input? Write `[NEED: testimonial]` and list it.
+
+- Bad: "312 students have joined, and many of them felt just as unready as you do."
+- Bad: "312 students joined, and the next step got clear." (also in subjects and previews)
+- Good: "312 students have joined the Calm Puppy Method." Then, on its own line: `[NEED: testimonial from a student who felt unready at the start]`
+
 ## Timing
 
 | # | When | Stop rule |
@@ -24,7 +32,7 @@ Put the timing under each email's working name.
 
 ### 1. Check-in
 - Casual subject, like a friend noticing ("hey, did something go wrong?"). The preview or first line names the result they were buying ("a puppy who settles"), so the email reads as their goal, not your sale.
-- Assume an honest reason (got busy, had a question). Open on the reason, not on a "here's what I want you to know" run-up.
+- Assume an honest reason, asked as a question ("Did something come up, or did a question stop you?"), never stated as fact. Open on the reason, not on a "here's what I want you to know" run-up.
 - Remove risk: refund terms (if any) and access length.
 - Proof: customer count + link to testimonials.
 - One CTA back to checkout.
@@ -39,6 +47,7 @@ Put the timing under each email's working name.
 
 ### 3. Time
 - Challenge "I don't have time" with empathy: the sender's own busy start.
+- Open on the sender's fact directly. Never "Here's something I learned" or "Here is the cost of waiting:".
 - Explain Parkinson's Law: work expands to the time you give it, so a small fixed block gets more done than "when I'm free".
 - Name one concrete cost of waiting, using a fact from the brief. Never write "there is no perfect moment".
 - Use only the sender fact given. Do not invent what would have happened, or time frames like "a few more months".
@@ -47,10 +56,10 @@ Put the timing under each email's working name.
 
 ### 4. Readiness
 - Address nerves: name the fear of not being ready.
-- Proof: how many [customer type] have joined (the count only). Say what they felt or got only if the user supplied it. This covers the subject and preview too: no outcome verbs attached to the count ("312 joined and got clear").
-- Name one concrete first step from the brief (the first lesson, a 10-minute routine). Nothing after the count sentence describes the customers ("each of them started where you are" is invented).
-- No run-ups such as "The real hesitation is this:" or "Here is the cost of waiting:". State the point.
-- Close: they already have what they need to begin. One CTA to finally fix the niche problem. Price-rise line only if true.
+- Proof: the count, as a bare fact. Then a real testimonial quote from the user's input about feeling unready, or `[NEED: testimonial]`. Follow the hard rule above, in the body, subject, and preview.
+- Name one concrete first step from the brief (the first lesson, a 10-minute routine).
+- No run-ups. Banned: "Here is the cost of waiting:", "Here's something I learned", "The real hesitation is this:", "Here's what I want you to know". State the point.
+- Close on the concrete first step, then one CTA to fix the niche problem. No "you already have what you need" line. Price-rise line only if true.
 
 ## Rules
 - Playbook sets structure; voice sets tone.

@@ -50,8 +50,8 @@ Common chains: offer → EEC → opt-in page → thank-you page. Pre-launch → 
 1. **Concrete beats vague.** Write "loses 6 hours a week to revisions" in place of "wastes time". Numbers, scenes, money, days.
 2. **One CTA per asset.** One link target. It can repeat, but it never splits. A reply ask is not a second CTA. The only other links allowed are the ones a playbook names as content, not CTAs (welcome Email 2 resources, the bridge page "no thanks" link, the abandoned cart testimonials link).
 3. **Name the reader.** Use their words for their problem and goal.
-4. **No made-up proof.** No fake testimonials, customer counts, price rises, deadlines, or scarcity. If a section needs proof the user lacks, drop or reshape the section and say so.
-5. **Plain words, no AI tells.** Short sentences, active voice, "you". No em dashes: use a period, comma, colon, or parentheses. No hype or filler words: leverage, unlock, unleash, elevate, empower, seamless, robust, game-changer, journey, delve, transform, supercharge, "in today's world". No fake contrast in any form: "it's not X, it's Y", "X, not Y" tails, "Not A, not B, but C", "You are not X. You are Y.", or "It sounds right. It isn't." State the point directly. No staged run-ups ("here's the thing", "the real X is this:"), no hedges (maybe, might, sort of), no unbacked superlatives ("most common", "more than anything else") unless the user gave the data.
+4. **No made-up proof.** No fake testimonials, customer counts, price rises, deadlines, or scarcity. State a customer feeling or result only if the user's proof input contains it word for word; otherwise `[NEED: testimonial]`. If a section needs proof the user lacks, drop or reshape the section and say so.
+5. **Plain words, no AI tells.** Short sentences, active voice, "you". No em dashes: use a period, comma, colon, or parentheses. No hype or filler words: leverage, unlock, unleash, elevate, empower, seamless, robust, game-changer, journey, delve, transform, supercharge, "in today's world". No fake contrast in any form: "it's not X, it's Y", "X, not Y" tails, "Not A, not B, but C", "You are not X. You are Y.", or "It sounds right. It isn't." State the point directly. No staged run-ups ("here's the thing", "the real X is this:", "Here is the cost of waiting:", "Here's something I learned", "Picture the scene"), no empty sayings ("Start, and the next step gets clear", "one Sunday at a time"), no hedges (maybe, might, sort of), no unbacked superlatives ("most common", "more than anything else") unless the user gave the data.
 6. **Emails stay under ~1,000 words** unless the playbook says a long story email (welcome Email 4). Pages match reader temperature: cold traffic gets shorter copy.
 7. **Placeholders, not guesses.** Links as `[CHECKOUT LINK]`, images as `{IMAGE: what it shows}`, missing facts as `[NEED: ...]`.
 8. **Gaps go to the user, never the reader.** Do not write "I don't have stories yet" or "resources coming soon" into the copy. Use another angle, a `[NEED: ...]`, or drop the part, and explain it in the Dropped or changed list.
@@ -82,6 +82,7 @@ End every asset with:
 
 `scripts/eec_tools.py` (Python 3, no dependencies):
 - `offer` builds the offer title from audience, topic, 3 outcomes, and an anchor noun.
+- `validate --copy <file>` checks any email or page for dashes, hype words, hedges, and banned run-ups and sayings. Run it on every asset.
 - `validate` checks an EEC offer JSON and email files against the checklist rules (structure, bullets, PS count, link targets, em dashes, hype and hedge words). Run it on every EEC before delivering and fix each FIX line.
 - `package` turns approved emails into Markdown, CSV (for email platforms), and JSON.
 

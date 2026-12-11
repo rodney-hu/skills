@@ -23,6 +23,14 @@ SOFT_WORDS = ["struggle", "difficult", "frustrat", "hard time", "challenging"]
 HYPE_WORDS = ["leverage", "synergy", "game-changer", "game changer", "utilize",
               "unlock", "unleash", "optimize", "elevate", "empower", "seamless",
               "robust", "supercharge", "delve", "journey", "in today's world"]
+RUNUPS = ["here is the cost of waiting", "here's the cost of waiting",
+          "here's something i learned", "here is something i learned",
+          "here's the thing", "here is the thing", "here's what i want you to know",
+          "here is what i want you to know", "the real hesitation is",
+          "picture the scene", "start, and the next step gets clear",
+          "no perfect time", "no perfect week", "no perfect moment",
+          "let's dive in", "the truth is",
+          "you already have what you need", "i hope this helps", "i hope the course helped"]
 DASHES = ["\u2014", "\u2013"]  # em dash, en dash
 LINK_RE = re.compile(r"\[[A-Z][A-Z \-]*LINK\]|https?://\S+")
 HEDGE_WORDS = ["maybe", "might", "probably", "sort of", "kind of", "kinda", "perhaps"]
@@ -80,12 +88,21 @@ def validate_offer(offer):
     return issues
 
 
+def validate_copy(text):
+    """Slop checks that apply to any email or page (no EEC structure)."""
+    skip = ("words (limit", "PS blocks")  # a sequence file holds several emails
+    return [i for i in validate_email(text, -1) if not any(k in i for k in skip)]
+
+
 def validate_email(text, day):
     issues = []
     low = text.lower()
     words = len(re.findall(r"\S+", text))
     if words > 1000:
         issues.append(f"{words} words (limit ~1,000).")
+    for r in RUNUPS:
+        if r in low.replace("\u2019", "'"):
+            issues.append(f"Run-up or empty saying: '{r}'. State the point.")
     for d in DASHES:
         if d in text:
             issues.append(f"{text.count(d)} em/en dash(es). Use a period, comma, colon, or parentheses.")
@@ -161,6 +178,8 @@ def main():
     v.add_argument("--offer", type=Path)
     v.add_argument("--email", type=Path, action="append", default=[],
                    help="lesson files in order, Day 0 first")
+    v.add_argument("--copy", type=Path, action="append", default=[],
+                   help="any email or page file: slop checks only (dashes, hype, hedges, run-ups)")
 
     k = sub.add_parser("package", help="export emails")
     k.add_argument("--offer", type=Path, required=True)
@@ -179,6 +198,8 @@ def main():
             text = path.read_text()
             report[f"day_{day} ({path.name})"] = validate_email(text, day)
             targets |= set(LINK_RE.findall(text))
+        for path in a.copy:
+            report[f"copy ({path.name})"] = validate_copy(path.read_text())
         if len(targets) > 1:
             report["course"] = [f"{len(targets)} link targets ({', '.join(sorted(targets))}). Use one."]
         for key, issues in report.items():

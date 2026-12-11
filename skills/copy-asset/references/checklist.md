@@ -41,10 +41,13 @@ Run the section that matches the asset before delivering.
 
 ## Every asset
 - [ ] Nothing invented: proof, counts, deadlines, guarantees, stories are the user's
+- [ ] Reader feelings and circumstances are questions or conditionals, never stated as fact; no "I hope this helps" closers
+- [ ] Customer feelings and results appear only if the user's proof input contains them word for word; otherwise `[NEED: testimonial]`. A count never proves a feeling ("312 joined, and many felt unready" fails)
 - [ ] "You" voice, short sentences, active verbs, no hype words or hedging
 - [ ] Zero em dashes; no staged run-ups
 - [ ] No fake contrast in any form. Any two-clause setup and correction is a contrast: state only the true side. Search the draft for ", not ", "sounds right", "says nothing about", "tells you nothing", "looks like", "You think", "gets you nothing", and "rather ... than", and rewrite each hit as one direct statement
-- [ ] No run-ups or sayings: search for "Picture the", "Here is the", "one ... at a time", and "Each ... is ..., and each one" and cut each hit
+- [ ] No run-ups or sayings: search for "Picture the", "Here is the", "Here's something I learned", "one ... at a time", and "Each ... is ..., and each one" and cut each hit
+- [ ] `python3 scripts/eec_tools.py validate --copy <file>` passes on every email or page (catches dashes, hype, hedges, and banned run-ups)
 - [ ] No "no perfect time / week / moment" lines; name one concrete cost of waiting from the brief instead
 - [ ] No prevalence claims ("many", "everywhere", "most owners") without an example or source in the same sentence
 - [ ] No unbacked superlatives ("most common", "more than anything else") unless the user gave the data

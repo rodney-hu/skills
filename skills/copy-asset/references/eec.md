@@ -57,7 +57,7 @@ The lesson stays free of pitching. The PS carries the offer, and it gets firmer 
 | 2 | Soft | One customer story: before, after, short quote (real only) |
 | 3 | Medium | Risk reversal (guarantee), or answer the top question (FAQ) |
 | 4 | Medium | Peek inside: one module or resource and what it saves; bonuses |
-| 5 | Firm | Real deadline or limited spots, then a clear final ask with a graceful exit ("If not, I hope the course helped") |
+| 5 | Firm | Real deadline or limited spots, then a clear final ask with a plain exit that names what they keep ("Either way, the 5 lessons stay in your inbox.") |
 
 Rules:
 - One PS per email. Tie it to that day's lesson when you can.
@@ -71,6 +71,8 @@ Rules:
 
 - Under 1,000 words per lesson. Sections roughly equal.
 - "You" throughout. Short sentences. No hedging words (maybe, might, sort of). No em dashes. No "X, not Y" tails.
+- Reader feelings and habits ("you hate an empty bowl", "you bought a 50-pack of pads") are questions or conditionals ("If you top up the bowl at every gap..."), never stated as fact.
+- Bullet counts follow the material. No "Three causes keep..." lead-ins.
 - No closing sayings ("A predictable bowl gives you a predictable door", "Trust takes weeks to earn"). End each section on a concrete action.
 - No "Each reason is understandable, and each one costs you X" closers. That is a contrast; state the cost.
 - General claims ("puppies need to go soon after eating") carry an example, a time, or a brief fact in the same sentence. A statistic the user did not give is `[NEED: source]`.
