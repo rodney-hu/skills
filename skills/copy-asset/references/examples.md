@@ -32,13 +32,13 @@ Subject: The Studio Potter's Starter Kit, Day 1: Pricing by gut feel
 >
 > ### The mistake: pricing by gut feel
 >
-> Most first-time sellers lose money on their best-selling mug. They look at what feels "fair", round down because they are nervous, and land on $18. Then they add up clay, glaze, two kiln firings, and packaging, and the real cost is $14 before their own time. That leaves them working for about $1 an hour.
+> Most first-time sellers lose money on their best-selling mug. They look at what feels "fair", round down because they are nervous, and land on $18. It feels generous, and the first few sales come fast. Then they add up clay, glaze, two kiln firings, and packaging, and the real cost is $14 before their own time. That leaves them working for about $1 an hour.
 >
 > - **You fund your customers:** Every sale at $18 pays for someone else's coffee cup with your evenings. Ten sales a month is 20 unpaid hours.
 > - **You can't afford growth:** No margin means no money for a better camera, a second kiln shelf, or a fair booth.
 > - **Raising prices later feels scary:** Repeat buyers notice a jump from $18 to $32, so the low price sticks.
 
-PS (Day 1, soft): There is no perfect week to fix your prices. Every week you wait is another batch sold at a loss. First Shelf walks you through costing every piece in one evening. [CHECKOUT LINK]
+PS (Day 1, soft): Every week you wait is another batch of mugs sold at $18 against a $14 cost. First Shelf walks you through costing every piece in one evening. [CHECKOUT LINK]
 
 ## Welcome Email 3 (excerpt)
 

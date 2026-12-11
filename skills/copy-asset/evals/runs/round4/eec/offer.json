@@ -1,0 +1,12 @@
+{
+  "name": "The Apartment Puppy Field Guide",
+  "subtitle": "5 Mistakes New Dog Owners Make With House Training That Cause 3 a.m. Wake-Ups For Months, $400 In Ruined Rugs, And A Lease Warning From Your Landlord (And How To Fix Them)",
+  "audience": "new dog owners raising a puppy in an apartment",
+  "mistakes": [
+    {"mistake": "Feeding on a free schedule", "cost": "3 a.m. wake-ups for months"},
+    {"mistake": "Using pee pads and outdoor trips at the same time", "cost": "$400 in ruined rugs"},
+    {"mistake": "Punishing accidents", "cost": "A puppy who hides to pee, and a stained closet carpet"},
+    {"mistake": "Giving full-apartment freedom too early", "cost": "A lease warning from your landlord"},
+    {"mistake": "Skipping the after-nap trip outside", "cost": "Puddles on the couch minutes after every nap"}
+  ]
+}

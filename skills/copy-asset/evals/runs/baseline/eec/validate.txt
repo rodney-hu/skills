@@ -1,0 +1,7 @@
+offer: PASS
+day_0 (day-0.md): PASS
+day_1 (day-1.md): PASS
+day_2 (day-2.md): PASS
+day_3 (day-3.md): PASS
+day_4 (day-4.md): PASS
+day_5 (day-5.md): PASS
