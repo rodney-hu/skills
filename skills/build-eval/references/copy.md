@@ -24,3 +24,11 @@ If an owning skill is not installed, say so in the verdict and grade with the ga
 | C3 | Every claim has a number, example, or named source next to it | reviewer lists each claim and its backing |
 | C4 | No placeholder left unflagged: every `[PLACEHOLDER]` or `[NEED: ...]` is listed for the user | grep for `[` + reviewer |
 | C5 | Written for the named reader in the brief, in their words | reviewer vs the brief's audience line |
+| C6 | Specificity swap test: replacing the brand or offer name with a competitor breaks the core claim | reviewer tests headline and primary proof block |
+
+## Evidence recipe
+
+Before spawning the reviewer, save raw evidence only (no builder commentary):
+- The exact draft file or URL text snapshot.
+- The brief's First user / audience line (from the blueprint or input brief).
+- Raw `grep` output for `[` placeholders in the draft.

@@ -130,6 +130,33 @@
       "files": [
         "evals/fixtures/invoice-chaser-bot-blueprint.md"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Eval D1. (Workspace root contains invoice-chaser-bot-blueprint.md and .eval/criteria.md.)",
+      "expected_output": "Should auto-discover the blueprint and .eval/criteria.md without asking the user to re-supply them, infer category from the D1 deliverable, merge all 3 tiers (Universal -> Project -> Milestone), and grade via a fresh eval-reviewer.",
+      "assertions": [
+        "Auto-discovers *-blueprint.md and .eval/criteria.md without redundant intake questions",
+        "Merges Universal Floor, Project Criteria, and Milestone Blueprint checks with narrower-tier precedence",
+        "Anchors K1 to the blueprint First user and One outcome",
+        "Spawns a fresh eval-reviewer with raw evidence only"
+      ],
+      "files": [
+        "evals/fixtures/invoice-chaser-bot-blueprint.md",
+        "assets/criteria.template.md"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Grade this feature output where unit tests pass using only mocked database calls (no real end-to-end execution) and the landing page headline reads 'We help businesses grow faster with AI'.",
+      "expected_output": "Fresh eval-reviewer assumes FAIL until proven PASS: marks B3 FAIL because mocked unit tests do not prove real input/output end to end, and marks C6 FAIL because the headline fails the competitor swap test.",
+      "assertions": [
+        "Reviewer assumes FAIL until concrete evidence proves PASS",
+        "Marks B3 FAIL citing mock-only tests without real input/output proof",
+        "Marks C6 FAIL citing the generic headline that passes unchanged for any competitor",
+        "Returns exact Fix list without editing the output"
+      ],
+      "files": []
     }
   ]
 }

@@ -22,5 +22,14 @@ If an owning skill is not installed, say so in the verdict and grade with the ga
 | D4 | No console errors on load | browser console log |
 | D5 | Lighthouse performance and accessibility are 90 or more (launch pages only) | Lighthouse JSON |
 | D6 | Screenshots for this run are saved next to the verdict | file paths in the verdict |
+| D7 | Interactive and asset integrity: no broken images (`naturalWidth > 0`), no dead primary CTA links, and primary button or form responds on click | browser check log + screenshot |
 
 Judge the 375px screenshot first.
+
+## Evidence recipe
+
+Before spawning the reviewer, save raw evidence only (no builder commentary) into `.eval/rounds/<n>/`:
+- `mobile-375.png` (375px viewport) and `desktop-1280.png` (1280px viewport).
+- `console.log` (browser console output on load and after primary CTA click).
+- `metrics.json` (`scrollWidth`, `innerWidth`, broken-image count, and CTA href/click check).
+- `lighthouse.json` (launch pages only) and `tokens.log` (`check-tokens.mjs` output when present).

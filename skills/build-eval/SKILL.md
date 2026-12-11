@@ -1,6 +1,6 @@
 ---
 name: build-eval
-description: "Grades an output against pass/fail checks at a milestone and writes the result back to the project blueprint. Routes to copy, design, or code checks, adds blueprint acceptance criteria and optional project criteria, and can run a build-and-fix loop for code. Use when \"eval this\", \"check this against the blueprint\", \"is D2 done\", \"gate this phase\", or running an eval-driven build; not for planning a project (use build-blueprint) or editing copy (use copy-edit)."
+description: "Grades an output against pass/fail checks at a milestone and writes the result back to the project blueprint. Auto-discovers project criteria and blueprints, routes to copy, design, or code checks, and runs a bounded build-and-fix loop (code, copy, or design) with an isolated reviewer. Use when \"eval this\", \"check this against the blueprint\", \"is D2 done\", \"gate this phase\", or running an eval-driven build; not for planning a project (use build-blueprint) or editing copy directly (use copy-edit)."
 ---
 
 # Build Eval
@@ -9,19 +9,24 @@ The feedback layer of a build. At each milestone it grades one output against pa
 
 **Not for:** planning scope or acceptance criteria (use `build-blueprint`), rewriting copy (use `copy-edit`), building a page (use `design-funnel`), closing a session or writing a build log (use your close-out routine).
 
-## Step 1: Intake (one message)
+## Step 1: Intake (auto-discover first)
 
-Ask only for what is missing.
+Before asking anything, inspect the workspace root:
+- Auto-load `*-blueprint.md` if one exists (ask only if multiple blueprints exist and none was named).
+- Auto-load `.eval/criteria.md` if it exists. Never ask the user to repeat project rules already saved there.
+- Infer Category from the output path, file type, URL, or `git diff`.
+
+Ask only for what is still missing, in one message.
 
 | Input | Why |
 |---|---|
 | Output | The file, folder, URL, diff, or pasted text to grade |
-| Blueprint (optional) | `<slug>-blueprint.md` path plus a task ID (`D1`) or a phase (`Build`) |
-| Category | copy, design, code, or several. Infer it from the output when obvious |
-| Project criteria (optional) | A criteria file to add, such as `.eval/criteria.md` or a team rules index |
-| Mode | Gate (default) or Loop (build and fix code until checks pass) |
+| Blueprint (auto-discovered) | `<slug>-blueprint.md` path plus a task ID (`D1`) or a phase (`Build`) |
+| Category (inferred) | copy, design, code, or several |
+| Project criteria (auto-discovered) | `.eval/criteria.md` or another named criteria file |
+| Mode | Gate (default) or Loop (fix failing checks until they pass, within budget) |
 
-No blueprint and no criteria: grade on core + category checks and say so in the verdict.
+No blueprint and no criteria: grade on Universal Floor (core + category checks) and say so in the verdict.
 
 ## Step 2: Route
 
@@ -37,14 +42,15 @@ Load only the rows that apply.
 
 ## Step 3: Build the check list
 
-Three layers. When two layers cover the same thing, the narrower one wins: project over category over core.
+Use the 3-tier criteria stack so rules are written once at the right level. When two tiers cover the same thing, the narrower tier wins: Milestone > Project > Universal.
 
-1. **Core (always):**
-   - `K1` The output does the one job in the goal or task.
+1. **Tier 1 — Universal Floor (always):**
+   - `K1` The output delivers the real outcome for the named First user (anchored to the blueprint's hypothesis and task goal, not mere activity).
    - `K2` No invented facts, stats, quotes, names, or proof.
    - `K3` Nothing extra was built. Extras go to the blueprint's Parked list.
-2. **Category:** the checks in each loaded reference. Each one points to the skill that owns the standard. Use that skill's Done check as written. Never copy it here.
-3. **Project (optional):** blueprint lines (see `blueprint-read.md`), then each rule in the criteria file. Read the criteria file's own index first if it has one, and load only the rows it names.
+   - **Category checks:** checks in each loaded reference. Each owned check points to the skill that owns the standard. Use that skill's Done check as written. Never copy it here.
+2. **Tier 2 — Project Criteria (auto-loaded from `.eval/criteria.md`):** durable rules for this repo (brand guardrails, stack rules, and rules captured from past manual fixes). Read the criteria file's own index first if it has one, and load only the rows it names.
+3. **Tier 3 — Milestone Scope (auto-loaded from `<slug>-blueprint.md`):** blueprint `Done when`, `Accept`, and `definition_of_done` lines (see `blueprint-read.md`).
 
 Every check has an ID, one yes/no line, and the evidence that proves it (a command, a screenshot, a quoted line, or the reviewer). Never write a vague check such as "looks good".
 
@@ -52,9 +58,9 @@ Every check has an ID, one yes/no line, and the evidence that proves it (a comma
 
 The builder and the reviewer are always separate agents. The builder never grades its own work. The reviewer never edits.
 
-1. **Builder collects evidence.** Run commands. Take 375px and 1280px screenshots for anything with a UI. To read a live URL's text, use Firecrawl first; if it is not connected, use any web fetch tool. Screenshots need a real browser. Save raw evidence only. Do not score it, and do not write why it should pass.
-2. **Spawn a new reviewer.** Start `agents/eval-reviewer.md` as a fresh read-only subagent for every review (read, search, and run checks only; no edits). Pass it only three things: the check list, the evidence path, and the output path. Never pass the builder's summary, reasoning, or opinion of the work. If the read-only reviewer runtime has no shell tool, the builder runs all deterministic check commands and saves stdout plus exit codes to the evidence folder, and the reviewer grades from those logs plus direct file reads. If subagents are not available, end with `STOPPED: no reviewer available`. Never grade in the builder's context.
-3. **The verdict is final.** No evidence means FAIL. The builder applies the reviewer's Fix list as written. It does not re-grade, argue, or mark a check passed. If the builder disagrees with a FAIL, put it under Needs user.
+1. **Builder collects raw evidence.** Follow the Evidence recipe in each loaded reference. Run commands. Take 375px and 1280px screenshots for anything with a UI. To read a live URL's text, use Firecrawl first; if it is not connected, use any web fetch tool. Screenshots need a real browser. **Evidence hygiene:** save raw logs, diffs, and screenshots only. Never write builder summaries, scores, or arguments for why a check should pass into the evidence folder.
+2. **Spawn a new reviewer.** Start `agents/eval-reviewer.md` as a fresh read-only subagent for every review (read, search, and run checks only; no edits). Pass it only three things: the check list, the evidence path, and the output path. Never pass the builder's summary, reasoning, or opinion of the work. When the runtime allows choosing subagent models, prefer a different or higher-reasoning model for the reviewer to cut shared blind spots while keeping the builder model fixed across rounds. If the read-only reviewer runtime has no shell tool, the builder runs all deterministic check commands and saves stdout plus exit codes to the evidence folder, and the reviewer grades from those logs plus direct file reads. If subagents are not available, end with `STOPPED: no reviewer available`. Never grade in the builder's context.
+3. **The verdict is final.** Assume FAIL until evidence proves PASS. No evidence means FAIL. The builder applies the reviewer's Fix list as written. It does not re-grade, argue, or mark a check passed. If the builder disagrees with a FAIL, put it under Needs user.
 
 Gate mode stops here. Loop mode continues in `references/loop.md`.
 
@@ -64,7 +70,7 @@ Gate mode stops here. Loop mode continues in `references/loop.md`.
    `- [x] D1 Build: Overdue check runs | Done (eval 2026-12-06, 9/9)`
 2. **Blueprint task, on FAIL:** leave it open and block it:
    `- [ ] D1 Build: Overdue check runs | Blocked: eval fail A-1.1, C4`
-3. **Manual fixes become checks:** when the user fixes something by hand after a verdict, add a yes/no check for it to the project criteria file (create `.eval/criteria.md` if none was given). Ask first.
+3. **Never-repeat-yourself flywheel:** when the user fixes something by hand after a verdict, draft one binary yes/no check for `.eval/criteria.md` (create it from `<skill-dir>/assets/criteria.template.md` if missing) and ask to save it. When the same rule shows up across 2 or more projects, flag it in the Promotion Queue to move up to Tier 1 (the owning skill or category reference).
 4. Do not write to Notion or any tracker. Your close-out routine reads the verdict and logs it.
 
 ## Rules
