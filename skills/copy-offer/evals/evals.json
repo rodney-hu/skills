@@ -65,6 +65,35 @@
         "Says the next inquiry should be quoted at a higher price"
       ],
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I run paid ads for dental clinics: ad setup, weekly creative, monthly reporting. I charge $3,000 a month for one plan. I want two tiers. What goes in the top one and what should it cost?",
+      "expected_output": "Should take the two-tier route (Step 4) and return only the tier parts. Should keep Tier 1 as the highest-impact items and build Tier 2 (Ferrari) as everything plus strategic and infrastructure items at 2 to 3x Tier 1. Should give each tier a 2 to 4 word outcome name and one monthly price. Should say whether the bigger tier is more of the same work (per-unit break) or different work (true premium, no break). Should keep both prices in the $2k to $10k window or flag the contract need above $10k. Should not run the full 10-part build.",
+      "assertions": [
+        "Returns only the tier parts, not the full 10-part build",
+        "Exactly 2 tiers, each with a named package and one monthly price",
+        "Tier 2 price is 2 to 3x Tier 1",
+        "Tier 2 adds strategic and infrastructure items",
+        "States whether the tier jump is same work (per-unit break) or different work (no break)",
+        "Both prices sit in the $2k to $10k window, or the answer flags contracts above $10k"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Turn my service into a package. I edit podcasts for B2B SaaS founders who use their show to book sales demos. Episodes come out late and clips never get posted, so the show books no demos. I can take 5 clients and want $15k a month. A prospect just asked me, 'Can't I just do this myself?'",
+      "expected_output": "Should take the package route (Steps 3 to 5) and answer the DIY objection with the DIY math script. Should list deliverables in 4 groups (core, supporting, strategic, infrastructure), name the package in 2 to 4 words tied to booked demos, split into 2 tiers, and price with worth-to-me math ($15k / price) and worth-to-client math, anchor before price. Should run the DIY math (hours a month x their rate vs price) without inventing the founder's rate (ask or mark it as a placeholder). Should not invent client results.",
+      "assertions": [
+        "Deliverables grouped as core, supporting, strategic, infrastructure",
+        "Package name is 2 to 4 words tied to the outcome (demos or pipeline), not generic",
+        "Shows worth-to-me math using the $15k goal and 5-client capacity",
+        "Anchor statement comes before the price",
+        "Answers the DIY objection with hours x rate vs price math",
+        "Founder's hourly rate is asked for or marked as a placeholder or estimate, not stated as fact",
+        "No invented client results or market rates stated as fact"
+      ],
+      "files": []
     }
   ]
 }
