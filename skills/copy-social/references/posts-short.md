@@ -39,7 +39,7 @@ Write the LinkedIn version first, then cut about 40% for X. Do not paste one int
 17. **Anyone can.** "Anyone can [skill]. Few do [the boring part]." Then the boring part.
 
 ## Teaching formats
-18. **One tip.** A single niche tip, with the exact step and the result.
+18. **One tip.** A single niche tip, using only the step and result the user gave. If they gave no steps, restate their one action or write `[NEED: your exact steps]`.
 19. **The trick.** "The trick to [goal]:" then the non-obvious move in 2 to 3 lines.
 20. **Explain it fast.** "[Concept] in 30 seconds:" then a plain explanation.
 21. **Mini framework.** A named 3-step method, one line per step.
@@ -127,5 +127,5 @@ Why it works: one firm opinion, two lines of defense, and a flag where a number 
 - Line 1 works as a hook on its own (see `hooks.md`). A label line ("Before:", "Myth:") is never line 1.
 - Every line earns its spot; cut filler like "Here's the thing".
 - Ends with a punch, a question, or a save prompt. Not all three.
-- Adds no claim the user did not give: no cost comparisons, no method steps, no outcome claims ("does more than any...", "costs less than..."). If the post needs one, write `[NEED: ...]` and list it after the drafts.
+- Adds no claim the user did not give: no cost comparisons, no method steps, no outcome claims ("does more than any...", "costs less than..."), no scope or exclusivity claims ("the whole requirement", "one rule", "the only thing"). If the post needs one, write `[NEED: ...]` and list it after the drafts.
 - Closers and setup lines never claim results for the new method or describe how clients behaved unless the user said so. Restate facts in the form given ("within 2 months", not "eight weeks later"). Keep the same fact consistent across drafts: if one draft flags it `[NEED]`, none states it.
