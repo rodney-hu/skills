@@ -22,7 +22,7 @@ Not for a blank-page draft and not for reviewing an already-X draft (use `copy-e
 4. **Re-hook for X.** X has no "see more" fold: line one must land the whole punch. The source's hook almost never survives; write a new first line using a 2026 X formula (see `references/x-growth/hook-formulas.md`), picked by the goal.
 5. **Refit the format.** 280 chars on a standard account (emoji count as 2). One idea per tweet, line breaks as beats. Cut the source's connective tissue; X rewards compression.
 6. **Strip off-platform artifacts.** Remove "link in bio", "smash subscribe", "read more below", hashtag walls, @-handles that only exist elsewhere, and any "as I wrote on LinkedIn" throat-clearing. A repurposed post should not admit it was repurposed.
-7. **Humanizer pass.** Run the scrub: 2026 AI vocab by density, em dashes above the cap (at most one per tweet, never swapped for a period), stacked rule-of-three triads, generic openers and reveal bridges. Leave a single tweet's rhythm alone; on a thread never insert a punch tweet for variance. Keep the user's real numbers and named entities from the source. Canonical rules: `copy-edit` (Humanize mode).
+7. **Humanizer pass.** Run the scrub: 2026 AI vocab by density, em dashes (replace each with a period, comma, or colon), stacked rule-of-three triads, generic openers and reveal bridges. Leave a single tweet's rhythm alone; on a thread never insert a punch tweet for variance. Keep the user's real numbers and named entities from the source. Canonical rules: `copy-edit` (Humanize mode).
 8. **Approval card.** Show: source -> X mapping (what became what), the container (tweet or N-tweet thread), formula used, char counts, primary goal.
 9. **On approval.** Return the final post/thread or reply as clean copy-paste blocks ready for X or Buffer.
 
@@ -49,7 +49,7 @@ Skill-specific rules:
 - Copy-pasting the source with light edits (that is not repurposing).
 - Keeping the source platform's artifacts ("link in bio", "smash subscribe", hashtag walls).
 - ALL CAPS first line for intensity. Carry it with word choice.
-- Em dashes above the cap (more than one in a tweet), or an em dash swapped for a period.
+- Em dashes of any kind.
 - "The result?" / "Here's what" reveal bridges and staccato stacks added during the rewrite.
 - Rule-of-three lists without specifics.
 - "leverage", "fundamentally", "game-changer", "deep dive".
@@ -59,9 +59,8 @@ Skill-specific rules:
 ## Resources
 
 - `references/x-growth/hook-formulas.md` - the 11 X formula skeletons to re-hook with
-- `references/x-growth/algorithm-heuristics.md` - 2026 X ranking rules (length, timing, signals)
+- `references/x-growth/algorithm-heuristics.md` - 2026 X ranking rules (length, timing, signals), if timing or length is in question
 
 ## Related skills
 
-- `copy-edit` - tighten and de-AI the repurposed draft before posting
-- `x-humanizer` - scrub AI tells, plus `--mode audit` to review the result
+- `copy-edit` - tighten and de-AI the repurposed draft before posting (Detect mode to audit it)

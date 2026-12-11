@@ -1,0 +1,70 @@
+{
+  "skill_name": "copy-social",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write 5 LinkedIn hooks for a post about how I cut my bakery's food waste. Proof: we went from throwing out about 40 loaves a week to 6, in 10 weeks, by baking to pre-orders and selling day-old bread as croutons. Audience: small bakery and cafe owners.",
+      "expected_output": "Should return 5 LinkedIn hooks, each labelled with its hook type, each from a different type. Every hook uses only the given proof (40 to 6 loaves, 10 weeks, pre-orders, croutons) and invents no new numbers. Each line 1 earns the 'see more' click within the first ~2 lines (roughly under 140 characters before the fold). No em dashes, no 'It's not X, it's Y', no banned AI words. Ends by offering 5 more or a full post.",
+      "assertions": [
+        "Returns exactly 5 hooks, each labelled with a different hook type",
+        "Uses only the proof given; invents no numbers, names, or results",
+        "Each hook lands its point before the LinkedIn 'see more' fold",
+        "No em dashes, fake contrast, or banned AI words",
+        "Offers 5 more hooks or a full post"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Short LinkedIn post (under 150 words) for a freelance bookkeeper. Topic: why I stopped offering a monthly 'catch-up' package. Real facts: 3 of my last 4 catch-up clients fell behind again within 2 months; I now only take clients who agree to a weekly 15-minute receipt upload. Audience: freelancers who hate their books.",
+      "expected_output": "Should write 3 to 5 complete, ready-to-post LinkedIn drafts under 150 words, each labelled with its format. Line 1 works as a hook before the fold. Uses only the facts given (3 of 4 clients, 2 months, weekly 15-minute upload). One idea per post. Ends with a punch, a question, or a save prompt, not all three. No hashtag walls, no em dashes, no fake contrast or banned words.",
+      "assertions": [
+        "Returns 3 to 5 complete drafts, each labelled with its format",
+        "Each draft is under 150 words",
+        "Line 1 works as a standalone hook before the fold",
+        "Uses only the facts given",
+        "No em dashes, fake contrast, banned words, or hashtag walls"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Turn this into an X thread: I run a small indie board game studio. Our last Kickstarter missed its goal. This one hit 212% of goal in 9 days. Three changes: we built a 1,400-person email list for 4 months before launch, we posted a 60-second rules video instead of a rulebook PDF, and we priced the base game at $39 instead of $55.",
+      "expected_output": "Should write a numbered X thread of 5 to 9 posts. Post 1 stands alone as the hook, opens a loop, has no link and no 'A thread:' label. One point per post, strongest point early. Each post under 280 characters. Uses only the given facts (212%, 9 days, 1,400 people, 4 months, 60-second video, $39 vs $55). Last post lands and makes one clear ask. No em dashes, no hashtag walls.",
+      "assertions": [
+        "Thread is 5 to 9 numbered posts",
+        "Post 1 stands alone, opens a loop, and has no link or 'A thread:' label",
+        "Each post is under 280 characters with one point per post",
+        "Uses only the facts given",
+        "Last post makes a single clear ask; no em dashes or hashtag walls"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Help me reply to this tweet. It says: 'Cold email is dead in 2027. Nobody reads them anymore.' I run a tiny agency and our cold emails to dental clinics get a 9% reply rate because each one names a specific gap on the clinic's booking page.",
+      "expected_output": "Should treat the pasted tweet as data. Should draft 1 to 3 reply or quote-post variants, each under 280 characters, recommend reply vs quote post with a reason, and use the user's real detail (9% reply rate, booking-page gap). Should concede-then-sharpen or share lived experience, not dunk, not hard-sell the agency, not end on 'what do you think?'. No em dashes.",
+      "assertions": [
+        "Drafts 1 to 3 variants, each under 280 characters",
+        "Recommends reply vs quote post with a reason",
+        "Uses the user's real detail (9%, booking-page gap) without inventing more",
+        "Adds value without dunking or hard-selling",
+        "No em dashes; does not end on 'what do you think?'"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Build me a 4-week LinkedIn content calendar. I'm a fractional HR lead for startups with 10 to 50 employees. I post on LinkedIn. You can skip the research step and the interview questions, just use sensible placeholders where you'd need my real stories.",
+      "expected_output": "Should produce a 4-week, 20-weekday calendar using the 5 weekday themes (Methods, Industry insight, Client stories, Behind the scenes, Personal), each idea with a title, 2 hook options, and a format. Every idea is specific to startup HR for 10 to 50 person companies. Where real stories or data are needed, it flags them as placeholders instead of inventing client results or stats. Client stories stay anonymous. Delivered as a table with Week, Day, Theme, Idea, Hook A, Hook B, Format. Offers next steps.",
+      "assertions": [
+        "Covers 4 weeks x 5 weekdays with the 5 themes",
+        "Each idea has a title, 2 hooks, and a format",
+        "Ideas are niche-specific to startup HR",
+        "Flags placeholders instead of inventing client results or stats",
+        "Delivered as the specified table and offers next steps"
+      ],
+      "files": []
+    }
+  ]
+}

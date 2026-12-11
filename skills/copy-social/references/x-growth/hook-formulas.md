@@ -16,10 +16,8 @@ The four goals map to X's ranked signals:
 | **bookmarks** | private saves (X's "save" signal) | bookmarks became a ranked signal in 2024 and correlate with high-value, reference-worthy content. Bookmark-bait wins frameworks, lists, and how-tos. |
 
 Formulas X1-X6 and X11 are **single-tweet** shapes (the whole idea fits in one
-tweet, or a 2-3 tweet micro-thread). X7-X10 are **thread** shapes (tweetstorms).
-Publora auto-splits any long `content` into a numbered `(1/N)` thread at
-sentence boundaries, so you can write a thread as flowing prose or break it
-yourself with `---` separators.
+tweet, or a 2-3 tweet micro-thread). X7-X10 are **thread** shapes. Write a
+thread as numbered posts, each under 280 characters.
 
 ## Contents
 
@@ -84,7 +82,7 @@ Worked shape:
 ```
 A landing page that loads in 1.3s converts 2.4x better than one at 3.2s.
 
-Speed is not a UX nicety. It is a revenue line item.
+Every extra second on that page costs signups you already paid to attract.
 ```
 
 A corpus-corroborated variant (validated across ~450 top tweets, July 2026): a
@@ -97,9 +95,9 @@ across several unrelated accounts, not one lucky post:
 {Yesterday / this week} they announced {the consequence}.
 ```
 
-("Starbucks spends $400 million a year on software. Yesterday they announced
-they are moving off IBM and Microsoft." "Rockstar didn't spend $7.6 billion
-building a game. They built a world where the biggest audiences get paid first.")
+(Fictional shape: "A regional grocery chain spends $40 million a year on
+software. This week it announced it is moving to one vendor." Use real,
+sourced figures only.)
 
 **Why:** A single hard number is the most bookmark-worthy unit on X. People save
 it to cite later. Odd, non-rounded figures (1.3s, $873.47, 2.4x) read as real
@@ -404,9 +402,8 @@ Pick the formula by what you want the post to earn, then narrow by topic.
 - Pad a one-line idea into a thread (X reads it as filler and tap-away spikes).
 - Open a thread with "A thread:" and nothing else. The promise has to be in the
   words, not the label.
-- Stack hashtags. Zero or one on X; two or more reads as spam.
-- Put an external link in tweet 1 of something you want to reach (links suppress
-  reach; drop the link in a reply to your own tweet instead).
+- Break the platform rules in `algorithm-heuristics.md` (links in tweet 1,
+  hashtag stacks, em dashes).
 - Quote-dunk on a small account. Add value or skip it.
 - Copy the like-for-DM / repost-to-help CTA that many viral case-study tweets
   tail into. The hook shape (X11) travels; the engagement-bait closer violates

@@ -13,7 +13,6 @@ community-measured, not officially confirmed.
 - Reach amplifiers
 - Character and format limits
 - Threads
-- Reply vs quote tweet
 - Timing
 - Bookmarks are the underrated lever
 - Pre-publish checklist
@@ -81,8 +80,7 @@ likes. Likes are social proof for the next reader but barely move distribution.
 
 - **Emoji count as 2 characters** toward the 280 limit on X. A tweet that looks
   like 278 display chars can be over budget with two emoji.
-- Publora reserves ~8 chars per tweet for the `(X/N)` thread marker when it
-  auto-splits.
+- Leave ~6 characters per post for a `1/` or `(1/N)` thread marker.
 
 ## Threads
 
@@ -97,20 +95,8 @@ likes. Likes are social proof for the next reader but barely move distribution.
 - **The last tweet earns the repost and the follow.** Close with the most
   quotable line, then a single clear ask (bookmark, follow, or "reply with
   yours"), not both.
-- Publora auto-splits long `content` at paragraph breaks first, then sentence
-  endings, then word boundaries, and numbers each tweet `(1/N)`. You can also
-  hand-split with `---` separators for full control of where breaks land.
 
-## Reply vs quote tweet
-
-- **Reply** stays inside the original thread. Use it to add to a conversation,
-  answer a question, or engage a creator. Lower reach, higher intimacy.
-- **Quote tweet** creates a new post on your own timeline with the original
-  embedded. Use it when your addition deserves its own reach and your followers
-  should see the original for context. Higher reach, more public.
-- X has **no LinkedIn-style 2-level thread flattening.** Replies nest naturally,
-  and there is no special parent-comment URN to resolve. A reply is just a tweet
-  posted in-reply-to another tweet.
+Reply vs quote tweet: see `reply-drafter.md`.
 
 ## Timing
 
@@ -138,7 +124,7 @@ likes. Likes are social proof for the next reader but barely move distribution.
 ## Pre-publish checklist
 
 - [ ] First tweet stops the scroll on its own (no fold to lean on).
-- [ ] At most one em dash (`—`) per tweet (never swap one for a period); no en dashes (`–`) between clauses or double dashes (`--`).
+- [ ] No em dashes, no en dashes between clauses, no double dashes (`--`). Use a period, comma, or colon.
 - [ ] No AI vocabulary cluster (3+ markers in one tweet: leverage, fundamentally, significant, etc.).
 - [ ] At least one odd-precision number with a named referent where the claim allows it.
 - [ ] No external link in tweet 1 (move it to a reply or tweet 2+).

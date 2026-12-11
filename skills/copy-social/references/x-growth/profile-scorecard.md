@@ -15,14 +15,14 @@ Not for writing original posts or threads from scratch (use the copy-social post
 ## Input
 
 - Profile URL / handle (or a screenshot of the profile card)
-- Goal: **grow a following** / **drive signups** / **land clients** / **build authority** — the bio CTA and pinned tweet change by goal
+- Goal: **grow a following**, **drive signups**, **land clients**, or **build authority**. The bio CTA and pinned tweet change by goal
 - Optional: their best-performing tweets, to pick a pin
 
 ## Output
 
 1. **Scorecard** (7 parts, pass / needs-work / fail)
 2. **Priority fixes** ranked by impact (bio and pin first, always)
-3. **Before → After** rewrites for each failing part
+3. **Before and after** rewrites for each failing part
 4. **Pinned-tweet pick** with the reason
 
 ## Steps
@@ -57,10 +57,10 @@ Skill-specific rules:
 - Lead the bio with the reader's benefit, not the user's job title.
 - One specific or one number in the bio where the account allows it.
 - Keep every rewrite inside the platform character limits (bio 160, name 50). Never ship a truncated bio.
-- At most one em dash in the bio (a 160-char bio rarely needs one). No "leverage", "fundamentally", "game-changer".
+- No em dashes in the bio. No "leverage", "fundamentally", "game-changer".
 
 ## Related skills
 
 - `copy-edit` - polish and de-AI the rewritten bio, pinned tweet, and starter posts
-- `x-hook-extractor` - find a pin-worthy hook in a tweet that already worked
-- `ghostwriter-content-calendar` - plan the cadence that fills the profile
+- `hook-extractor.md` - find a pin-worthy hook in a tweet that already worked
+- `../plan-calendar.md` - plan the cadence that fills the profile
