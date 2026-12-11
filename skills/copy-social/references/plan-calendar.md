@@ -22,6 +22,7 @@ Plans 20 posting days (Monday to Friday, 4 weeks) across 5 content themes, so th
    - Thu: "What did you change in your business in the last month?"
    - Fri: "What are you reading, learning, or doing outside work?"
    A skipped theme is fine; generate fewer, stronger ideas for it rather than filler.
+   If the user skips the questions, write the idea anyway and mark the real story or number it needs as `[NEED: ...]` (for example `[NEED: a recent hire you onboarded in under a week]`). Never invent a client result or stat.
 4. **Show Tuesday research** and let the user pick or drop items.
 5. **Generate the calendar:** 2 to 3 ideas per day. Each idea has a title, 2 hook options (see `hooks.md`), and a suggested format (from `posts-short.md` or `posts-long.md`).
 6. **Deliver** inline and as a Markdown file with a table:
@@ -34,5 +35,9 @@ Plans 20 posting days (Monday to Friday, 4 weeks) across 5 content themes, so th
 ## Rules
 - The niche shapes every idea. A calendar for "fitness coaches" must not read like one for "SaaS founders".
 - Client stories stay anonymous: no names, companies, or private details. Use descriptions like "a dental group owner".
-- Cite sources for every research-based idea so the user can verify before posting.
+- Never invent a client moment or quote ("A founder told me...", "A client called after..."). For client-story hooks only the theme is fixed; the event, timing, team makeup, and headcount are `[NEED: ...]` until the user supplies them.
+- Any count that describes the user's own method or routine ("3 questions", "a 4-line scorecard", "one hour a week") is `[NEED: number]` or `[NEED: steps]` unless the user gave it.
+- End with a "Placeholders to fill" list that names every `[NEED: ...]` in the table one to one, grouped by week and day, Monday through Friday. Before delivering, count the `[NEED` tags in the table and in the list; the counts must match.
+- Cite sources for every research-based idea so the user can verify before posting. If research was skipped, mark Tuesday ideas `[NEED: source]`.
+- Hooks follow `hooks.md`: lands before the LinkedIn fold, no em dashes, no fake contrast.
 - Match the platform's culture (LinkedIn vs X tone and length).
