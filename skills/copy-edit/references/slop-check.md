@@ -3,7 +3,7 @@
 Run after every Humanize, Polish, or Point edit, **after** the root rules' 5-line score. Answer pass or fail. Fix any fail before you return.
 
 ## Edit checks
-1. No new claims, stats, quotes, examples, or opinions were added.
+1. No new claims, stats, quotes, examples, or opinions were added. No qualifier ("most", "starting at") was dropped.
 2. Strong human lines were left alone, not rewritten to match.
 3. Cuts match the amount of slop. Character was not squeezed out.
 4. Every generic sentence passed the portability test or was cut.
