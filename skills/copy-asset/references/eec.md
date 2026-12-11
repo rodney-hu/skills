@@ -18,6 +18,7 @@ Subject pattern: `[Course name], Day N: [lesson title]`. Keep it the same shape 
 2. Say what arrives and when ("one short lesson each morning for 5 days").
 3. List the 5 lessons as bullets.
 4. One small ask that trains replies: "Reply with your biggest question about [topic]."
+5. No pitch in the body. If there is a paid offer, a one-line PS mention is fine; save the push for the lessons.
 
 ## Lesson email: 5 parts
 
@@ -27,7 +28,9 @@ Subject pattern: `[Course name], Day N: [lesson title]`. Keep it the same shape 
 4. **The fix.** Prose block, then 3 to 5 bullets with concrete actions.
 5. **Tomorrow.** Short recap, then tease tomorrow's mistake. On Day 5, replace with a send-off and the final offer.
 
-Bullets: bold 2 to 5 word label, then 1 to 3 sentences with one real detail. Never a single fragment, never a paragraph.
+Use a `###` header for parts 2, 3, and 4 that contains the words "mistake", "why", and "fix" (for example `### Why it happens`, `### The fix`). The validator looks for them.
+
+Bullets: bold 2 to 5 word label, then 1 to 3 sentences with one real detail. Never a single fragment, never a paragraph. A "real detail" is a number, a time, an object, or a scene from the niche, not a made-up statistic or study.
 
 ## Prose blocks: 1-3-1
 
@@ -50,7 +53,7 @@ The lesson stays free of pitching. The PS carries the offer, and it gets firmer 
 
 | Day | Pressure | PS angle (pick one per email) |
 |---|---|---|
-| 1 | Soft | "No perfect time" nudge: the cost of waiting, one line on what the offer does |
+| 1 | Soft | Cost of waiting: one concrete cost from the brief, one line on what the offer does |
 | 2 | Soft | One customer story: before, after, short quote (real only) |
 | 3 | Medium | Risk reversal (guarantee), or answer the top question (FAQ) |
 | 4 | Medium | Peek inside: one module or resource and what it saves; bonuses |
@@ -61,9 +64,17 @@ Rules:
 - Every PS links to the same offer.
 - Skip the PS when there is no offer, the course is for list building only, or the user says no selling.
 - Deadlines, spot limits, and guarantees must be true.
+- Never write "there is no perfect time / week / moment". Name the concrete cost instead.
+- No customer story exists? Do not write one. Use another angle from the table for that day (Day 2 can use the cost-of-waiting or peek-inside angle) and note the swap in the Dropped or changed list.
 
 ## Length and style
 
 - Under 1,000 words per lesson. Sections roughly equal.
-- "You" throughout. Short sentences. No hedging words (maybe, might, sort of).
+- "You" throughout. Short sentences. No hedging words (maybe, might, sort of). No em dashes. No "X, not Y" tails.
+- No closing sayings ("A predictable bowl gives you a predictable door", "Trust takes weeks to earn"). End each section on a concrete action.
+- No "Each reason is understandable, and each one costs you X" closers. That is a contrast; state the cost.
+- General claims ("puppies need to go soon after eating") carry an example, a time, or a brief fact in the same sentence. A statistic the user did not give is `[NEED: source]`.
+- No unbacked superlatives ("the most common mistake", "behind more wake-ups than anything else") unless the user gave the data.
+- Each fix names the paid method's own step or routine when there is a paid offer, so the lesson is the sender's, not generic advice.
+- Run `python3 scripts/eec_tools.py validate` on the offer and all 6 emails. Fix every FIX line before delivering.
 - Scannable on a phone in 30 seconds: headers, bullets, white space.

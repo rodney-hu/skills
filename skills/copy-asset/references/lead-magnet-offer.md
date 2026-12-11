@@ -10,12 +10,12 @@ Other shapes, when mistakes do not fit:
 ## Build it in 7 moves
 
 1. **Draft line.** "Mistakes people make with [topic]."
-2. **Swap "people" for the exact audience.** "Mistakes first-time Etsy sellers make with product photos."
+2. **Swap "people" for the exact audience.** "Mistakes first-time Etsy sellers make with product photos." Use every narrowing fact the user gave (age, home type, stage) in the name or subtitle. Keep the paid offer's name out of the free offer's name.
 3. **List 5 mistakes.** Real, distinct, specific. Fixing one must not fix another.
 4. **Attach a cost to each mistake.** What does it cost them in money, hours, status, or a scene they would recognise?
    - Weak: "Bad lighting."
    - Strong: "Listings that sit at 0 sales for 90 days while copycats sell the same item."
-5. **Pick the 3 sharpest costs.** Prefer costs with a number, a time frame, or a picture the reader has lived.
+5. **Pick the 3 sharpest costs.** Prefer costs with a number, a time frame, or a picture the reader has lived. Numbers must come from the user. No figures given? Use a scene without a number ("a lease warning from your landlord"), or write `[NEED: cost figure]` and ask. Never write illustrative numbers.
 6. **Name it with an anchor noun.** "The [Audience] [Anchor]". Anchor nouns: Playbook, Blueprint, Roadmap, Field Guide, Toolkit, Checklist, Starter Kit, System, Map, Crash Course.
 7. **Close with the fix promise.** End the subtitle with "(and how to fix them)". Optional: add the top objection, "(even if you have never used a camera)".
 

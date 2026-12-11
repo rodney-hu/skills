@@ -11,7 +11,9 @@ Writes 1-to-many owned conversion assets: the free offer, landing and website pa
 
 ## Step 1: Intake (one message)
 
-Ask only for what is missing. Never invent facts.
+Ask only for what is missing, in one message. Never invent facts.
+
+If the user wants the draft now, or does not answer, write it anyway: put `[NEED: what is missing]` where a fact belongs, or drop that part, and list every `[NEED]` at the end. Never fill a gap with a plausible guess.
 
 | Input | Why |
 |---|---|
@@ -45,14 +47,16 @@ Common chains: offer → EEC → opt-in page → thank-you page. Pre-launch → 
 
 ## Rules for every asset
 
-1. **Concrete beats vague.** "Loses 6 hours a week to revisions", not "wastes time". Numbers, scenes, money, days.
-2. **One CTA per asset.** One link target. It can repeat, but it never splits.
+1. **Concrete beats vague.** Write "loses 6 hours a week to revisions" in place of "wastes time". Numbers, scenes, money, days.
+2. **One CTA per asset.** One link target. It can repeat, but it never splits. A reply ask is not a second CTA. The only other links allowed are the ones a playbook names as content, not CTAs (welcome Email 2 resources, the bridge page "no thanks" link, the abandoned cart testimonials link).
 3. **Name the reader.** Use their words for their problem and goal.
 4. **No made-up proof.** No fake testimonials, customer counts, price rises, deadlines, or scarcity. If a section needs proof the user lacks, drop or reshape the section and say so.
-5. **Plain words.** Short sentences, active voice, "you". No "leverage", "unlock your potential", "game-changer".
-6. **Emails stay under ~1,000 words** unless the playbook says a long story email. Pages match reader temperature: cold traffic gets shorter copy.
-7. **Placeholders, not guesses.** Links as `[CHECKOUT LINK]`, images as `{IMAGE: what it shows}`.
-8. **Whole sequence in one pass.** Deliver every email of a sequence together unless asked for one at a time.
+5. **Plain words, no AI tells.** Short sentences, active voice, "you". No em dashes: use a period, comma, colon, or parentheses. No hype or filler words: leverage, unlock, unleash, elevate, empower, seamless, robust, game-changer, journey, delve, transform, supercharge, "in today's world". No fake contrast in any form: "it's not X, it's Y", "X, not Y" tails, "Not A, not B, but C", "You are not X. You are Y.", or "It sounds right. It isn't." State the point directly. No staged run-ups ("here's the thing", "the real X is this:"), no hedges (maybe, might, sort of), no unbacked superlatives ("most common", "more than anything else") unless the user gave the data.
+6. **Emails stay under ~1,000 words** unless the playbook says a long story email (welcome Email 4). Pages match reader temperature: cold traffic gets shorter copy.
+7. **Placeholders, not guesses.** Links as `[CHECKOUT LINK]`, images as `{IMAGE: what it shows}`, missing facts as `[NEED: ...]`.
+8. **Gaps go to the user, never the reader.** Do not write "I don't have stories yet" or "resources coming soon" into the copy. Use another angle, a `[NEED: ...]`, or drop the part, and explain it in the Dropped or changed list.
+9. **Whole sequence in one pass.** Deliver every email of a sequence together unless asked for one at a time.
+10. **Make it theirs.** Name the paid method, the sender, or one fact from the brief in each headline, offer name, or lesson fix, so a competitor could not reuse the copy unchanged.
 
 ## Output format
 
@@ -66,18 +70,24 @@ Preview: ...
 <body>
 ```
 
-Pages: section headers in order, copy under each. End with a short list of every placeholder the user must fill.
+Send timing goes under the working name for sequences (`When: 1 hour after checkout left`).
+
+Pages: section headers in order, copy under each.
+
+End every asset with:
+- **Placeholders:** every `[LINK]`, `{IMAGE}`, and `[NEED: ...]`, one per line.
+- **Dropped or changed:** any section or email you skipped or reshaped because a fact was missing or untrue, and why. Say "none" if none.
 
 ## Tools
 
 `scripts/eec_tools.py` (Python 3, no dependencies):
 - `offer` builds the offer title from audience, topic, 3 outcomes, and an anchor noun.
-- `validate` checks an EEC offer JSON and email files against the checklist rules.
+- `validate` checks an EEC offer JSON and email files against the checklist rules (structure, bullets, PS count, link targets, em dashes, hype and hedge words). Run it on every EEC before delivering and fix each FIX line.
 - `package` turns approved emails into Markdown, CSV (for email platforms), and JSON.
 
 Run `python3 scripts/eec_tools.py <command> --help` for flags.
 
-**Done when:** every rule above passes, `references/checklist.md` passes, one CTA target is used, no proof is invented, and every placeholder is listed at the end.
+**Done when:** every rule above passes, `references/checklist.md` passes, one CTA target is used, no proof is invented, `validate` passes for an EEC, and the Placeholders and Dropped lists close the output.
 
 ## Pairs with
 

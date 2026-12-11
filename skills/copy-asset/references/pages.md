@@ -8,11 +8,11 @@ Goal: one email address. Short, above the fold if possible.
 
 | Section | What to write |
 |---|---|
-| Headline | Outcome + audience (+ time frame if honest) |
+| Headline | Outcome + audience (+ time frame if honest). A topic alone ("5 house-training mistakes") is not an outcome: say what changes for them. Name the free offer, its format, or a brief fact so a competitor could not reuse it |
 | Subheadline | How it works, or one proof point |
-| 3 to 5 bullets | What they will learn or stop doing. Benefits, not contents |
+| 3 to 5 bullets | What they will learn or stop doing. Each bullet names a result in the reader's life. Format details (lesson length, phone-readable, 5 days) never count as a bullet |
 | Button | Verb + what they get: "Send Me The Playbook" |
-| Trust line (optional) | Real subscriber count or one short quote |
+| Trust line (optional) | Real subscriber count or one short real quote. Neither exists? Drop the line and say so. A privacy line ("No spam. Unsubscribe anytime.") is fine |
 
 Headline shapes:
 - "How [audience] [get outcome] without [the thing they hate]"

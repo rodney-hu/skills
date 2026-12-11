@@ -21,7 +21,10 @@ ANCHORS = ["Playbook", "Blueprint", "Roadmap", "Field Guide", "Toolkit",
            "Checklist", "Starter Kit", "System", "Map", "Crash Course"]
 SOFT_WORDS = ["struggle", "difficult", "frustrat", "hard time", "challenging"]
 HYPE_WORDS = ["leverage", "synergy", "game-changer", "game changer", "utilize",
-              "unlock your potential", "optimize"]
+              "unlock", "unleash", "optimize", "elevate", "empower", "seamless",
+              "robust", "supercharge", "delve", "journey", "in today's world"]
+DASHES = ["\u2014", "\u2013"]  # em dash, en dash
+LINK_RE = re.compile(r"\[[A-Z][A-Z \-]*LINK\]|https?://\S+")
 HEDGE_WORDS = ["maybe", "might", "probably", "sort of", "kind of", "kinda", "perhaps"]
 SECTION_MARKERS = ["mistake", "why", "fix"]  # headers expected in lessons
 
@@ -65,7 +68,7 @@ def validate_offer(offer):
         issues.append("Subtitle should end with the fix promise.")
     if not any(a.lower() in offer.get("name", "").lower() for a in ANCHORS):
         issues.append("Name has no anchor noun.")
-    numbers = len(re.findall(r"\d", sub))
+    numbers = len(re.findall(r"\d", sub)) + 2 * sub.count("[NEED")  # a NEED slot stands in for a user figure
     if numbers < 2:
         issues.append("Subtitle costs need more numbers (aim for 2 of 3 with a number).")
     for w in SOFT_WORDS:
@@ -83,6 +86,17 @@ def validate_email(text, day):
     words = len(re.findall(r"\S+", text))
     if words > 1000:
         issues.append(f"{words} words (limit ~1,000).")
+    for d in DASHES:
+        if d in text:
+            issues.append(f"{text.count(d)} em/en dash(es). Use a period, comma, colon, or parentheses.")
+    if day == 0:
+        bullets = len(re.findall(r"^\s*(?:[-*]|\d+[.)])\s+", text, re.M))
+        if bullets < 5:
+            issues.append(f"Day 0 lists {bullets} items (needs all 5 lesson topics).")
+        if "reply" not in low:
+            issues.append("Day 0 has no reply ask.")
+    if 1 <= day <= 4 and "tomorrow" not in low:
+        issues.append("No tease for tomorrow's lesson.")
     if day >= 1:
         headers = [h.lower() for h in re.findall(r"^#{2,4}\s*(.+)$", text, re.M)]
         for marker in SECTION_MARKERS:
@@ -160,8 +174,13 @@ def main():
         report, failed = {}, False
         if a.offer:
             report["offer"] = validate_offer(json.loads(a.offer.read_text()))
+        targets = set()
         for day, path in enumerate(a.email):
-            report[f"day_{day} ({path.name})"] = validate_email(path.read_text(), day)
+            text = path.read_text()
+            report[f"day_{day} ({path.name})"] = validate_email(text, day)
+            targets |= set(LINK_RE.findall(text))
+        if len(targets) > 1:
+            report["course"] = [f"{len(targets)} link targets ({', '.join(sorted(targets))}). Use one."]
         for key, issues in report.items():
             print(f"{key}: {'PASS' if not issues else 'FIX'}")
             for i in issues:

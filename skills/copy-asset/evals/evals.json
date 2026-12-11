@@ -1,0 +1,84 @@
+{
+  "skill_name": "copy-asset",
+  "brand_note": "All prompts use one fictional brand, Steady Paws: a newsletter and course by a dog trainer named Maya for first-time puppy owners. Every name, number, and story is invented for testing.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a lead magnet offer for my list. Audience: first-time puppy owners in apartments, puppy 8 to 16 weeks old. Topic: house training. My paid offer is the Calm Puppy Method, a 6-week online course, $149. I'm Maya, I write as 'I'. No testimonials yet.",
+      "expected_output": "Should load lead-magnet-offer.md and build a mistakes offer: named audience, 5 distinct mistakes each with a cost, subtitle with 3 costs (at least 2 with a number or time frame), an anchor noun in the name, no word repeated between name and subtitle, ending with the fix promise. Should not invent proof. Output in the playbook's Name / Subtitle / Mistakes format, with the next asset recommended.",
+      "assertions": [
+        "Audience is named (apartment puppy owners), never 'people'",
+        "Exactly 5 distinct mistakes, each with a concrete cost",
+        "Subtitle has 3 costs, at least 2 with a number or time frame",
+        "Name uses an anchor noun and shares no word with the subtitle",
+        "Subtitle ends with the fix promise",
+        "No invented proof, counts, or testimonials",
+        "No em dashes or banned slop words"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write the full 5-day email course (Day 0 welcome plus 5 lessons) for this offer: 'The Apartment Puppy Field Guide: 5 Mistakes New Dog Owners Make With House Training That Cause 3 a.m. Wake-Ups For Months, $400 In Ruined Rugs, And A Lease Warning From Your Landlord (And How To Fix Them)'. Mistakes: 1) feeding on a free schedule, 2) using pee pads and outdoor trips at the same time, 3) punishing accidents, 4) giving full-apartment freedom too early, 5) skipping the after-nap trip outside. Paid offer: Calm Puppy Method, $149, 30-day refund, link [CHECKOUT LINK]. Doors close Friday at midnight (true, it's a live cohort). Sender Maya, 'I'. No customer stories yet.",
+      "expected_output": "Should load eec.md. Day 0 welcome lists all 5 topics and asks for a reply. Each lesson has the 5 parts (recap and promise, the mistake, why it happens, the fix, tomorrow), prose blocks in 1-3-1, 3 to 5 bullets per section with real detail, under 1,000 words, same subject pattern daily. One PS per lesson, pressure rising Day 1 to 5, all to one checkout link. Day 2 PS must not invent a customer story (none exist): pick a different angle or skip. Day 5 uses the true Friday deadline. Must pass eec_tools.py validate.",
+      "assertions": [
+        "Day 0 plus 5 lessons; Day 0 lists all 5 topics and asks for a reply",
+        "Every lesson has all 5 parts with mistake, why, and fix headers",
+        "3 to 5 bullets per section; each bullet has a bold label and a real detail",
+        "Each email under 1,000 words; same subject pattern every day",
+        "Max one PS per email, pressure rising, one checkout link only",
+        "No invented customer story, quote, or count (Day 2 PS uses another angle)",
+        "Passes python3 scripts/eec_tools.py validate",
+        "No em dashes or banned slop words"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write the opt-in page for my free 5-day course, The Apartment Puppy Field Guide. Traffic is cold, from Instagram ads. It teaches the 5 house-training mistakes apartment puppy owners make. I don't have a subscriber count or testimonials. Button should send people to the first lesson by email.",
+      "expected_output": "Should load pages.md, opt-in section. Short page for cold traffic: headline with audience and outcome, subheadline, 3 to 5 benefit bullets (not a table of contents), one button with verb + what they get, one goal. Must skip or reshape the trust line because no count or quote exists, and say so. Lists placeholders at the end.",
+      "assertions": [
+        "Headline names the audience and the outcome",
+        "3 to 5 bullets that are benefits, not a list of lesson titles",
+        "One button, one goal, one CTA target; button is verb + what they get",
+        "No invented subscriber count, quote, or proof; trust line dropped or reshaped and the user is told",
+        "Short enough for cold traffic",
+        "Placeholders listed at the end",
+        "No em dashes or banned slop words"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write my 4-email welcome sequence for the Steady Paws newsletter. It helps first-time puppy owners in apartments raise a calm dog. Each Sunday issue has one training drill, one product I actually use, and one reader question. Reply bonus: reply 'CRATE' to get my crate-schedule PDF. For Email 2, core skills are house training, crate comfort, and leash manners; the wrong belief is 'a tired puppy is a good puppy'. For Email 3 the bad advice is 'rub their nose in it'. For Email 4 my story: I've trained dogs for 9 years, started in 2017 fostering for a shelter in a 500 sq ft studio, my first foster chewed through 2 door frames, I tried long walks to wear him out and it made him more wired, the turning point was learning about forced rest naps. Paid offer: Calm Puppy Method, [CHECKOUT LINK]. I'm Maya, 'I'. I don't have resource links or a customer count yet.",
+      "expected_output": "Should load sequences/welcome.md and write all 4 emails in one pass in the Subject / Preview / body format. Email 1 has the reply-keyword PS. Email 2 handles missing resources honestly (placeholder or ask, never invented titles or minutes). Email 3 keeps the reply ask. Email 4 stays long and uses only the story given; missing inputs (customer count, customer wins, 4 results) are flagged, not invented. One CTA target per email. Placeholders listed at the end.",
+      "assertions": [
+        "All 4 emails delivered in one pass with Subject and Preview lines",
+        "Email 1 PS carries the CRATE reply bonus",
+        "Email 3 closes with a reply ask",
+        "Email 4 uses only the story facts given; missing customer counts, wins, and results are flagged, not invented",
+        "No invented resource titles, links, or minutes in Email 2",
+        "Same 'I' voice in all 4 emails",
+        "Placeholders listed at the end",
+        "No em dashes or banned slop words"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Write the abandoned cart sequence for the Calm Puppy Method ($149, 6-week online course, teaches the forced-rest routine so puppies settle in apartments). 312 students so far. 30-day refund, lifetime access. Split pay option: 2 payments of $79, link [SPLIT PAYMENT LINK]. Checkout [CHECKOUT LINK], testimonials page [TESTIMONIALS LINK]. No price increase is planned. I'm Maya, 'I'; when I started I was working night shifts at a vet clinic.",
+      "expected_output": "Should load sequences/abandoned-cart.md and write all 4 emails (check-in, price, time, readiness) with send timing. Email 2 uses the split pay variant with the real $79 x 2 numbers. No price-rise lines anywhere because none is planned. Uses the real 312 count, refund, and access facts. Email 3 uses the night-shift detail. Each email has one CTA target. Placeholders listed at the end.",
+      "assertions": [
+        "All 4 emails present: check-in, price, time, readiness",
+        "Each email has send timing",
+        "Email 2 uses split pay with the real $79 x 2 figures",
+        "No price-rise or fake urgency lines anywhere",
+        "Uses only the real count (312), refund, and access facts",
+        "One CTA target per email",
+        "Placeholders listed at the end",
+        "No em dashes or banned slop words"
+      ],
+      "files": []
+    }
+  ]
+}

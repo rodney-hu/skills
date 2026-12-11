@@ -9,11 +9,22 @@ Wins back people who started checkout and left. Sent to everyone who abandoned, 
 **Links:** checkout · testimonials page.  **Voice:** 1 to 3 sample emails.
 **Confirm truth:** is a price increase actually coming? If not, drop every price-rise line.
 
+## Timing
+
+| # | When | Stop rule |
+|---|---|---|
+| 1 | 1 hour after checkout was left | Stop the sequence the moment they buy |
+| 2 | +1 day | |
+| 3 | +1 day | |
+| 4 | +2 days | Last email. No fifth "final chance" email unless a real deadline exists |
+
+Put the timing under each email's working name.
+
 ## The emails
 
 ### 1. Check-in
-- Casual subject, like a friend noticing ("hey, did something go wrong?").
-- Assume an honest reason (got busy, had a question).
+- Casual subject, like a friend noticing ("hey, did something go wrong?"). The preview or first line names the result they were buying ("a puppy who settles"), so the email reads as their goal, not your sale.
+- Assume an honest reason (got busy, had a question). Open on the reason, not on a "here's what I want you to know" run-up.
 - Remove risk: refund terms (if any) and access length.
 - Proof: customer count + link to testimonials.
 - One CTA back to checkout.
@@ -29,14 +40,16 @@ Wins back people who started checkout and left. Sent to everyone who abandoned, 
 ### 3. Time
 - Challenge "I don't have time" with empathy: the sender's own busy start.
 - Explain Parkinson's Law: work expands to the time you give it, so a small fixed block gets more done than "when I'm free".
-- There is never a perfect moment; waiting has its own cost (where they could be in a few months).
+- Name one concrete cost of waiting, using a fact from the brief. Never write "there is no perfect moment".
+- Use only the sender fact given. Do not invent what would have happened, or time frames like "a few more months".
 - Remind them access lasts (if true), so they can go at their pace.
 - CTA to start working toward the result.
 
 ### 4. Readiness
 - Address nerves: name the fear of not being ready.
-- Proof: how many [customer type] have joined, many of whom felt the same.
-- Reframe: readiness comes from starting, not before. Movement makes the path clear.
+- Proof: how many [customer type] have joined (the count only). Say what they felt or got only if the user supplied it. This covers the subject and preview too: no outcome verbs attached to the count ("312 joined and got clear").
+- Name one concrete first step from the brief (the first lesson, a 10-minute routine). Nothing after the count sentence describes the customers ("each of them started where you are" is invented).
+- No run-ups such as "The real hesitation is this:" or "Here is the cost of waiting:". State the point.
 - Close: they already have what they need to begin. One CTA to finally fix the niche problem. Price-rise line only if true.
 
 ## Rules
@@ -44,3 +57,5 @@ Wins back people who started checkout and left. Sent to everyone who abandoned, 
 - No fake testimonials, counts, scarcity, or stories.
 - Drop refund or access lines that are not true for this offer.
 - Same "I"/"we" across all 4.
+- One CTA target per email: checkout, except Email 2 Variant A, which uses the split pay link instead. The testimonials link in Email 1 is proof, not a second CTA; keep it to one text link.
+- Missing input (count, refund, access, sender story): drop that line or use `[NEED: ...]`. Never fill it.
