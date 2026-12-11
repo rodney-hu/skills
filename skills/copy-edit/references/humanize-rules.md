@@ -2,11 +2,11 @@
 
 These rules sit **on top of** the root No AI Slop rules (your global `CLAUDE.md` or `AGENTS.md`). Apply the root rules first. This file holds only what they don't cover: edit-specific principles and extra patterns. Where the two disagree, the root rules win.
 
-The root rules already cover fake contrast, arguing with no one, staged run-ups, dramatic fragments and closers, deep-sounding sayings, chatbot residue, em dashes, the banned word list, emphasis crutches, hedge stacks, fancy verbs, borrowed authority, habit threes, sentence rhythm, repeated openers, active voice, -ing tails, inflated stakes, specifics, writing about the document, bold, headings, quotes, and the 5-line score. Don't repeat them here.
+Anything the root rules name (their cut list, banned words, structure, formatting, and score) is not repeated here.
 
 ## Edit principles
 
-- **Keep the facts.** Never add stats, quotes, examples, customers, or opinions. Flag a missing source as `[NEED: ...]`.
+- **Keep the facts.** Never add stats, quotes, examples, customers, or opinions. Adding a cause, a timeline, or a feeling, or dropping a qualifier ("most", "starting at"), also changes a fact. Flag a missing source as `[NEED: ...]`.
 - **Reading taste.** The writer's vocabulary is a voice choice. Where they spent words is a priority choice. What they left out is a scope choice. Match all three.
 - **Smallest edit that works.** Leave strong human lines alone, even rough ones. If you can't say why a change is better, undo it.
 - **Cut in proportion.** Cut as much as the slop, no more. Fix real tangles only; keep spoken cadence and changes in pace.
@@ -18,7 +18,7 @@ Banned on top of the root list: utilize, facilitate, encompass, streamline, powe
 
 Replace a vague adjective with the fact it stood for: `innovative` → what it does that others don't; `powerful` → what it handles; `streamline` → the step it removes. No fact? Write `[NEED: ...]`.
 
-Extra filler (cut unless it carries real voice): just, honestly, simply, actually, very, basically, fundamentally, importantly, crucially, inherently, inevitably, "at the end of the day", "when it comes to", "at its core", "in today's world", "in the age of", "in terms of", "with regard to", "going forward".
+Extra filler (cut unless it carries real voice): just, honestly, simply, actually, very, quite, basically, obviously, of course, fundamentally, importantly, inherently, inevitably, "at the end of the day", "when it comes to", "at its core", "in today's world", "in the age of", "in terms of", "with regard to", "going forward", "a total of", "as a matter of fact", "the fact of the matter is", "it should be understood", "last but not least", "in the final analysis", "to all intents and purposes", "all things being equal".
 
 Stiff swaps: see `word-swaps.md`.
 
@@ -26,7 +26,7 @@ Stiff swaps: see `word-swaps.md`.
 
 | Tell | Examples | Fix |
 |---|---|---|
-| Negation list | "No setup call, no templates, no waiting on IT." "Not a X. Not a Y. A Z." | Say what does happen. Keep at most one real absence |
+| Negation list | "No setup call, no templates, no waiting on IT." "Not a X. Not a Y. A Z." | Say what does happen, using only facts in the text; else `[NEED: ...]`. Keep at most one real absence |
 | Trailing pile-on | "...the data you have, no exports, no spreadsheets." | End at the claim; give the benefit its own sentence |
 | Colon reveal | "The best part: it learns." | Write a plain sentence. Colons are for lists, labels, quotes |
 | Self-answered question | "The result? 3x faster." "What if I told you..." "Plot twist:" | Delete the question, keep the answer |
@@ -34,6 +34,8 @@ Stiff swaps: see `word-swaps.md`.
 | Faux insight | "What most people get wrong", "Here's what nobody tells you", "The part everyone misses" | Delete; state the claim |
 | Metadiscourse | "the key point is", "as you can see", "this distinction matters", "that last part matters more than it sounds", extra "in other words" | Delete; state the fact |
 | Synonym cycling | "The agent reviews... The assistant scores... The tool suggests..." | Repeat the clear noun or merge |
+| Weak CTA | "Click here", "Learn more", "See how we can help" | Name it as weak. Write a verb plus the result, using facts in the copy; else `[NEED: ...]` |
+| Redundant pair | "plan, execute, and monitor... from start to finish" | Keep one of the two |
 | Stiff linkers | moreover, furthermore, in addition, on the other hand | Cut, or use "and", "but", "so" |
 | False range | "from startups to enterprises" with no real scale | Name the actual group |
 | Formula challenges | "Despite its strengths, X faces challenges..." | Name the real limit with an example |
@@ -51,6 +53,6 @@ Stiff swaps: see `word-swaps.md`.
 
 - FAQ questions and a reader's own question.
 - One real absence near a CTA ("No card required").
-- Real three-feature lists and CTA microcopy.
+- Three-item lists where each item is a named feature, and CTA microcopy. Habit triplets of verbs or adjectives get cut to the ones the copy backs.
 - Trailing clauses that add a new fact ("Imports run nightly, keeping your existing IDs").
-- Casual text (DMs, rants): light edits only.
+- Customer quotes and testimonials: never rewrite. Flag what is missing as `[NEED: ...]` and list 2 to 3 questions to ask the customer.
