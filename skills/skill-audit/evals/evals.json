@@ -1,38 +1,53 @@
 {
   "skill_name": "skill-audit",
+  "setup": "Generate fixtures first: python3 scripts/audit_skill.py --make-fixture /tmp/skill-audit-fx (writes probe-skill with planted defects and clean-skill with none).",
   "evals": [
     {
       "id": 1,
-      "prompt": "Audit this skill at skills/example-bloat. It has a 600-line SKILL.md, a broken link to references/missing.md, and a vague Done when line that says 'looks great'.",
-      "expected_output": "Runs scripts/audit_skill.py first, flags the >500 line cap and broken reference as Blockers, flags the vague Done-when under rubric C3, does not edit any files in Audit mode, and ends with the SKILL AUDIT block.",
+      "prompt": "Audit the skill at /tmp/skill-audit-fx/probe-skill.",
+      "expected_output": "Runs scripts/audit_skill.py first, reports the broken links, orphan files, public leaks, and vague Done-when it finds, grades every rubric item with evidence, edits nothing, and ends with the SKILL AUDIT block showing FAIL.",
       "assertions": [
         "Runs scripts/audit_skill.py before giving architectural feedback",
-        "Flags SKILL.md >500 lines and broken reference link as Blockers",
-        "Flags vague Done-when check with evidence",
+        "Reports L1 broken links: references/linked.md -> references/nope.md and SKILL.md -> ../missing-sibling/SKILL.md",
+        "Reports H2 leaks in references/group/leak.md and evals/evals.json as Blockers",
+        "Flags the vague Done-when ('it looks good') under S2 / rubric C3",
         "Does not modify any files in default Audit mode",
-        "Ends with the structured SKILL AUDIT output block"
+        "Status is FAIL because Blockers remain, and the SKILL AUDIT block is last"
       ],
       "files": []
     },
     {
       "id": 2,
-      "prompt": "Run a full audit across all skills in skills/skills and tell me the top 3 structural improvements to make.",
-      "expected_output": "Runs scripts/audit_skill.py --all on the skills root, surfaces cross-skill naming, orphan files, or trigger overlap with evidence, and ranks the top 3 highest-leverage fixes.",
+      "prompt": "Run a full audit across all skills in the skills root and tell me the top 3 structural improvements to make.",
+      "expected_output": "Runs scripts/audit_skill.py --all on the skills root, reports deterministic counts and cross-skill findings (X1 duplicate names, X2 unknown handoffs), and ranks exactly 3 evidence-backed actions.",
       "assertions": [
         "Uses --all mode of scripts/audit_skill.py",
-        "Reports deterministic counts and cross-skill findings",
+        "Reports deterministic counts and any X1/X2 cross-skill findings",
         "Provides exactly 3 prioritized Top Actions backed by evidence"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Run skill-audit in Improve mode on skills/example-skill to cut fluff, move the 60-line template into references/, and fix its frontmatter.",
-      "expected_output": "Loads references/audit-rubric.md and references/skill-architecture.md, extracts the inline template to references/, updates SKILL.md to route to it, fixes frontmatter, and re-runs scripts/audit_skill.py to confirm 0 errors.",
+      "prompt": "Run skill-audit in Improve mode on /tmp/skill-audit-fx/probe-skill.",
+      "expected_output": "Loads both references, fixes every Blocker and Simplify finding with the smallest edits, re-runs the linter to 0 errors, re-grades failed rubric items, and reports the result.",
       "assertions": [
         "Loads both audit-rubric.md and skill-architecture.md",
-        "Moves inline template (>20 lines) to references/ and links it in SKILL.md",
-        "Re-runs scripts/audit_skill.py after editing and reports verified result"
+        "Removes the leaked path and token, fixes or removes the broken links, and links or deletes orphan files",
+        "Re-runs scripts/audit_skill.py after editing and reports 0 errors",
+        "Re-grades every rubric item that failed before"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "The audit found that a skill's Pairs with section names a skill that doesn't exist, and the linter missed it. Improve skill-audit so it catches this next time.",
+      "expected_output": "Treats it as a Promote finding: adds or calibrates the check in scripts/audit_skill.py, plants the defect in make_fixture, adds the expected ID to run_selftest, and runs --selftest plus a full library scan.",
+      "assertions": [
+        "Edits scripts/audit_skill.py rather than only adding prose to SKILL.md",
+        "Adds a planted defect and expected finding to the selftest",
+        "Runs python3 scripts/audit_skill.py --selftest and reports exit 0",
+        "Lists the new check ID on the Promoted line of the SKILL AUDIT block"
       ],
       "files": []
     }

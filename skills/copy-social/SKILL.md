@@ -47,6 +47,8 @@ Common chain: interview, calendar, hooks, posts, then `copy-edit`.
 - Missing facts: write `[NEED: ...]` instead of inventing them, and list them at the end.
 - Return clean copy blocks. Never publish or schedule.
 
+**Done when:** every requested option or draft is labelled with its type or format, missing facts are marked `[NEED: ...]` instead of invented, no em dashes or banned AI tells remain, and nothing has been published or scheduled.
+
 ## Rules
 
 1. **Line 1 does the work.** On LinkedIn it must earn the "see more" click before the fold. On X there is no fold, so the first line must land alone.
