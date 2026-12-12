@@ -20,7 +20,7 @@ Default sets:
 
 ## Evidence recipe
 
-Before spawning the reviewer, save raw evidence only (no builder commentary) into `.eval/rounds/<n>/`:
+Save these as raw evidence in `.eval/rounds/<n>/`:
 - `build.log` (build command stdout, stderr, and exit code).
 - `test.log` (test command stdout, stderr, and exit code).
 - `e2e.log` (real happy-path input/output and edge-case runs).

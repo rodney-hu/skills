@@ -12,7 +12,3 @@ Committed at `.eval/criteria.md`. Auto-loaded by `build-eval` on every run in th
 <!-- Added whenever the user fixes an output by hand after an eval verdict -->
 <!-- Format: ID | (YYYY-MM-DD) yes/no check | evidence -->
 - P-FIX1 | (YYYY-MM-DD) <Rule that would have caught the manual fix automatically> | <evidence>
-
-## Promotion Queue
-<!-- Rules that showed up in 2+ projects; move these up to Tier 1 (owning skill or build-eval reference) -->
-- none
