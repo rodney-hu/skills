@@ -16,7 +16,8 @@ CLAUDE_AI=$(python3 -I -c '
 import json,sys
 d=json.load(open(sys.argv[1]))
 print("\n".join(sorted(s["name"] for s in d["skills"] if s.get("creatorType")=="user")))' "$MANIFEST")
-LOCAL="close-loop design-system-builder gtm-portfolio rodney-post-to-video spec-demo triage-inbox"
+# Private skills live in my-skills/ and are never imported here. Add a name only for a public skill built in ~/.claude/skills.
+LOCAL=""
 
 copy() { # src name
   rm -rf "$DEST/$2"; mkdir -p "$DEST/$2"

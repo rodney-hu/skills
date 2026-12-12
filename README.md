@@ -2,14 +2,14 @@
 
 14 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
-*(Personal & private skills, including spec-demo, live separately in `my-skills/` of the private `rodney-hu/foundations` repo. Install them the same way with that repo's link script.)*
+*(Personal and private skills live separately in a private repo and are not listed here.)*
 
 ## For agents: how to pick a skill
 
 1. Read this catalog before starting a task. Pick the skill whose **Use when** matches, and check **Not for** before you commit.
 2. Open that skill's `SKILL.md` and follow it. Chain skills where the table says so.
 3. Name the skill(s) you used in your reply. If none fits, say so and say what you used instead.
-4. Also check the private catalog in `rodney-hu/foundations` (`my-skills/`): spec-demo and the other personal and client skills live there, not here.
+4. Personal and client skills are not in this catalog. If none here fits, say so.
 
 ## Install
 
