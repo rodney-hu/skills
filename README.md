@@ -1,3 +1,5 @@
+> **Mirror repo. Do not edit here.** This repo is an auto-generated mirror of `rodney-hu/foundations/skills`. Do not commit or open pull requests here. Edit public skills in `rodney-hu/foundations` under `skills/`.
+
 # Agent Skills (`rodney-hu/skills`)
 
 15 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
