@@ -1,6 +1,9 @@
 {
   "skill": "research-audience",
-  "brand": "",
+  "brand_name": "",
+  "slug": "",
+  "date": "YYYY-MM-DD",
+  "brand_input": "brand_file | url | text",
   "url": "",
   "buyer_type": "b2b | b2c",
   "focus_offer": "",
