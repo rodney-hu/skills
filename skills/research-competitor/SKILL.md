@@ -1,6 +1,6 @@
 ---
 name: research-competitor
-description: "Finds a brand's competitors from a company URL or short text, tears down each rival (offer, price, promise, funnel, proof, ads, review complaints), and outputs one JSON file of best practices, proven campaigns, market gaps, differentiation angles, and quick wins. Uses Firecrawl by default. Use for competitor analysis, market research, who else sells this, how to stand out, or market gaps, even with only a URL or an idea."
+description: "Finds a brand's competitors from a company URL or short text, tears down each rival (offer, price, promise, funnel, proof, ads, review complaints), and outputs one JSON file of best practices, proven campaigns, market gaps, differentiation angles, and quick wins. Uses Firecrawl by default. Use for competitor analysis, market research, who else sells this, how to stand out, or market gaps, even with only a URL or an idea; not for the brand's own profile (use research-brand), buyer personas (use research-audience), or campaign briefs (use gtm-campaign-brief)."
 ---
 
 # Research Competitor

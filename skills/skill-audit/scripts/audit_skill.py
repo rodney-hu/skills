@@ -160,20 +160,24 @@ def audit_one_skill(skill_dir: Path, check_public: bool = False) -> dict:
     else:
         record(True, "P1", "ok")
 
-    # P2: 1-level depth for references/ and scripts/
+    # P2: Shallow depth (scripts/ flat; references/ max 1 grouping subfolder)
     nested = []
-    for sub in ("references", "scripts"):
-        sub_dir = skill_dir / sub
-        if sub_dir.is_dir():
-            for child in sub_dir.iterdir():
-                if is_ignored(child):
-                    continue
-                if child.is_dir():
-                    nested.append(f"{sub}/{child.name}/")
+    scripts_dir = skill_dir / "scripts"
+    if scripts_dir.is_dir():
+        for child in scripts_dir.iterdir():
+            if not is_ignored(child) and child.is_dir():
+                nested.append(f"scripts/{child.name}/")
+    refs_dir = skill_dir / "references"
+    if refs_dir.is_dir():
+        for child in refs_dir.iterdir():
+            if not is_ignored(child) and child.is_dir():
+                for grandchild in child.iterdir():
+                    if not is_ignored(grandchild) and grandchild.is_dir():
+                        nested.append(f"references/{child.name}/{grandchild.name}/")
     record(
         not nested,
         "P2",
-        f"Nested directories inside references/ or scripts/ (keep 1 level deep): {', '.join(sorted(nested))}",
+        f"Overly nested directories (keep scripts/ flat and references/ <=1 grouping subfolder): {', '.join(sorted(nested))}",
         severity="warning",
     )
 

@@ -7,7 +7,7 @@ Reference blueprint for creating or refactoring skills under the Agent Skills (`
 ```text
 <domain>-<action>/
 ├── SKILL.md              # Tier 1 (YAML frontmatter) + Tier 2 (core workflow, target <=150 lines, hard cap 500)
-├── references/           # Tier 3 (Read on demand): schemas, rubrics, examples — strictly 1 level deep
+├── references/           # Tier 3 (Read on demand): schemas, rubrics, examples — flat or max 1 grouping subfolder
 │   └── <topic>.md
 ├── scripts/              # Tier 3 (Run without reading): deterministic validators, linters, parsers
 │   └── <check>.py
@@ -20,7 +20,7 @@ Reference blueprint for creating or refactoring skills under the Agent Skills (`
 
 - **Skill folder & `name`:** lowercase kebab-case (`^[a-z0-9-]+$`, max 64 chars). Folder name must match `name` in YAML frontmatter.
 - **Category prefix:** Group related skills by domain prefix (e.g., `build-*`, `copy-*`, `design-*`, `gtm-*`, `research-*`, `skill-*`, or `my-*` for private personal workflows).
-- **Supporting files:** kebab-case for markdown/JSON (`audit-rubric.md`), snake_case for Python scripts (`audit_skill.py`). Keep `references/` and `scripts/` flat (1 level deep).
+- **Supporting files:** kebab-case for markdown/JSON (`audit-rubric.md`), snake_case for Python scripts (`audit_skill.py`). Keep `scripts/` flat and `references/` flat (or at most 1 grouping subfolder, linked directly from `SKILL.md`).
 
 ## 3. Frontmatter Contract (Tier 1)
 

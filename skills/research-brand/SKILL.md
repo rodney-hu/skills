@@ -1,6 +1,6 @@
 ---
 name: research-brand
-description: "Researches a company or creator and writes a Brand Profile (offer, niche, voice, proof, where we are relevant) plus a JSON handoff file. Uses Firecrawl by default. Use when researching a brand before outreach, copy, or a campaign brief."
+description: "Researches a company or creator and writes a Brand Profile (offer, niche, voice, proof, where we are relevant) plus a JSON handoff file. Uses Firecrawl by default. Use when researching a brand before outreach, copy, or a campaign brief; not for audience personas or messaging (use research-audience), competitors (use research-competitor), or design tokens (use design-system)."
 ---
 
 # Research Brand
