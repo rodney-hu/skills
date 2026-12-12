@@ -13,8 +13,6 @@ Copy standards live in the copy skills. Use the owning skill's check as written.
 | Social posts, hooks, threads | `copy-social` Rules (1 to 8) | `C-SOC` |
 | Cold email | `copy-outreach` rules for the angle used | `C-COLD` |
 
-If an owning skill is not installed, say so in the verdict and grade with the gap checks only.
-
 ## Gap checks
 
 | ID | Check | Evidence |
@@ -28,7 +26,7 @@ If an owning skill is not installed, say so in the verdict and grade with the ga
 
 ## Evidence recipe
 
-Before spawning the reviewer, save raw evidence only (no builder commentary):
+Save these as raw evidence:
 - The exact draft file or URL text snapshot.
 - The brief's First user / audience line (from the blueprint or input brief).
 - Raw `grep` output for `[` placeholders in the draft.

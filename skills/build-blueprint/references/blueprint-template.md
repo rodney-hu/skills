@@ -104,6 +104,6 @@ updated: "<YYYY-MM-DD>"
 
 `Builds:` lists the Scope feature numbers a Build task delivers. `build-eval` uses it to pick the `Accept` lines to grade. Brain and Blueprint tasks do not need it.
 
-**Status key.** `status` follows the checklist: `Not Started` until a task is ticked, `In progress` after the first tick, `Blocked` when the open task that is next in order is blocked, `Done` when the last task is ticked and `definition_of_done` is true. Whoever ticks a task (`build-eval` or the person) updates `status` and `updated` in the same edit.
+**Status key.** `status` follows the checklist: `Not Started` until a task is ticked, `In Progress` after the first tick, `Blocked` when the open task that is next in order is blocked, `Done` when the last task is ticked and `definition_of_done` is true. Whoever ticks a task (`build-eval` or the person) updates `status` and `updated` in the same edit.
 
 IDs: B = Brain, P = Blueprint, D = Build. Never renumber; add new tasks at the end of their phase.

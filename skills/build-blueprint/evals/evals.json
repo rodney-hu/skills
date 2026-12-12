@@ -45,13 +45,13 @@
     {
       "id": 4,
       "prompt": "Update invoice-chaser-bot-blueprint.md: D1 is ticked 'Done (eval 2026-12-07, 9/9)'. Drop the 21-day reminder stage, and add a task to write the setup guide.",
-      "expected_output": "Should update in place: keep D1 and its Done line, log the cut in Decisions with a date and reason, move the 21-day stage to Parked, add the new task at the end of its phase with a new ID and a Done when, set status to In progress and updated to today.",
+      "expected_output": "Should update in place: keep D1 and its Done line, log the cut in Decisions with a date and reason, move the 21-day stage to Parked, add the new task at the end of its phase with a new ID and a Done when, set status to In Progress and updated to today.",
       "assertions": [
         "D1 stays ticked with its Done (eval ...) line unchanged",
         "No task ID is renumbered",
         "The cut stage appears in Parked, not deleted",
         "Decisions has a new dated line with a reason",
-        "status is In progress and updated is today",
+        "status is In Progress and updated is today",
         "New task has a phase, status, Done when, and a Builds line if it is a Build task"
       ],
       "files": [
