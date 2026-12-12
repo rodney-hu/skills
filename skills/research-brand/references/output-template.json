@@ -1,6 +1,7 @@
 {
   "skill": "research-brand",
   "brand_name": "",
+  "slug": "lowercase-kebab-case, e.g. acme-co",
   "url": "",
   "source_type": "website | youtube | linkedin | other",
   "date": "YYYY-MM-DD",
