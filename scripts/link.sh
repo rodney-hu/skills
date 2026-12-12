@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Symlink every skill in this repo into each agent's global skill folder.
-# Existing real folders are moved to ~/Desktop/RodneyOS/_Archive/skills-pre-repo/ (never deleted).
+# Existing real folders are moved to ~/Documents/_Archive/skills-pre-repo/ (never deleted).
 # Usage: scripts/link.sh            (Claude Code + Antigravity global skills folder)
 #        TARGETS="$HOME/.claude/skills" scripts/link.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ARCHIVE="${ARCHIVE:-$HOME/Desktop/RodneyOS/_Archive/skills-pre-repo}"
+ARCHIVE="${ARCHIVE:-$HOME/Documents/_Archive/skills-pre-repo}"
 TARGETS="${TARGETS:-$HOME/.claude/skills $HOME/.gemini/config/skills}"
 for T in $TARGETS; do
   mkdir -p "$T"

@@ -1,6 +1,6 @@
 # Agent Skills (`rodney-hu/skills`)
 
-14 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
+15 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
 *(Personal and private skills live separately in a private repo and are not listed here.)*
 
@@ -57,6 +57,7 @@ Copy stack order: `copy-offer` (what you sell) → `copy-asset`, `copy-social`, 
 |---|---|---|---|
 | [build-blueprint](skills/build-blueprint) | Turns a raw idea into one project source of truth: a `<slug>-blueprint.md` with fixed tracker keys, an MVP brief, a phase-tagged checklist with Done-when conditions, decisions, and research links; agent-readable and pastes into Notion | Starting a build project from a raw idea | Grading outputs or eval-driven builds (use build-eval); campaign plans (use gtm-campaign-brief) |
 | [build-eval](skills/build-eval) | The feedback layer of a build: grades an output at a milestone against core, category (copy, design, code), and project checks, reads blueprint acceptance criteria, ticks or blocks the blueprint task, and can run a build-and-fix loop | Checking an output at a milestone, or an eval-driven code build | Planning a project (use build-blueprint); editing copy (use copy-edit) |
+| [skill-audit](skills/skill-audit) | Audits one skill or an entire skills library for structure, progressive disclosure, naming consistency, logic flow, and bloat with a deterministic linter, then outputs prioritized fixes or runs an improvement pass | Auditing a skill, checking skill structure, or simplifying a `SKILL.md` | Grading project outputs (use build-eval); editing prose copy (use copy-edit) |
 
 ## Repo layout
 
