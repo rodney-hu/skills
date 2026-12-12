@@ -1,6 +1,7 @@
 {
   "skill": "research-competitor",
   "brand_name": "",
+  "slug": "",
   "url": "",
   "input_type": "url | text",
   "date": "YYYY-MM-DD",
@@ -8,6 +9,16 @@
   "quality_notes": [],
   "market": "",
   "market_scope": "",
+  "brand": {
+    "offer": "",
+    "price": "",
+    "price_from": "number per month, or not stated",
+    "promise": "",
+    "mechanism": "",
+    "weaknesses_seen": [],
+    "basis": "brand_file | scraped | text | inferred",
+    "sources": []
+  },
   "competitors": [
     {
       "name": "",
@@ -15,34 +26,76 @@
       "type": "direct | leader | alternative",
       "why_included": "",
       "core_offer": "",
-      "price": "",
       "promise": "",
       "mechanism": "",
       "lead_magnet": "",
       "funnel_path": "",
       "proof": [],
       "channels": [],
-      "ads": [ { "hook": "", "offer": "", "platform": "", "source": "" } ],
+      "ads": [
+        {
+          "hook": "",
+          "offer": "",
+          "platform": "",
+          "source": ""
+        }
+      ],
       "strengths": [],
       "weaknesses": [],
-      "review_complaints": [ { "text": "", "source": "" } ],
-      "sources": []
+      "review_complaints": [
+        {
+          "text": "",
+          "basis": "evidence | vendor_claim",
+          "source": ""
+        }
+      ],
+      "sources": [],
+      "price": "",
+      "price_from": "number per month, or not stated"
     }
   ],
   "winning_campaigns": [
-    { "competitor": "", "campaign": "", "why_it_works": "", "signal": "", "evidence_strength": "strong | medium | weak", "source": "" }
+    {
+      "competitor": "",
+      "campaign": "",
+      "why_it_works": "",
+      "signal": "",
+      "evidence_strength": "strong | medium | weak",
+      "source": ""
+    }
   ],
   "best_practices": [
-    { "practice": "", "seen_in": [], "how_to_model": "" }
+    {
+      "practice": "",
+      "seen_in": [],
+      "how_to_model": ""
+    }
   ],
   "market_gaps": [
-    { "gap": "", "type": "complaint | buyer | promise | channel | offer", "evidence": "", "sources": [] }
+    {
+      "gap": "",
+      "type": "complaint | buyer | promise | channel | offer",
+      "basis": "evidence | vendor_claim | inferred",
+      "confidence": "high | low",
+      "evidence": "",
+      "sources": []
+    }
   ],
   "differentiation_angles": [
-    { "angle": "", "gap_it_fills": "", "why_brand_can_win": "", "basis": "sourced | inferred" }
+    {
+      "angle": "",
+      "gap_it_fills": "",
+      "why_brand_can_win": "",
+      "basis": "sourced | inferred"
+    }
   ],
   "low_hanging_fruit": [
-    { "action": "", "modeled_on": "", "effort": "low | medium | high", "impact": "low | medium | high" }
+    {
+      "action": "",
+      "modeled_on": "",
+      "effort": "low | medium | high",
+      "impact": "low | medium | high"
+    }
   ],
   "summary": ""
 }
