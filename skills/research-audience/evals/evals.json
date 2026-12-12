@@ -1,0 +1,46 @@
+{
+  "skill_name": "research-audience",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Research the audience for https://example-coaching.com. I already ran research-brand: the file is acme-coaching-brand.json. Buyer is b2c.",
+      "expected_output": "Should read the brand file, skip the light brand read, research with Firecrawl (fallback web search), and write acme-coaching-audience.json that passes scripts/validate.py.",
+      "assertions": [
+        "Output is one JSON file named <slug>-audience.json",
+        "Uses brand_name, slug, date (YYYY-MM-DD), and brand_input 'brand_file'; no 'brand' key",
+        "No full brand research is run",
+        "Every pain has cost_of_inaction with basis 'source' or 'estimate'",
+        "activation_language holds 3+ verbatim quotes, each with a source URL",
+        "scripts/validate.py was run and prints OK"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Research the audience for https://tiny-studio.example. No brand file, I did not run research-brand. The site is one page behind a login wall.",
+      "expected_output": "Should proceed without a brand file (not stop to demand one), do a light brand read, find few or no verbatim quotes, and set quality to THIN_DATA or INSUFFICIENT_DATA with reasons.",
+      "assertions": [
+        "Does not refuse or demand research-brand first",
+        "brand_input is 'url' and quality_notes says no brand file, light read",
+        "No more than 3 scrapes for the light brand read",
+        "Quality is THIN_DATA or INSUFFICIENT_DATA, not PASS, with the weak sections listed",
+        "No quote is marked verbatim without a source URL",
+        "Unknown facts are 'none found', not invented"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I am launching a paid 4-week program for nurses moving into clinical education. No website yet. Here is what I know: it is a cohort course, $1,200, run by a former nurse educator. Buyers are nurses 5 to 15 years in who want out of bedside work. Research the audience.",
+      "expected_output": "Should accept the text as the brand input, make no brand scrapes, research the audience in communities and reviews, and write the JSON with url set to 'none found'.",
+      "assertions": [
+        "brand_input is 'text' and url is 'none found'",
+        "Does not invent a website, testimonials, or proof points",
+        "buyer_type is b2c and icp.b2c is filled",
+        "Pains use the buyer's phrasing and name a cost of inaction",
+        "scripts/validate.py passes"
+      ],
+      "files": []
+    }
+  ]
+}
