@@ -79,7 +79,7 @@ Best for 1st-degree connections when the custom asset is already live (for examp
 
 | Touch | When | Field | Message |
 |---|---|---|---|
-| 1 | Day 1 | `asset_dm` | `hey <First>, i made a calculator to help your <audience> <specific outcome>` |
+| 1 | Day 1 | `asset_dm` | `hey <First>, I made a calculator to help your <audience> <specific outcome>` |
 | 1 | Right after | `asset_link` | `lmk if this is useful: <url>` |
 | 2 | Day 4, no reply | `offer` | `its made for your brand and your audience` |
 | 2 | Right after | `offer_bonus` | `i can send over the email copy too if you want` |
@@ -90,6 +90,22 @@ Best for 1st-degree connections when the custom asset is already live (for examp
 - A reply stops the sequence. Never send a later touch to someone who replied.
 - Never say "AI" in the messages. One link only.
 - CSV header for upload: `linkedin_url,first_name,last_name,title,company,asset_dm,asset_link,offer,offer_bonus,referral`
+- Quote any CSV field that holds a comma (`asset_dm` always does, `title` often does). One row per lead.
+
+**Filling touch 1**
+- `<audience>`: the lead's clients in plain words from their site ("practice owners", "landscape owners").
+- `<specific outcome>`: what the asset shows those clients, one short phrase, about 8 words or fewer.
+- Plain words first. Write it the way the lead's client would say it out loud. No metric names or jargon ("conversion rate", "break-even", "CAC") when an everyday phrase works. Short beats complete.
+- Good: `hey Sam, I made a calculator to help your practice owners see the ROI of their ad budget`. Too wordy: `...see the conversion rate a podcast test needs to pay off`.
+- `<url>` is the live asset link.
+- Run `copy-edit` on every `asset_dm` line. Light edits only: keep the words and the line shape.
+
+**Self-check**
+- CSV header matches exactly, 10 columns.
+- `asset_dm` starts `hey <First>, I made a calculator to help your`. `asset_link` starts `lmk if this is useful: https://` and the URL opens.
+- `offer`, `offer_bonus`, `referral` match the table word for word.
+- No "AI", no em dashes, all lowercase except the first name and "I".
+- Never message a lead who already replied. Show the batch to the sender before any upload. Load with the campaign OFF.
 
 ## DM Follow-Ups (Touches 2 to 3)
 
