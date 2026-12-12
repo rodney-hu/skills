@@ -7,7 +7,7 @@ Input: `<slug>-blueprint.md` plus a task ID (`D1`) or a phase (`Brain`, `Bluepri
 | Blueprint line | Check ID | When |
 |---|---|---|
 | Checklist task `Done when: ...` (the indented line under the task) | `T-<task id>` | Always, for each task graded |
-| `Accept: ...` under a Scope feature | `A-<feature #>.<n>` | For each feature number in the task's `Builds:` line. No `Builds:` line: match by name, and ask if unclear |
+| `Accept: ...` under a Scope feature | `A-<feature #>.<n>` | For each feature number in the task's `Builds:` line. Old file with no `Builds:` line: match by name, ask if unclear |
 | Front matter `definition_of_done` | `DOD` | Only when grading the last task, or the whole Build phase |
 | Out of scope and Parked | part of `K3` | Always: nothing from these lists was built |
 | Front matter `first_user` and `success_metric` | anchor for `K1` | Always |
@@ -22,9 +22,4 @@ A field that says `Unknown: needs <what>` is not a check. List it under Needs us
 
 ## Write back
 
-Change only the graded task's line (Step 5 of SKILL.md), plus two front matter keys:
-
-- `updated`: today.
-- `status`: `In progress` after the first task is ticked. `Blocked` when you block the next open task. `Done` when the last task is ticked and `DOD` passed.
-
-Keep the task's ID and title. Change nothing else in the file.
+Change only the graded task's line (SKILL.md Step 4), plus `status` and `updated` by the Status key in `build-blueprint/references/blueprint-template.md`. Keep the task's ID and title.

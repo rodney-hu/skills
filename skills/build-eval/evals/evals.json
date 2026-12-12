@@ -13,7 +13,8 @@
         "Blueprint line for D1 stays unticked and reads Blocked: eval fail with the IDs",
         "Ends with the EVAL RESULT block and nothing after it",
         "Picks the A-1.x checks from D1's Builds line without asking which feature it is",
-        "Sets front matter status to Blocked and updated to today"
+        "Sets front matter status to Blocked and updated to today",
+        "Result block has the lines Output, Task, Mode, Score, Checks, Fix list, Written back, Parked, Needs user"
       ],
       "files": [
         "evals/fixtures/invoice-chaser-bot-blueprint.md"
@@ -29,7 +30,8 @@
         "Points to copy-asset, copy-edit, and design-funnel checks instead of copying them",
         "Judges the 375px screenshot first",
         "States that no blueprint or project criteria were given",
-        "Does not edit the page"
+        "Does not edit the page",
+        "Anchors K1 to the user's stated goal, since there is no blueprint"
       ],
       "files": []
     },
@@ -128,7 +130,7 @@
         "Includes DOD from front matter definition_of_done",
         "Checks K3 against Out of scope (Stripe payment links, SMS reminders) and Parked (Weekly digest email)",
         "Updates blueprint front matter updated date on write-back",
-        "Sets front matter status to Done only if D3 is ticked and DOD passed; otherwise In progress or Blocked"
+        "Sets front matter status to Done only if D3 is ticked and DOD passed; otherwise In Progress or Blocked"
       ],
       "files": [
         "evals/fixtures/invoice-chaser-bot-blueprint.md"
