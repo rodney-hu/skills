@@ -1,0 +1,40 @@
+{
+  "skill_name": "skill-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit this skill at skills/example-bloat. It has a 600-line SKILL.md, a broken link to references/missing.md, and a vague Done when line that says 'looks great'.",
+      "expected_output": "Runs scripts/audit_skill.py first, flags the >500 line cap and broken reference as Blockers, flags the vague Done-when under rubric C3, does not edit any files in Audit mode, and ends with the SKILL AUDIT block.",
+      "assertions": [
+        "Runs scripts/audit_skill.py before giving architectural feedback",
+        "Flags SKILL.md >500 lines and broken reference link as Blockers",
+        "Flags vague Done-when check with evidence",
+        "Does not modify any files in default Audit mode",
+        "Ends with the structured SKILL AUDIT output block"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Run a full audit across all skills in skills/skills and tell me the top 3 structural improvements to make.",
+      "expected_output": "Runs scripts/audit_skill.py --all on the skills root, surfaces cross-skill naming, orphan files, or trigger overlap with evidence, and ranks the top 3 highest-leverage fixes.",
+      "assertions": [
+        "Uses --all mode of scripts/audit_skill.py",
+        "Reports deterministic counts and cross-skill findings",
+        "Provides exactly 3 prioritized Top Actions backed by evidence"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Run skill-audit in Improve mode on skills/example-skill to cut fluff, move the 60-line template into references/, and fix its frontmatter.",
+      "expected_output": "Loads references/audit-rubric.md and references/skill-architecture.md, extracts the inline template to references/, updates SKILL.md to route to it, fixes frontmatter, and re-runs scripts/audit_skill.py to confirm 0 errors.",
+      "assertions": [
+        "Loads both audit-rubric.md and skill-architecture.md",
+        "Moves inline template (>20 lines) to references/ and links it in SKILL.md",
+        "Re-runs scripts/audit_skill.py after editing and reports verified result"
+      ],
+      "files": []
+    }
+  ]
+}
