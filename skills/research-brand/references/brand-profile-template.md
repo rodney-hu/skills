@@ -107,7 +107,7 @@ If the user gave no angle, write openings tied to the brand's own goals (e.g. "T
 
 ## Handoff file
 
-Write `<brand-slug>-brand.json` from `output-template.json`. Copy values from the sections above. Do not add new facts there. Keep every key; use `"none found"` or `[]` when empty.
+Write `<slug>-brand.json` from `output-template.json` and run `scripts/validate.py` on it. Copy values from the sections above. Do not add new facts there. Keep every key; use `"none found"` or `[]` when empty.
 
 ## Design (optional)
 

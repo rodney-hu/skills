@@ -19,7 +19,7 @@ Ask only for what is missing. Never invent facts or proof.
 | Angle | Conversion-gap pitch, offer validation, warm/trigger DM, or follow-up |
 | Prospect | First name and role or company |
 | Trigger | The specific observation, conversion gap, or reason for reaching out now |
-| Audience | Who they serve (pull from `research-audience` JSON or `research-brand` profile when available) |
+| Audience | Who they serve (pull from `research-audience` JSON, `activation_language`, or the `research-brand` JSON keys `relevance` and `observations`, when available) |
 | Prior touch | Required for follow-ups: the previous message and any engagement signal |
 | Voice | Optional: a brand voice guide or voice skill. Keep outreach plain and peer-to-peer |
 
