@@ -45,7 +45,7 @@ Load only the rows that apply.
 Use the 3-tier criteria stack so rules are written once at the right level. When two tiers cover the same thing, the narrower tier wins: Milestone > Project > Universal.
 
 1. **Tier 1 — Universal Floor (always):**
-   - `K1` The output delivers the real outcome for the named First user (anchored to the blueprint's hypothesis and task goal, not mere activity).
+   - `K1` The output delivers the real outcome for the named First user (the blueprint's `first_user`, anchored to its hypothesis and task goal, not mere activity).
    - `K2` No invented facts, stats, quotes, names, or proof.
    - `K3` Nothing extra was built. Extras go to the blueprint's Parked list.
    - **Category checks:** checks in each loaded reference. Each owned check points to the skill that owns the standard. Use that skill's Done check as written. Never copy it here.
@@ -70,6 +70,7 @@ Gate mode stops here. Loop mode continues in `references/loop.md`.
    `- [x] D1 Build: Overdue check runs | Done (eval 2026-12-06, 9/9)`
 2. **Blueprint task, on FAIL:** leave it open and block it:
    `- [ ] D1 Build: Overdue check runs | Blocked: eval fail A-1.1, C4`
+   After either write, set front matter `status` and `updated` (rules in `references/blueprint-read.md`).
 3. **Never-repeat-yourself flywheel:** when the user fixes something by hand after a verdict, draft one binary yes/no check for `.eval/criteria.md` (create it from `<skill-dir>/assets/criteria.template.md` if missing) and ask to save it. When the same rule shows up across 2 or more projects, flag it in the Promotion Queue to move up to Tier 1 (the owning skill or category reference).
 4. Do not write to Notion or any tracker. Your close-out routine reads the verdict and logs it.
 

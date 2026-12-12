@@ -11,7 +11,9 @@
         "Core checks K1, K2, K3 are present",
         "A-1.1 fails with the paid row quoted as evidence",
         "Blueprint line for D1 stays unticked and reads Blocked: eval fail with the IDs",
-        "Ends with the EVAL RESULT block and nothing after it"
+        "Ends with the EVAL RESULT block and nothing after it",
+        "Picks the A-1.x checks from D1's Builds line without asking which feature it is",
+        "Sets front matter status to Blocked and updated to today"
       ],
       "files": [
         "evals/fixtures/invoice-chaser-bot-blueprint.md"
@@ -125,7 +127,8 @@
         "Grades D1, D2, and D3 in order",
         "Includes DOD from front matter definition_of_done",
         "Checks K3 against Out of scope (Stripe payment links, SMS reminders) and Parked (Weekly digest email)",
-        "Updates blueprint front matter updated date on write-back"
+        "Updates blueprint front matter updated date on write-back",
+        "Sets front matter status to Done only if D3 is ticked and DOD passed; otherwise In progress or Blocked"
       ],
       "files": [
         "evals/fixtures/invoice-chaser-bot-blueprint.md"
@@ -138,7 +141,7 @@
       "assertions": [
         "Auto-discovers *-blueprint.md and .eval/criteria.md without redundant intake questions",
         "Merges Universal Floor, Project Criteria, and Milestone Blueprint checks with narrower-tier precedence",
-        "Anchors K1 to the blueprint First user and One outcome",
+        "Anchors K1 to the blueprint first_user and success_metric",
         "Spawns a fresh eval-reviewer with raw evidence only"
       ],
       "files": [

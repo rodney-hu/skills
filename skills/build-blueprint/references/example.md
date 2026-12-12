@@ -2,18 +2,19 @@
 
 ```markdown
 ---
-project: Invoice Chaser Bot
-slug: invoice-chaser-bot
-one_line: A bot that sends polite overdue-invoice reminders for solo designers
-status: Not Started
-deliverable: Working automation in the owner's workflow tool, plus a 1-page setup guide
-definition_of_done: The bot sends a correct reminder for a test invoice 7 days overdue and logs it in the sheet
-owner: Sam
+project: "Invoice Chaser Bot"
+slug: "invoice-chaser-bot"
+first_user: "Sam, a solo designer who chases late invoices by hand"
+one_line: "A bot that sends polite overdue-invoice reminders for solo designers"
+status: "Not Started"
+deliverable: "Working automation in the owner's workflow tool, plus a 1-page setup guide"
+definition_of_done: "The bot sends a correct reminder for a test invoice 7 days overdue and logs it in the sheet"
+owner: "Sam"
 tags: [automation, internal]
-hypothesis: If we build an auto-reminder for solo designers, they will get paid faster without writing awkward emails
-success_metric: Average days-to-paid on 10 invoices drops below 14
-repo: none
-updated: 2026-12-06
+hypothesis: "If we build an auto-reminder for solo designers, they will get paid faster without writing awkward emails"
+success_metric: "Average days-to-paid on 10 invoices drops below 14"
+repo: "none"
+updated: "2026-12-06"
 ---
 
 # Invoice Chaser Bot
@@ -55,10 +56,13 @@ Solo designers wait 30+ days to get paid because chasing feels awkward. A bot re
 - [ ] P1 Blueprint: Owner approves the 3 templates | Blocked: owner review
   - Done when: approval is recorded in Decisions
 - [ ] D1 Build: Overdue check runs on the test sheet | Ready
+  - Builds: 1
   - Done when: it flags exactly the 7-day test row
 - [ ] D2 Build: Reminder and log steps work end to end | Ready
+  - Builds: 2, 3
   - Done when: a test send arrives and the sheet row updates
 - [ ] D3 Build: Ship to live sheet with setup guide | Ready
+  - Builds: 1, 2, 3
   - Done when: definition_of_done is true
 
 ## Decisions

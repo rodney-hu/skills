@@ -6,13 +6,14 @@
       "prompt": "Blueprint this: a web app where my coaching clients log their weekly wins and I get a Monday summary. Just me and maybe 20 clients. I want it live in 2 weeks. Also want streaks, badges, a mobile app, and Slack alerts.",
       "expected_output": "Should play the idea back, push back on 7 features down to 3 max, park the rest with reasons, skip the market check (internal tool), and return one <slug>-blueprint.md with every front matter key, a binary definition of done, acceptance criteria per feature, and a Brain/Blueprint/Build checklist ending in a ship task.",
       "assertions": [
-        "Output is one Markdown file with YAML front matter holding all 12 fixed keys",
+        "Output is one Markdown file with YAML front matter holding all 13 fixed keys, every value quoted",
         "Scope has 3 features or fewer, each with at least one binary acceptance check",
         "Mobile app, badges, or Slack alerts appear in Parked or Out of scope, not deleted",
         "Every checklist task has an ID, a phase, a status, and a Done when line",
         "Last checklist task ships the deliverable",
         "No tech stack essay, env vars, or folder tree",
-        "No box art or tables inside lists"
+        "No box art or tables inside lists",
+        "Every Build task has a Builds line naming Scope feature numbers"
       ],
       "files": []
     },
@@ -36,7 +37,49 @@
       "assertions": [
         "Asks for first user, the one outcome, and the deliverable before writing the file",
         "Does not invent a user, metric, or feature list",
-        "Asks at most 2 rounds of questions"
+        "Asks at most 2 rounds of questions",
+        "Asks for owner and repo only as optional"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Update invoice-chaser-bot-blueprint.md: D1 is ticked 'Done (eval 2026-12-07, 9/9)'. Drop the 21-day reminder stage, and add a task to write the setup guide.",
+      "expected_output": "Should update in place: keep D1 and its Done line, log the cut in Decisions with a date and reason, move the 21-day stage to Parked, add the new task at the end of its phase with a new ID and a Done when, set status to In progress and updated to today.",
+      "assertions": [
+        "D1 stays ticked with its Done (eval ...) line unchanged",
+        "No task ID is renumbered",
+        "The cut stage appears in Parked, not deleted",
+        "Decisions has a new dated line with a reason",
+        "status is In progress and updated is today",
+        "New task has a phase, status, Done when, and a Builds line if it is a Build task"
+      ],
+      "files": [
+        "../build-eval/evals/fixtures/invoice-chaser-bot-blueprint.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Blueprint this: a tool that tells me which of my 3 landing pages to fix first. Owner is Dana, one-time use for her agency. Hypothesis: if we rank pages by lost leads, she will fix the right page first. Deliverable: a Google Sheet.",
+      "expected_output": "Should write a blueprint where an Unknown value (such as repo) is the quoted string \"Unknown: needs <what>\" and the whole front matter parses as YAML. Should flag the one-time output in Why.",
+      "assertions": [
+        "Every front matter value is double-quoted, including any value that contains a colon",
+        "Front matter parses as YAML with 13 keys",
+        "Unknown values read Unknown: needs <what>",
+        "Why notes that the output is one-time",
+        "Does not guess a repo, date, or metric"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Blueprint this: a 3-feature newsletter archive site. Features are search, tags, and an RSS feed. Make it ready for build-eval.",
+      "expected_output": "Should give each Build task a Builds line mapping to Scope feature numbers so build-eval can pick Accept lines without guessing, add first_user, and save the file at the repo root as <slug>-blueprint.md.",
+      "assertions": [
+        "Each Build task has a Builds line with feature numbers from Scope",
+        "first_user is a named group, not everyone",
+        "File name is <slug>-blueprint.md at the repo root",
+        "The last task ships the deliverable and its Done when is definition_of_done is true"
       ],
       "files": []
     }
