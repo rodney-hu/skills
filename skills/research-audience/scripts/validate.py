@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Check a research-audience JSON file. Usage: python3 validate.py <file>.json"""
 import json
+import os
 import sys
 
-TOP = ["skill", "brand", "url", "buyer_type", "quality", "quality_notes", "sources", "icp",
+TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "output-template.json")
+# Old files used "brand" and had no slug or date. They pass with a warning.
+LEGACY_OK = {"brand_name": "brand"}
+SOFT = ("slug", "date", "brand_input")
+
+TOP = ["skill", "url", "buyer_type", "quality", "quality_notes", "sources", "icp",
        "target_archetype", "audience_problem", "pains", "audience_desires", "audience_fears",
        "voice_of_customer", "activation_language", "activation_moments", "old_way_new_way",
        "transformation_statement", "audience_identity_trigger", "core_insight", "messaging"]
@@ -15,9 +21,26 @@ B2C = ["who_they_are", "where_they_are_stuck", "archetype", "where_they_look"]
 
 def check(d):
     errs, warns = [], []
-    errs += [f"missing key: {k}" for k in TOP if k not in d]
+    d = dict(d)
+    if "brand_name" not in d and "brand" in d:
+        d["brand_name"] = d["brand"]
+        warns.append("old key 'brand': rename to 'brand_name'")
+    tpl = json.load(open(TEMPLATE, encoding="utf-8"))
+    for k, v in tpl.items():
+        if k in d:
+            if isinstance(v, str) and " | " in v and d[k] not in v.split(" | ") and k not in ("date",):
+                errs.append(f"{k} must be one of: {v}")
+        elif k in SOFT:
+            warns.append(f"missing key: {k}")
+        else:
+            errs.append(f"missing key: {k}")
+    errs += [f"missing key: {k}" for k in TOP if k not in d and f"missing key: {k}" not in errs]
     if errs:
         return errs, warns
+    if not d["brand_name"]:
+        errs.append("brand_name is empty")
+    if d.get("date") and not (len(d["date"]) == 10 and d["date"][4] == "-"):
+        errs.append("date must be YYYY-MM-DD")
     bt = d["buyer_type"]
     if bt not in ("b2b", "b2c"):
         errs.append("buyer_type must be 'b2b' or 'b2c'")
