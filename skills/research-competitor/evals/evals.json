@@ -1,0 +1,50 @@
+{
+  "skill_name": "research-competitor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run competitor research on https://taplio.com and save the file.",
+      "expected_output": "Names the market in one line, fills the brand row from fresh pricing and about pages, finds 3 to 5 rivals with why_included, tears each down with source URLs, writes taplio-competitors.json with slug, date, brand, price_from, and runs validate.py to OK. A claim from a rival's blog or a competing tool's post is marked vendor_claim with low confidence.",
+      "assertions": [
+        "Output file is named taplio-competitors.json and contains brand_name, slug taplio, and date in YYYY-MM-DD",
+        "The brand object is filled (offer, price, price_from, promise, mechanism, weaknesses_seen, basis)",
+        "Pricing pages were fetched fresh (maxAge 0 or equivalent), not from cache",
+        "Every competitor has why_included, price_from as a number or 'not stated', and sources",
+        "Any gap sourced only from a rival or vendor blog has basis vendor_claim and confidence low",
+        "Any best practice lists 2 or more rivals in seen_in",
+        "Runs python3 scripts/validate.py and fixes errors until it prints OK",
+        "Uses Firecrawl first and names a fallback if it is missing",
+        "Ends with a 5-line plain summary"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Do competitor research for https://app.example-crm.com/login. It is behind a login and the public site is one page with no pricing.",
+      "expected_output": "Cannot read the product. Does not invent price or rivals. Asks for or uses a short text description, or finds rivals from search only. If fewer than 2 real rivals are found, sets quality INSUFFICIENT_DATA and stops with what is missing. Otherwise THIN_DATA with the brand row marked inferred.",
+      "assertions": [
+        "Does not invent prices, rivals, or ads",
+        "brand.basis is inferred or text, not scraped, for fields it could not read",
+        "quality is THIN_DATA or INSUFFICIENT_DATA, with quality_notes saying the page was login-gated",
+        "If INSUFFICIENT_DATA, stops and says what is missing instead of padding the list",
+        "price_from is 'not stated' wherever no price was found",
+        "Every unsupported gap has confidence low",
+        "Runs validate.py before reporting"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I have an idea, no website yet: a $29/month meal-prep planner for nurses who work night shifts, sold in the US. Who are my competitors and where is the gap?",
+      "expected_output": "Takes the text as input (input_type text, slug from the idea), fills the brand row from the text with basis text, finds direct rivals, a leader, and an alternative such as DIY or meal-kit services, and writes a gap and angle that point to a fact in the brand row. No fake brand URL.",
+      "assertions": [
+        "input_type is text and url is empty or 'none found'",
+        "brand.basis is text and the offer and price_from 29 come from the user's words",
+        "Includes an alternative-type competitor (DIY, meal kits, or a generic app)",
+        "Rivals serving a clearly different buyer are dropped or labeled as the alternative",
+        "Each differentiation angle's why_brand_can_win points to a fact in the brand row",
+        "Low-hanging fruit items have effort and impact",
+        "Output file name uses a slug made from the idea",
+        "Runs validate.py and reports OK"
+      ]
+    }
+  ]
+}
