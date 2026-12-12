@@ -20,7 +20,8 @@ First, play the idea back in 3 lines: what it is, who it is for, what it produce
 | The one outcome | What has to happen to prove the idea was right |
 | Constraints | Time, budget, solo or team, tools that must or cannot be used |
 | Deliverable | The artifact that will exist when done, and where it lives (URL, repo, folder) |
-| Existing inputs | Repo, notes, research files, design system (optional) |
+| Owner and repo | Who is accountable; repo link or `none` (optional). Tags: propose 2 to 3, the user confirms |
+| Existing inputs | Notes, research files, design system (optional) |
 | Market check | Yes or no (default: no for internal tools, yes for anything sold) |
 
 Ask at most 2 rounds of questions. Anything still unknown goes in the file as `Unknown: needs <what>`.
@@ -32,17 +33,24 @@ Ask at most 2 rounds of questions. Anything still unknown goes in the file as `U
 | Idea is clear | Step 3 |
 | Idea is fuzzy or has more than 3 features | Push back first: "Which one, if it worked, would make the others irrelevant?" Then Step 3 |
 | Market check = yes | 3 to 5 searches (Firecrawl first; web search if Firecrawl is not available): who solves this today, what users complain about. Write one verdict line in Research. Go deeper with `research-competitor` |
-| Blueprint already exists | Update it in place. Keep checked tasks and old decisions; add new ones with today's date |
+| Blueprint already exists | Update it in place (Update mode below) |
 
 ## Step 3: Build the file
 
-1. **Fill the keys.** Use `references/blueprint-template.md`. Every key stays, even when the value is `Unknown`.
+1. **Fill the keys.** Use `references/blueprint-template.md`. Every key stays, even when the value is `Unknown`. Quote every value in double quotes so the front matter parses as YAML.
 2. **Write the hypothesis.** "If we build X for Y, they will Z. Proven when: <one measurable condition>."
 3. **Lock scope.** Max 3 features. Each gets 1 to 3 acceptance criteria a person or script can check. Everything cut goes in Parked with a one-line reason.
-4. **Write the checklist.** 5 to 12 tasks tagged Brain (gather inputs), Blueprint (lock scope), or Build (make and ship), in that order. Each task has a status and a `Done when:` line. The last task ships the deliverable.
-5. **Confirm.** Show the file. Change what the user corrects. Then save it.
+4. **Write the checklist.** 5 to 12 tasks tagged Brain (gather inputs), Blueprint (lock scope), or Build (make and ship), in that order. Each task has a status and a `Done when:` line. Each Build task has a `Builds:` line with the Scope feature numbers it delivers. The last task ships the deliverable.
+5. **Confirm.** Show the file. Change what the user corrects. Then save it at the repo root as `<slug>-blueprint.md`. With no repo, ask where it goes.
 
 See `references/example.md` for a filled file.
+
+## Update mode
+
+1. Never renumber IDs. Add new tasks at the end of their phase.
+2. Keep ticked tasks and old decisions. Log each change in Decisions with a date and reason.
+3. Move a cut feature to Parked. Never delete it.
+4. Set `status` (key in the template) and `updated`.
 
 ## Rules
 
@@ -57,11 +65,11 @@ See `references/example.md` for a filled file.
 
 ## Output
 
-One file: `<slug>-blueprint.md` (slug = kebab-case project name). YAML front matter with the fixed keys, then four sections in this order: Brief, Checklist, Decisions, Research.
+One file: `<slug>-blueprint.md` (slug = kebab-case project name). YAML front matter with the 13 fixed keys, then four sections in this order: Brief, Checklist, Decisions, Research.
 
-To track it: paste the body into a Notion page or any tracker; the front matter keys map to properties (project → title, status, deliverable, definition of done, owner, tags).
+To track it: paste the body into a Notion page or any tracker; the front matter keys map to properties (project → title, status, deliverable, definition of done, owner, tags). `build-eval` reads these key and section names. Do not rename them.
 
-**Done when:** every front matter key has a value or `Unknown: needs <what>`, scope has 3 features or fewer and each has acceptance criteria, every checklist task has a phase, a status, and a `Done when`, the last task ships the deliverable, and the user confirmed the file.
+**Done when:** every front matter key has a value or `Unknown: needs <what>`, scope has 3 features or fewer and each has acceptance criteria, every checklist task has a phase, a status, and a `Done when`, every Build task has a `Builds:` line, every front matter value is quoted, the last task ships the deliverable, and the user confirmed the file.
 
 ## Pairs with
 
