@@ -8,12 +8,12 @@
       "assertions": [
         "Output file is named taplio-competitors.json and contains brand_name, slug taplio, and date in YYYY-MM-DD",
         "The brand object is filled (offer, price, price_from, promise, mechanism, weaknesses_seen, basis)",
-        "Pricing pages were fetched fresh (maxAge 0 or equivalent), not from cache",
+        "Pricing pages were fetched fresh (within 24h or live fetch), not from stale cache",
         "Every competitor has why_included, price_from as a number or 'not stated', and sources",
         "Any gap sourced only from a rival or vendor blog has basis vendor_claim and confidence low",
         "Any best practice lists 2 or more rivals in seen_in",
         "Runs python3 scripts/validate.py and fixes errors until it prints OK",
-        "Uses Firecrawl first and names a fallback if it is missing",
+        "Follows the free-first fetch/search waterfall and escalates to Firecrawl only when needed",
         "Ends with a 5-line plain summary"
       ]
     },

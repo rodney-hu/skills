@@ -1,6 +1,6 @@
 ---
 name: research-audience
-description: "Researches who a brand sells to and packages it as one JSON file: ICP (B2B or B2C), pains with cost of inaction, fears, desires, real quotes, and messaging elements (positioning, promise, angles, objections, hooks, CTAs). Uses Firecrawl by default. Use for audience research or messaging inputs for a brand; not for the brand itself (research-brand) or finished copy (copy-asset, copy-social)."
+description: "Researches who a brand sells to and packages it as one JSON file: ICP (B2B or B2C), pains with cost of inaction, fears, desires, real quotes, and messaging elements (positioning, promise, angles, objections, hooks, CTAs). Uses a free-first fetch/search waterfall and reuses cached brand pages, escalating to Firecrawl only for JS-heavy pages. Use for audience research or messaging inputs for a brand; not for the brand itself (research-brand) or finished copy (copy-asset, copy-social)."
 ---
 
 # Research Audience
@@ -19,6 +19,7 @@ Ask only for what is missing. Never invent facts.
 | Buyer type | `b2b` (a company buys) or `b2c` (a person buys). Infer if not given |
 | Focus offer | Which offer, if there is more than one |
 | Extra sources | Optional: call notes, surveys, tickets, review exports. Best source of real quotes |
+| Depth | Optional: `standard` (default) or `quick` (for batches and spec demos) |
 
 ## Step 2: Route
 
@@ -32,7 +33,7 @@ Ask only for what is missing. Never invent facts.
 
 ## Step 3: Steps
 
-1. **Research** with Firecrawl, per the playbook: the brand's site, review sites, communities. Save every quote with its URL. No Firecrawl: use web search and fetch, and note it in `quality_notes`.
+1. **Research (cache + free-first waterfall)** per the playbook: check `_cache/<slug>/` from `research-brand` first so you never re-scrape home, about, or pricing. Batch-fetch only missing buyer-language pages with `scripts/fetch_page.py --cache _cache/<slug> ...`, escalate only `ESCALATE_FIRECRAWL` URLs to `firecrawl scrape --only-main-content -o <path>`, and run review/community queries in parallel using built-in web search (0 Firecrawl credits). Save every quote with its URL. Note any unavailable escalated page in `quality_notes`.
 2. **Fill the ICP** (B2B or B2C), with "in their words" and "who to skip".
 3. **Map pains.** Each pain gets the fear under it, the desire it blocks, and the **cost of inaction** (money, time, risk, or status lost by waiting). Lead with the pain they say out loud.
 4. **Find 3 to 5 activation moments**: real events that make them say "I need help now".

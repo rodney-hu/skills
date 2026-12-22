@@ -1,12 +1,15 @@
 # Research playbook
 
-Default tool: **Firecrawl**. Use `firecrawl_search` to find rivals and pages, `firecrawl_map` to list a rival's pages, and `firecrawl_scrape` to read them. If Firecrawl is not connected, use web search and fetch instead and add `"Firecrawl not available"` to `quality_notes`.
+**Fetch waterfall (cache + free first, Firecrawl on escalation):**
+1. **Free web search for discovery & reviews:** Use built-in web search (0 Firecrawl credits) in parallel for competitor discovery, G2/Capterra lists, and Reddit threads. Reuse `_cache/<slug>/` files if `research-brand` or `research-audience` already ran. If you must use `firecrawl search`, run `firecrawl search-feedback <id> --rating good --silent &` to refund 1 credit.
+2. **Parallel free page fetch:** Batch-fetch rival pricing and about/offer pages in one call via `python3 scripts/fetch_page.py --cache _cache/<slug> --max-age-hours 24 "<rival1-pricing>" "<rival1-about>" ...`. Skip `firecrawl map` on rival domains unless you cannot find their pricing or offer URL from search.
+3. **Escalate only when needed:** Run `firecrawl scrape "<url>" --only-main-content -o <cached-path>` (with `maxAge: 0` for pricing pages) only for URLs that print `ESCALATE_FIRECRAWL`. If Firecrawl is unavailable, add `"Firecrawl not available"` to `quality_notes`.
 
-Budget: about 15 searches and 15 scrapes. Spend them on depth for 3 to 5 rivals, not breadth across 10.
+**Budget:** `standard`: up to 10 searches and 10 page fetches (3 to 5 rivals). `quick`: up to 6 searches and 6 page fetches (3 rivals, pricing + about/landing). Spend budget on depth for 3 to 5 rivals, not breadth across 10.
 
-Fetch pricing pages live (`maxAge: 0` in Firecrawl). A cached page can be a day old. Skip the home page unless you need the promise: it is long and repeats testimonials.
+Reuse cached pricing pages if under 24 hours old (`--max-age-hours 24`); otherwise fetch live so prices stay current. Skip the home page unless you need the promise: it is long and repeats testimonials.
 
-Some sites (Reddit, for one) cannot be scraped by Firecrawl. Use the search excerpt as the source, say so in `quality_notes`, and do not quote beyond the excerpt.
+Some sites (Reddit, for one) cannot be scraped directly. Use the web search excerpt as the source, say so in `quality_notes`, and do not quote beyond the excerpt.
 
 ## 1. Find competitors
 

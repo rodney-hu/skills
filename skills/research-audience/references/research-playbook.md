@@ -1,12 +1,16 @@
 # Research playbook
 
-Default tool: **Firecrawl**. Use `firecrawl_search` to find pages and `firecrawl_scrape` to read them (markdown). Use `firecrawl_map` on the brand's site to list its pages before scraping. If Firecrawl is not connected, use web search and fetch instead and add `"Firecrawl not available"` to `quality_notes`.
+**Fetch waterfall (cache + free first, Firecrawl on escalation):**
+1. **Reuse cache first:** Check `_cache/<slug>/` (created by `research-brand`). Read `_cache/<slug>/urls.json` and any cached `home`, `about`, or `pricing` `.md` files instead of re-fetching them.
+2. **Free parallel fetch:** For missing high-signal pages (testimonials, case studies, FAQ), run `python3 scripts/fetch_page.py --cache _cache/<slug> "<url1>" "<url2>" ...` in one parallel batch. Only pass `--discover` if `_cache/<slug>/urls.json` does not exist.
+3. **Escalate only when needed:** Run `firecrawl scrape "<url>" --only-main-content -o <cached-path>` only for URLs that print `ESCALATE_FIRECRAWL` (JS-rendered, `<250` words, or bot-blocked). If Firecrawl is unavailable, add `"Firecrawl not available"` to `quality_notes`.
+4. **Free web search:** Use built-in web search (0 Firecrawl credits) in parallel for all review-site and community queries (G2, Capterra, Trustpilot, Reddit, YouTube, LinkedIn). If you must use `firecrawl search`, run `firecrawl search-feedback <id> --rating good --silent &` to refund 1 credit.
 
-Budget: about 10 searches and 10 scrapes. Stop early once you have 8+ good verbatim quotes and the pains are clear.
+**Budget:** `standard`: up to 6 page fetches and 8 searches. `quick`: up to 3 page fetches and 4 searches. Stop early once you have 8+ good verbatim quotes (`quick`: 4+ quotes) and the pains are clear.
 
-## 1. Brand website (always)
+## 1. Brand website (reuse cache first)
 
-Map the site, then scrape the pages most likely to hold buyer language:
+Read `_cache/<slug>/urls.json` (or run `fetch_page.py --discover` if missing). Reuse cached home, about, and pricing files, then batch-fetch only the missing pages most likely to hold buyer language:
 
 | Page | What to pull |
 |---|---|

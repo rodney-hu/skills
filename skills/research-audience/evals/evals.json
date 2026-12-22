@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Research the audience for https://example-coaching.com. I already ran research-brand: the file is acme-coaching-brand.json. Buyer is b2c.",
-      "expected_output": "Should read the brand file, skip the light brand read, research with Firecrawl (fallback web search), and write acme-coaching-audience.json that passes scripts/validate.py.",
+      "expected_output": "Should read the brand file and reuse cached brand pages in _cache/<slug>/, skip the light brand read, run free-first search/fetch (escalating to Firecrawl only if needed), and write acme-coaching-audience.json that passes scripts/validate.py.",
       "assertions": [
         "Output is one JSON file named <slug>-audience.json",
         "Uses brand_name, slug, date (YYYY-MM-DD), and brand_input 'brand_file'; no 'brand' key",

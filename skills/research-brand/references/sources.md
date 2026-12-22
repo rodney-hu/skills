@@ -2,9 +2,13 @@
 
 How to pull each source. All of them fill the same template: `brand-profile-template.md`.
 
-**Default tool: Firecrawl.** Use `firecrawl_map` to list a site's pages, `firecrawl_scrape` (markdown) to read them, and `firecrawl_search` to find pages and cached snippets. If Firecrawl is not connected, use web search and fetch instead and add `"Firecrawl not available"` to `quality_notes`.
+**Fetch waterfall (free first, Firecrawl on escalation):**
+1. **Cache + free parallel fetch:** Run `python3 scripts/fetch_page.py --cache _cache/<slug> --discover "<url>"` to save clean markdown to `_cache/<slug>/` and discover internal pages into `_cache/<slug>/urls.json` (from homepage links and `/sitemap.xml`). Then batch-fetch the selected key pages in one parallel call: `python3 scripts/fetch_page.py --cache _cache/<slug> "<url1>" "<url2>" ...`.
+2. **Escalate only when needed:** For any URL that prints `ESCALATE_FIRECRAWL` (JS-rendered, `<250` words, or bot-blocked), run `firecrawl scrape "<url>" --only-main-content -o <cached-path>`. Only run `firecrawl map "<url>"` if `urls.json` found fewer than 3 pages.
+3. **Free web search:** Use built-in web search (0 Firecrawl credits) for thin pages, LinkedIn/YouTube snippets, and reviews. If you must use `firecrawl search`, run `firecrawl search-feedback <id> --rating good --silent &` to refund 1 credit.
+4. **Read from disk selectively:** Inspect cached `.md` files rather than dumping raw scrapes into chat history. If Firecrawl is unavailable for an escalated page, add `"Firecrawl not available"` to `quality_notes`.
 
-**Budget:** about 8 scrapes and 5 searches. Stop early once Offer, Niche, Voice, and Proof are clear and you have 3 observations.
+**Budget:** `standard`: up to 6 page fetches and 3 searches. `quick`: up to 4 page fetches and 2 searches. Stop early once Offer, Niche, Voice, and Proof are clear and you have 3 observations.
 
 **Save sources as you go.** Every voice line, proof point, and observation needs its URL.
 
@@ -14,7 +18,7 @@ If a fetch returns thin text (under ~500 words, common on JavaScript-heavy pages
 
 ## Website
 
-**Map the site first,** then scrape in order: home, `/about`, `/services` or `/products` or `/solutions`, `/pricing`, one sales or landing page linked from the main CTA, `/blog` (titles only).
+**Discover pages first (`--discover`),** then batch-fetch in order: home, `/about`, `/services` or `/products` or `/solutions`, `/pricing`, one sales or landing page linked from the main CTA, `/blog` (titles only). In `quick` mode, fetch home, `/about`, `/pricing`, and one offer page.
 
 | Section | Best place to look |
 |---|---|

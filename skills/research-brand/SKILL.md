@@ -1,6 +1,6 @@
 ---
 name: research-brand
-description: "Researches a company or creator and writes a Brand Profile (offer, niche, voice, proof, where we are relevant) plus a JSON handoff file. Uses Firecrawl by default. Use when researching a brand before outreach, copy, or a campaign brief; not for audience personas or messaging (use research-audience), competitors (use research-competitor), or design tokens (use design-system)."
+description: "Researches a company or creator and writes a Brand Profile (offer, niche, voice, proof, where we are relevant) plus a JSON handoff file. Uses a free-first fetch/search waterfall with Firecrawl escalation for JS-heavy pages. Use when researching a brand before outreach, copy, or a campaign brief; not for audience personas or messaging (use research-audience), competitors (use research-competitor), or design tokens (use design-system)."
 ---
 
 # Research Brand
@@ -19,6 +19,7 @@ Ask only for what is missing.
 | Brand name | Optional. Helps when the name is common or the page is thin |
 | Our angle | Optional. What we offer them (e.g. "funnel build"), so Relevance points at it |
 | Extra sources | Optional. A second URL, sales page, or pasted copy |
+| Depth | Optional. `standard` (default, up to 6 pages) or `quick` (3 to 4 pages, for batches and spec demos) |
 | Design layer | Optional. "Add design" also runs `design-system` on the same site |
 
 ## Step 2: Route
@@ -33,7 +34,7 @@ Ask only for what is missing.
 
 ## Step 3: Steps
 
-1. **Fetch with Firecrawl.** Map the site, then scrape the pages `sources.md` lists. Search when a page is thin. If Firecrawl is not connected, use web search and fetch, and note it in `quality_notes`.
+1. **Fetch (free-first waterfall).** Run `scripts/fetch_page.py --cache _cache/<slug> --discover <url>` to discover key pages (`urls.json`) and fetch them in parallel. Escalate only `ESCALATE_FIRECRAWL` URLs to `firecrawl scrape --only-main-content -o <path>`. Use built-in web search when a page is thin. Keep `_cache/<slug>/` next to the output JSON so downstream research skills reuse it. If Firecrawl is unavailable for an escalated page, note it in `quality_notes`.
 2. **Offer.** What they sell, price hint, named method (if any), main call to action.
 3. **Niche.** The market, who they serve in their own words, how they claim to be different.
 4. **Voice.** Rate the 5 dials, write do's and don'ts, copy 3 real lines word for word, assign one archetype.
