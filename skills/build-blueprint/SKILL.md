@@ -40,7 +40,7 @@ Ask at most 2 rounds of questions. Anything still unknown goes in the file as `U
 1. **Fill the keys.** Use `references/blueprint-template.md`. Every key stays, even when the value is `Unknown`. Quote every value in double quotes so the front matter parses as YAML.
 2. **Write the hypothesis.** "If we build X for Y, they will Z. Proven when: <one measurable condition>."
 3. **Lock scope.** Max 3 features. Each gets 1 to 3 acceptance criteria a person or script can check. Everything cut goes in Parked with a one-line reason, or in Out of scope. Never drop a feature unnamed.
-4. **Write the checklist.** 5 to 12 tasks tagged Brain (gather inputs), Blueprint (lock scope), or Build (make and ship), in that order. Each task has a status and a `Done when:` line. Each Build task has a `Builds:` line with the Scope feature numbers it delivers. The last task ships the deliverable.
+4. **Write the checklist.** 5 to 12 tasks tagged Brain (gather inputs), Blueprint (lock scope), or Build (make and ship), in that order. Each task has a status and a `Done when:` line. Each Build task has a `Builds:` line with the Scope feature numbers it delivers. The last task ships the deliverable. **Big build** (a login, a database, or more than one screen): include a Blueprint task to pick the layout, a Blueprint task to map the data and tools, a first Build task for the base (login, database, tests; its `Builds:` is `none`), then one Build task per feature.
 5. **Confirm.** Show the file. Change what the user corrects. Then save it at the repo root as `<slug>-blueprint.md`. With no repo, ask where it goes.
 
 See `references/example.md` for a filled file.
