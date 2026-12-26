@@ -4,21 +4,17 @@ Turn whatever style input you have into the same small token set, then build wit
 
 ## Token set
 
-`bg`, `surface`, `border`, `text`, `textMuted`, `accent`, `accentLight`, `accentDim`, `fontHeading`, `fontBody`, `radius`.
-
-## CSS variables
-
-Write the tokens once on `:root` (a `<style>` block in HTML, an inline style block in JSX). The section library reads these names:
+Write the tokens once on `:root` (a `<style>` block in HTML, an inline style block in JSX). These are the only names. Blocks, templates, and `scripts/check_funnel.py` read them.
 
 ```css
 :root {
-  --bg:#09090b; --surface:#18181b; --border:#27272a; --text:#fafafa; --muted:#a1a1aa;
-  --accent:#6366f1; --accent-fg:#ffffff; --radius:12px;
+  --bg:#fbfbfa; --surface:#f1f2f1; --border:#dcdfdd; --text:#16181d; --muted:#5a5f68;
+  --accent:#1f4fd8; --accent-fg:#ffffff; --radius:10px;
   --font-heading:system-ui; --font-body:system-ui;
 }
 ```
 
-`--accent-fg` is the text color on the accent button: white or near-black, whichever passes 4.5:1.
+These values are also the default when no style is given: light, quiet, one blue. `--accent-fg` is the text color on the button: white or near-black, whichever passes 4.5:1.
 
 ## Sources, in priority order
 
@@ -28,33 +24,22 @@ Write the tokens once on `:root` (a `<style>` block in HTML, an inline style blo
 | Inspiration URL | `firecrawl_scrape` with `branding` and `screenshot` formats. Fallback: WebFetch the page and read CSS colors and fonts, or ask for a screenshot |
 | Screenshot | Read colors, type style, spacing, and corner shape by eye. Name the hexes you pick |
 | Plain description ("warm, calm, light, serif headlines") | Pick tokens that match. State your picks in the handoff |
-| Nothing | Default below |
+| Nothing | The default above |
 
 Copy the look, never the brand: no logos, product names, or images from an inspiration site.
 
-## Default (dark zinc)
+A picked style starts from the subject. Take colors from the offer's own world (sea, paper, steel, clay), not from a stock palette.
 
-`bg #09090b`, `surface #18181b`, `border #27272a`, `text #fafafa`, `textMuted #a1a1aa`, `accent #6366f1`, system sans for both fonts, `radius 12px`.
-
-## Deriving accent shades
-
-| Token | Rule |
-|---|---|
-| `accentLight` | Accent lightened about 15% |
-| `accentDim` | Accent at 12% opacity |
-| `border` (when not given) | Accent at 15% opacity on dark themes; `rgba(0,0,0,0.08)` on light |
-
-## Light themes
-
-When the input is light, swap the base and keep the accent:
+## Dark themes
 
 ```css
---bg: #fafaf8; --surface: #f2f1ed; --border: rgba(0,0,0,0.08);
---text: #1a1a18; --text-muted: #6b6760;
+--bg:#101114; --surface:#191b1f; --border:#2b2e34; --text:#f3f3f1; --muted:#a3a7ae;
 ```
 
-Check body text on `bg` and button text on `accent` meet 4.5:1 contrast.
+Keep the accent, then check it again: text on `--accent` and any accent-colored text on `--bg` both need 4.5:1.
+
+`--border` not given: the text color at 12% opacity.
 
 ## Templates
 
-When a template has its own CSS variables (for example `--gold` in `challenge-landing.jsx`), map the token set onto those variables. Leave the template's layout alone.
+When a template has extra variables, map the token set onto them. Leave the template's layout alone.

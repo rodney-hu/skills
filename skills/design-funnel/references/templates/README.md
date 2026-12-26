@@ -1,6 +1,6 @@
 # Funnel templates
 
-Drop your funnel templates here. The skill lists this folder at build time and starts from the closest match.
+Drop your funnel templates here. The skill uses one when you name it or ask for a quick start.
 
 ## What to drop
 
@@ -27,7 +27,8 @@ For code templates, add a short header comment so the skill can match it:
 2. Keeps the layout, section order, and components.
 3. Restyles it with the style input (`../style-tokens.md`).
 4. Puts every word in one `CONTENT` object: given copy first, then `// MOCK`, then `[PLACEHOLDERS]`.
-5. Says which template it used in the handoff.
+5. Changes the custom part, so two builds never match (`../layouts.md`).
+6. Says which template it used in the handoff.
 
 If the user names a template, use it even if the type differs, and adapt the pages.
 

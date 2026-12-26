@@ -1,40 +1,76 @@
 # Design rules
 
-Taste rules every build follows, so pages look the same quality every time. Colors and fonts come from the style input; these rules decide everything else.
+The house look is calm: few words, one idea at a time, a lot of space, small smooth movement. Colors and fonts come from the style input. The page's shape comes from `layouts.md`. These rules decide everything else.
+
+## Words
+
+Hard limits. They are house rules, not research.
+
+| Part | Most words |
+|---|---|
+| Headline (H1, H2) | 10 |
+| Subhead | 20 |
+| Bullet, step title | 10 |
+| Step or card text | 20 |
+| Section text (`body`, `bio`) | 40 |
+| Button | 5 |
+| FAQ answer, quote | 40 |
+
+| Page | Most words in total | Most sections (footer not counted) |
+|---|---|---|
+| Opt-in, waitlist | 120 | 3 |
+| Thank-you, confirmed, calendar, replay, checkout | 80 | 2 |
+| Bridge, webinar, quiz, application, demo request, episode | 200 | 4 |
+| Offer page | 350 | 6 |
+| Sales page | 1,200 | 13 |
+
+Example text inside the custom part (a sample email, a receipt) has its own limit: 60 words. The footer, error text, and thank-you view do not count toward the page.
+
+- Say a thing once. If a line repeats the headline, cut it.
+- Delete a section before you shrink its text.
+- Given copy over a limit goes to `copy-edit` to cut (SKILL.md, Step 3).
+
+## Space
+
+- One idea per screen. A visitor should see one headline and one thing to look at.
+- Sections: `py-24 md:py-40 px-6`. Heading to content: `mb-10 md:mb-16`. Between items: `gap-8` or more.
+- Use only Tailwind steps 2, 4, 6, 8, 10, 12, 16, 24, 32, 40.
+- Widths: wide `max-w-6xl`, text `max-w-xl`, form `max-w-md`.
+- Separate with space first, a hairline second, a box last. At most one boxed element per section.
 
 ## Type
-- H1 `text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]`. H2 `text-2xl md:text-4xl font-bold`. H3 `text-lg md:text-xl font-semibold`. Body `text-base md:text-lg leading-relaxed`. Small `text-sm`.
-- Two fonts max (heading, body). Weights: 400, 600, 700.
-- Line length 45 to 75 characters: text blocks `max-w-2xl`. Left-align anything longer than 3 lines.
-- No all-caps except eyebrow labels (`text-xs tracking-widest uppercase`).
 
-## Space (8px grid)
-- Use only Tailwind steps 2, 4, 6, 8, 12, 16, 24.
-- Section `py-16 md:py-24 px-6`. Inside a section: heading to content `mb-8 md:mb-12`, between items `gap-6`.
-- Widths: wide `max-w-5xl`, text `max-w-2xl`, form `max-w-md`. All `mx-auto`.
+- H1 `text-4xl md:text-6xl leading-[1.05] tracking-tight`. A layout may go bigger from `md:` up. H2 `text-3xl md:text-5xl leading-[1.1]`. H3 `text-lg md:text-xl`. Body `text-base md:text-lg leading-relaxed`. Smallest text is 14px.
+- Two fonts at most. Two weights at most, plus one for buttons.
+- `text-wrap: balance` on headlines. No headline ends on a single word.
+- Left-align anything longer than 2 lines.
 
 ## Color
-- 60% `--bg`, 30% `--surface`, 10% `--accent`. One accent only.
-- Accent goes on the primary button, one key word in the H1, and small icons. Nowhere else.
-- Body text 4.5:1 contrast on its background; button text 4.5:1 on accent.
 
-## Rhythm
-- Alternate `--bg` and `--surface` between sections. No two same-color sections in a row.
-- One section, one idea. Opt-in page: hero, 3 bullets, proof. Max 7 sections on any page.
-- Order: promise, proof, how it works, offer, risk reversal (guarantee, FAQ), final CTA.
+- One accent. It goes on the main button and in the custom part. Nowhere else.
+- One background for the whole page. Change it once at most, where the story turns. No light and dark stripes.
+- Text on every background, and button text on the accent: 4.5:1 or more.
 
-## Components
-- Primary button: `bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4 font-semibold`, hover `brightness-110`, `transition 150ms`. One style, one label per page.
-- CTA placement: above the fold, after proof, after the offer, at the end.
-- Card: `bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] p-6`. No shadow on dark themes; `shadow-sm` on light.
-- Logo: inspect contrast against the header background; place dark-ink transparent logos on a light surface or light crest plate, never directly on a dark fill.
-- Images: sized box (`aspect-video` or `aspect-square`) with `{IMAGE: what it shows}`. Avatars 48px round.
-- Hero focal imagery: when a hero uses a focal background image, keep the subject unobstructed instead of covering it with a right-side summary card.
-- Icons: one set, 20 to 24px, or a plain check mark. No emoji.
-- Motion: hover and color transitions only.
+## Parts
 
-## Never
-- More than one accent color, gradient text, shadows on dark, centered paragraphs longer than 3 lines, 2+ columns at 375px, a form with more fields than the goal needs.
+- Main button: `bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4`. One style and one label per page.
+- CTA: visible on the first screen and at the end. Longer pages add one after proof and one after the price.
+- Form fields have a visible label above them. Ask only for what the next step needs.
+- Logo: check its contrast against the header. A dark see-through logo needs a light surface.
+- Images: sized box, `alt` text, `{IMAGE: what it shows}` until a real one exists. A hero photo keeps its subject clear: nothing on top of it.
+- Real proof only. No proof given: use `[PLACEHOLDER]` in a working draft. In a page that will be shown to people, leave the section out and list it in the handoff.
+- Movement: `motion.md`.
+
+## Signs of a generic page (never)
+
+- A small caps label above every heading
+- Three equal cards in a row as the default answer
+- Everything centered, all the way down
+- Icon in a tinted square, star or sparkle marks, emoji, pill badges
+- Gradient text, glow, purple-to-blue backgrounds
+- Numbers like 01, 02, 03 on things that are not in order
+- Trust rows that say nothing ("Free. Simple. No fluff.")
 
 ## Check before handoff
-Type scale used · spacing from the 8px steps · one accent · sections alternate · one primary button style · CTA after proof · logo contrast checked against header · hero focal subject unobstructed · no horizontal scroll at 375px.
+
+Word limits kept · one idea per screen · section count kept · one background, one accent · one button style, one CTA target · layout and custom part named, not a repeat · none of the generic signs · labels on every field · contrast 4.5:1 · logo contrast checked · hero subject clear · movement works, and "reduce motion" shows everything at once · no sideways scroll at 375px · `scripts/check_funnel.py` passes.

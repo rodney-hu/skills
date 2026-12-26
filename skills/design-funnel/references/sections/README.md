@@ -1,37 +1,45 @@
 # Section library
 
-Tested blocks to build pages from. Compose a page from these instead of inventing layouts. Each block has 2 to 3 variants (A, B, C) in Tailwind markup, using the style tokens as CSS variables.
+Tested parts to build pages from. They set spacing, slots, and behavior. The page's shape comes from `../layouts.md`, so move and resize parts to fit it. Do not stack them all centered.
 
 ## Use
 
-1. Pick blocks for the page from the recipe below, in order.
-2. Pick one variant per block. Same variant family on a page (A with A) keeps it consistent.
-3. Convert: JSX uses `className` and `{CONTENT.x.y}` for each `{{x.y}}`. HTML keeps `class` and renders `{{x.y}}` from `CONTENT`.
-4. Alternate section backgrounds (`--bg`, `--surface`) per `../design-rules.md`.
-5. Each block lists its `CONTENT` slots. Add them to the page's CONTENT object.
+1. Take the parts for the page from the recipe below, in order. Drop any part with nothing real to say.
+2. Convert: JSX uses `className` and `{CONTENT.x.y}` for each `{{x.y}}`. HTML keeps `class` and renders `{{x.y}}` from `CONTENT`. A page that will be deployed uses plain CSS with the same values (`../build-rules.md`).
+3. Each file lists its `CONTENT` slots. Those are the only slot names. `../page-schemas.md` maps other names onto them.
+4. Tokens: `--bg --surface --border --text --muted --accent --accent-fg --radius --font-heading --font-body` from `../style-tokens.md`.
+5. `data-reveal` marks what fades up (`../motion.md`).
 
-## Tokens
+## Parts
 
-Set on `:root` from the style input (`../style-tokens.md`): `--bg --surface --border --text --muted --accent --accent-fg --radius`, plus `--font-heading --font-body`.
-
-## Blocks
-
-| File | Blocks |
+| File | Parts |
 |---|---|
 | `hero.md` | hero (3), nav (1) |
-| `capture.md` | email opt-in form (2), thank-you steps (1) |
-| `proof.md` | stats (1), quotes (2), logos (1) |
-| `offer.md` | how it works / days (2), what's inside (2), author (1), pricing (2), guarantee (1) |
-| `close.md` | FAQ (1), final CTA (2), footer (1) |
-| `media.md` | video (1), calendar (1) |
+| `capture.md` | email form (2), application form (1), thank-you steps (1), confirmed (1) |
+| `story.md` | problem, why others fail, fit |
+| `proof.md` | stats, quotes (2), logos |
+| `offer.md` | steps (2), what's inside, bonuses, author, pricing (2), guarantee, checkout |
+| `media.md` | video, calendar, episodes, quiz |
+| `close.md` | FAQ, final CTA (2), footer |
 
 ## Recipes
 
-| Page | Blocks, in order |
+The custom part (`../layouts.md`) goes right after the hero, or inside it. Limits are in `../design-rules.md`.
+
+| Page | Parts, in order |
 |---|---|
-| Opt-in | hero-B, bullets (hero-B), quotes, footer |
+| Opt-in | hero-B, custom part, final CTA-B, footer |
+| Waitlist | hero-A, custom part, final CTA-B, footer |
 | Thank-you | thank-you steps, footer |
-| Challenge / offer page | hero-A, how-it-works, quotes, author, final CTA-A, footer |
-| VSL bridge | hero-C, video, quotes, final CTA-B, footer |
-| Booking | video, stats, calendar, footer |
-| Sales page | hero-A, how-it-works, what's inside, quotes, pricing, guarantee, FAQ, final CTA-B, footer |
+| Bridge / VSL | video, quotes, final CTA-A, footer |
+| Calendar | calendar, footer |
+| Confirmed | confirmed, footer |
+| Webinar registration | hero-B, steps-A, author, final CTA-B, footer |
+| Replay | video, final CTA-A, footer |
+| Episode | episodes, final CTA-A, footer |
+| Quiz or audit | quiz, result (in `media.md`), footer |
+| Application | hero-C, fit, application form, footer |
+| Demo request | hero-C, custom part, quotes, application form, footer |
+| Challenge / offer page | hero-B, steps-A, quotes, author, final CTA-B, footer |
+| Sales page | hero-C, problem, why others fail, steps-B, quotes, inside, bonuses, fit, pricing, guarantee, FAQ, final CTA-A, footer |
+| Checkout | checkout, footer |

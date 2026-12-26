@@ -1,89 +1,85 @@
-# Offer blocks
+# Offer parts
 
-Slots: `steps.label`, `steps.items[{title,teaser}]`, `inside.items[{title,result}]`, `author.{name,title,bio}`, `pricing.{price,anchor,items[],cta}`, `guarantee.{title,body}`.
+Slots: `steps.{headline,items[{title,teaser}]}`, `inside.{headline,items[{title,result,value}]}`, `bonuses.{headline,items[{title,result}]}`, `author.{name,title,bio,image}`, `pricing.{headline,price,anchor,items[],cta,plan:{price,cta}}`, `guarantee.{headline,body}`, `checkout.{headline,item,price,button,note}`.
 
-## steps-A: numbered list (days, modules, steps)
+## steps-A: a path (days, modules, anything in order)
 ```html
-<section class="bg-[var(--bg)] px-6 py-16 md:py-24">
-  <div class="max-w-2xl mx-auto">
-    <h2 class="text-2xl md:text-4xl font-bold mb-8 md:mb-12">{{steps.label}}</h2>
-    <ol class="space-y-6">
-      <li class="flex gap-6"><span class="text-[var(--accent)] font-bold">01</span><div><h3 class="text-lg md:text-xl font-semibold">{{steps.items[0].title}}</h3><p class="text-[var(--muted)]">{{steps.items[0].teaser}}</p></div></li>
-      <!-- repeat -->
+<section class="px-6 py-24 md:py-40">
+  <div class="max-w-xl mx-auto">
+    <h2 class="text-3xl md:text-5xl font-semibold leading-[1.1] mb-10 md:mb-16">{{steps.headline}}</h2>
+    <ol class="border-l border-[var(--border)] space-y-12">
+      <li data-reveal class="pl-8"><h3 class="text-lg md:text-xl font-semibold mb-2">{{steps.items[0].title}}</h3><p class="text-[var(--muted)]">{{steps.items[0].teaser}}</p></li>
     </ol>
   </div>
 </section>
 ```
 
-## steps-B: 3 columns
+## steps-B: heading left, steps right
 ```html
-<section class="bg-[var(--bg)] px-6 py-16 md:py-24">
-  <div class="max-w-5xl mx-auto">
-    <h2 class="text-2xl md:text-4xl font-bold mb-8 md:mb-12 text-center">{{steps.label}}</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] p-6"><p class="text-[var(--accent)] font-bold mb-2">1</p><h3 class="text-lg md:text-xl font-semibold mb-2">{{steps.items[0].title}}</h3><p class="text-[var(--muted)]">{{steps.items[0].teaser}}</p></div>
-      <!-- repeat for 3 -->
-    </div>
+<section class="px-6 py-24 md:py-40">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 md:gap-24">
+    <h2 class="md:w-1/2 md:sticky md:top-24 self-start text-3xl md:text-5xl font-semibold leading-[1.1]">{{steps.headline}}</h2>
+    <ol class="md:w-1/2 space-y-16"><li data-reveal><h3 class="text-lg md:text-xl font-semibold mb-2">{{steps.items[0].title}}</h3><p class="text-[var(--muted)]">{{steps.items[0].teaser}}</p></li></ol>
   </div>
 </section>
 ```
 
-## inside-A: checklist with results
+## inside
 ```html
-<section class="bg-[var(--surface)] px-6 py-16 md:py-24">
-  <div class="max-w-2xl mx-auto">
-    <h2 class="text-2xl md:text-4xl font-bold mb-8 md:mb-12">{{inside.label}}</h2>
-    <ul class="space-y-6">
-      <li class="flex gap-4"><span class="text-[var(--accent)]">✓</span><div><strong>{{inside.items[0].title}}</strong><p class="text-[var(--muted)]">{{inside.items[0].result}}</p></div></li>
-      <!-- repeat -->
-    </ul>
+<section class="px-6 py-24 md:py-40">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-5xl font-semibold leading-[1.1] mb-10 md:mb-16">{{inside.headline}}</h2>
+    <dl class="divide-y divide-[var(--border)]"><div data-reveal class="py-6 flex flex-col md:flex-row gap-2 md:gap-24"><dt class="md:w-1/2 font-semibold">{{inside.items[0].title}}</dt><dd class="md:w-1/2 text-[var(--muted)]">{{inside.items[0].result}}</dd></div></dl>
   </div>
 </section>
 ```
+`inside.items[].value` is optional, for an offer stack with real prices.
 
-## inside-B: stacked cards (offer stack)
-```html
-<section class="bg-[var(--surface)] px-6 py-16 md:py-24">
-  <div class="max-w-2xl mx-auto space-y-4">
-    <h2 class="text-2xl md:text-4xl font-bold mb-8">{{inside.label}}</h2>
-    <div class="bg-[var(--bg)] border border-[var(--border)] rounded-[var(--radius)] p-6 flex justify-between gap-4"><div><h3 class="font-semibold">{{inside.items[0].title}}</h3><p class="text-[var(--muted)]">{{inside.items[0].result}}</p></div><span class="text-[var(--muted)]">{{inside.items[0].value}}</span></div>
-    <!-- repeat -->
-  </div>
-</section>
-```
+## bonuses
+Same shape as `inside`, with `bonuses.*`. Only real bonuses.
 
 ## author
 ```html
-<section class="bg-[var(--bg)] px-6 py-16 md:py-24">
-  <div class="max-w-2xl mx-auto flex flex-col md:flex-row gap-6 items-start">
-    <div class="w-24 h-24 shrink-0 rounded-full bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-sm text-[var(--muted)]">{IMAGE: headshot}</div>
-    <div><h2 class="text-2xl md:text-4xl font-bold">{{author.name}}</h2><p class="text-[var(--accent)] mb-4">{{author.title}}</p><p class="text-[var(--muted)]">{{author.bio}}</p></div>
+<section class="px-6 py-24 md:py-40">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 md:gap-24 md:items-end">
+    <div class="w-full md:w-1/3 aspect-[4/5] bg-[var(--surface)] rounded-[var(--radius)] flex items-center justify-center text-sm text-[var(--muted)]">{{author.image}}</div>
+    <div class="md:w-1/2"><h2 class="text-3xl md:text-5xl font-semibold leading-[1.1] mb-2">{{author.name}}</h2><p class="text-[var(--muted)] mb-6">{{author.title}}</p><p>{{author.bio}}</p></div>
   </div>
 </section>
 ```
 
-## pricing-A: single card
+## pricing-A: one price
 ```html
-<section class="bg-[var(--bg)] px-6 py-16 md:py-24">
-  <div class="max-w-md mx-auto bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] p-6 text-center">
-    <p class="text-[var(--muted)] line-through">{{pricing.anchor}}</p>
-    <p class="text-4xl md:text-6xl font-bold mb-6">{{pricing.price}}</p>
-    <ul class="space-y-2 text-left mb-8"><li class="flex gap-4"><span class="text-[var(--accent)]">✓</span>{{pricing.items[0]}}</li><!-- repeat --></ul>
-    <a href="[CHECKOUT_LINK]" class="block w-full bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4 font-semibold hover:brightness-110">{{pricing.cta}}</a>
+<section class="px-6 py-24 md:py-40">
+  <div class="max-w-md mx-auto">
+    <h2 class="text-3xl md:text-5xl font-semibold leading-[1.1] mb-10">{{pricing.headline}}</h2>
+    <p class="text-5xl md:text-7xl font-semibold tracking-tight mb-2">{{pricing.price}}</p>
+    <p class="text-[var(--muted)] mb-8">{{pricing.anchor}}</p>
+    <ul class="space-y-4 mb-10"><li>{{pricing.items[0]}}</li></ul>
+    <a data-cta="primary" href="[CHECKOUT_LINK]" class="block w-full text-center bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4 font-semibold">{{pricing.cta}}</a>
   </div>
 </section>
 ```
-`pricing.anchor` and `price` are `[PRICE]` placeholders unless given.
+`price` and `anchor` are `[PRICE]` placeholders unless given. The anchor is a true comparison, not a made-up crossed-out price.
 
-## pricing-B: payment plan, 2 cards (pay in full highlighted)
-Same card as A, twice in `grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto`. Highlighted card: `border-[var(--accent)]`. Same button style on both.
+## pricing-B: pay in full or in parts
+Pricing-A with a quiet text link under the button: `{{pricing.plan.price}}`, `{{pricing.plan.cta}}`. Same checkout, second plan picked. One button stays the main one.
 
 ## guarantee
 ```html
-<section class="bg-[var(--surface)] px-6 py-16">
-  <div class="max-w-2xl mx-auto border border-[var(--accent)] rounded-[var(--radius)] p-6 text-center">
-    <h2 class="text-2xl md:text-4xl font-bold mb-4">{{guarantee.title}}</h2><p class="text-[var(--muted)]">{{guarantee.body}}</p>
+<section class="px-6 py-24"><div data-reveal class="max-w-xl mx-auto"><h2 class="text-3xl md:text-5xl font-semibold leading-[1.1] mb-6">{{guarantee.headline}}</h2><p class="text-[var(--muted)]">{{guarantee.body}}</p></div></section>
+```
+Only with a real guarantee.
+
+## checkout (stub)
+```html
+<section class="px-6 py-24">
+  <div class="max-w-md mx-auto">
+    <h1 class="text-4xl font-semibold leading-[1.05] mb-10">{{checkout.headline}}</h1>
+    <p class="flex justify-between border-y border-[var(--border)] py-6 mb-10"><span>{{checkout.item}}</span><span>{{checkout.price}}</span></p>
+    <button data-cta="primary" class="w-full bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4 font-semibold">{{checkout.button}}</button>
+    <p class="text-sm text-[var(--muted)] mt-4">{{checkout.note}}</p>
   </div>
 </section>
 ```
-Only with a real guarantee. Otherwise skip the block.
+Never build card fields. The real checkout is a hosted page at `[CHECKOUT_LINK]`.

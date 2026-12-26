@@ -19,7 +19,7 @@ Ask only for what is missing. Skip anything already given.
 | Build | Multi-step funnel or single offer page, and which pages | Ask |
 | Copy | `copy-asset` output, `gtm-campaign-brief` JSON, pasted text, a doc | Mock text (Rule 3) |
 | Style | Design system, inspiration (URL or screenshot), or a plain description | Default palette in `references/style-tokens.md` |
-| Template | A file in `references/templates/`, or "none" | Pick the closest match, or build from schemas |
+| Template | A file in `references/templates/` | None. Pick a layout instead |
 | Format | React JSX or standalone HTML | Ask |
 
 ## Step 2: Route
@@ -28,7 +28,9 @@ Ask only for what is missing. Skip anything already given.
 |---|---|
 | Pick funnel type, page set, CONTENT slots | `references/page-schemas.md` |
 | Compose the page from tested blocks and page recipes | `references/sections/README.md`, then the block files it lists |
-| Look and spacing rules (type, 8px grid, color, rhythm, buttons) | `references/design-rules.md` |
+| Word limits, space, type, color, closing check | `references/design-rules.md` |
+| Page shape and custom part | `references/layouts.md` |
+| Movement | `references/motion.md` |
 | JSX or HTML build rules, mobile rules | `references/build-rules.md` |
 | Turn a style input into tokens | `references/style-tokens.md` |
 | Start from a saved layout | `references/templates/README.md`, then the template |
@@ -46,32 +48,32 @@ Warn, recommend, never block: a $1k+ sales funnel with no educational step (sugg
 
 ## Step 3: Build
 
-1. **Template.** List `references/templates/`. Use the one that matches the funnel type and pages. Keep its layout and section order. No match: use the page recipe in `sections/README.md`.
+1. **Shape.** Pick a layout and a custom part from `layouts.md` and write its one-line note. Use a file from `references/templates/` only when the user names it or asks for a quick start; then keep its layout.
 2. **Style.** Turn the style input into tokens with `style-tokens.md`. Order when several are given: design system, then inspiration, then description, then default.
-3. **Copy.** Map given copy into `CONTENT` word for word. Fill gaps with mock text or placeholders (Rule 3).
-4. **Build** the page from section blocks, following `design-rules.md` and `build-rules.md`. Do not invent layouts the library already has. A new layout is fine only when no block fits, and it still follows `design-rules.md`.
-5. **Check** `design-rules.md`'s closing check and the done list below.
+3. **Copy.** Map given copy into `CONTENT`. Over a word limit: send it to `copy-edit` to cut, and list the cuts in the handoff. The user said "word for word": keep it all and list the long parts. Fill gaps with mock text or placeholders (Rule 3).
+4. **Build** the page, following `design-rules.md`, `motion.md`, and `build-rules.md`. Parts from `sections/` are a start. Move and resize them to fit the layout.
+5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (add `--final` when it will be shared) and fix every error. Then open the page at 375px and 1280px and go through the closing check in `design-rules.md`.
 
 ## Rules
 
-1. **Build only.** Never rewrite given copy. If copy is weak or missing a section, say so in the handoff and point to `copy-asset`.
+1. **Build only.** Never rewrite given copy yourself. Cuts go through `copy-edit`. If copy is weak or missing a section, say so in the handoff and point to `copy-asset`.
 2. **One file, one CONTENT object.** Every visible word comes from `CONTENT`. Never multi-file.
 3. **Copy order: given copy first, then mock, then placeholder.** Mock text fits the page and is marked `// MOCK` in `CONTENT`. Proof, numbers, names, prices, dates, and links are always `[PLACEHOLDERS]`, never mocked.
 4. **Never fake proof.** No invented testimonials, counts, logos, or results, even as mock.
 5. **Style from input, not taste.** Use the given tokens exactly. Only fall back to the default palette when no style input exists.
 6. **Read URLs with Firecrawl first** (`firecrawl_scrape` with `branding` and `screenshot` formats). Fallback: WebFetch, or ask for a screenshot.
-7. **Blocks and rules first.** Build from `sections/` and `design-rules.md`. Mobile first: every page works at 375px.
+7. **Less, with more space.** One idea per screen. When a page feels full, delete a part. Mobile first: every page works at 375px.
 8. **One CTA target per page.** It can repeat, never split.
 
 ## Output
 
 The single `.jsx` or `.html` file, then a short handoff note:
 
-1. Funnel type and pages built, template used (or "none"), style source, and any category warning.
+1. Funnel type and pages built, layout and custom part, template if used, style source, and any category warning.
 2. Copy status: which `CONTENT` slots are given copy, `// MOCK`, or `[PLACEHOLDER]`.
 3. Production to-dos: wire forms and CTAs, embed calendar or video, add real proof, remove prototype step nav.
 
-Done when: the file runs with no errors, it passes the `design-rules.md` check, every visible word is in `CONTENT`, given copy is unchanged, no proof is invented, every mock is marked, the page works at 375px, and the handoff lists every placeholder.
+Done when: the file runs with no errors, `check_funnel.py` passes, the `design-rules.md` check passes, every visible word is in `CONTENT`, given copy is unchanged except for listed cuts, no proof is invented, every mock is marked, the page works at 375px, and the handoff lists every placeholder.
 
 ## Pairs with
 

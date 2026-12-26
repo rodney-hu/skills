@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""Check a funnel page (.html or .jsx) against references/design-rules.md.
+
+  check_funnel.py page.html --type optin          working draft
+  check_funnel.py page.html --type optin --final  ready to share: no placeholders, no mock marks
+  check_funnel.py page.jsx --type offer --template  allows {{SLOTS}}
+  check_funnel.py --selftest
+
+Exit 0: no errors. Exit 1: errors. Exit 2: could not read the page.
+Not covered here, check in a browser: layout, sideways scroll, movement, looks.
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+# type: (most words, most sections)
+PAGE = {
+    "optin": (120, 3), "waitlist": (120, 3),
+    "thankyou": (80, 2), "confirmed": (80, 2), "calendar": (80, 2), "replay": (80, 2), "checkout": (80, 2),
+    "bridge": (200, 4), "webinar": (200, 4), "quiz": (200, 4), "application": (200, 4),
+    "demo": (200, 4), "episode": (200, 4),
+    "offer": (350, 6), "sales": (1200, 13),
+}
+WORDS = {
+    "headline": 10, "subhead": 20, "title": 10, "teaser": 20, "result": 20, "body": 40, "bio": 40,
+    "a": 40, "quote": 40, "cta": 5, "button": 5, "microcopy": 20, "bullets": 10, "steps": 20,
+    "yes": 10, "no": 10,
+}
+CUSTOM_MAX = 60
+NOT_COUNTED = {"footer", "custom", "meta"}
+OTHER_PAGES = {"thankYou", "confirmed", "success", "calendar", "checkout", "result", "video", "episodes"}
+HIDDEN_KEYS = {"error", "href", "embed", "image", "placeholder", "alt"}
+CTA_SLOTS = [("hero", "cta"), ("capture", "button"), ("finalCta", "button"), ("pricing", "cta"), ("nav", "cta")]
+MARK = re.compile(r"\{\{[^}]*\}\}|\{IMAGE:[^}]*\}|\[[A-Z][A-Z0-9_]*(?::[^\]]*)?\]")
+
+
+class Literal:
+    """Reads a plain JS object literal: strings, numbers, arrays, objects."""
+
+    def __init__(self, src, pos):
+        self.s, self.i = src, pos
+
+    def ws(self):
+        while True:
+            m = re.compile(r"\s+|//[^\n]*|/\*.*?\*/", re.S).match(self.s, self.i)
+            if not m:
+                return
+            self.i = m.end()
+
+    def value(self):
+        self.ws()
+        c = self.s[self.i]
+        if c in "\"'`":
+            return self.string()
+        if c == "[":
+            return self.items("]", self.value)
+        if c == "{":
+            return dict(self.items("}", self.pair))
+        m = re.compile(r"-?[\w.]+").match(self.s, self.i)
+        if not m:
+            raise ValueError(f"CONTENT must be plain text and lists; stuck at: {self.s[self.i:self.i+30]!r}")
+        self.i = m.end()
+        return m.group()
+
+    def string(self):
+        q, out = self.s[self.i], []
+        self.i += 1
+        while self.s[self.i] != q:
+            if self.s[self.i] == "\\":
+                self.i += 1
+                out.append({"n": "\n", "t": "\t"}.get(self.s[self.i], self.s[self.i]))
+            else:
+                out.append(self.s[self.i])
+            self.i += 1
+        self.i += 1
+        return "".join(out)
+
+    def items(self, end, read):
+        self.i += 1
+        out = []
+        while True:
+            self.ws()
+            if self.s[self.i] == end:
+                self.i += 1
+                return out
+            out.append(read())
+            self.ws()
+            if self.s[self.i] == ",":
+                self.i += 1
+
+    def pair(self):
+        if self.s[self.i] in "\"'":
+            key = self.string()
+        else:
+            m = re.compile(r"[\w$]+").match(self.s, self.i)
+            if not m:
+                raise ValueError(f"bad key in CONTENT at: {self.s[self.i:self.i+30]!r}")
+            key, self.i = m.group(), m.end()
+        self.ws()
+        if self.s[self.i] != ":":
+            raise ValueError(f"CONTENT key '{key}' has no value")
+        self.i += 1
+        return key, self.value()
+
+
+def leaves(node, path=()):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from leaves(v, path + (k,))
+    elif isinstance(node, list):
+        for n, v in enumerate(node):
+            yield from leaves(v, path + (n,))
+    else:
+        yield path, node
+
+
+def count(text):
+    return len(re.findall(r"\S*\w\S*", MARK.sub(" X ", text)))
+
+
+def luminance(hexa):
+    h = hexa.lstrip("#")
+    h = "".join(c * 2 for c in h) if len(h) == 3 else h[:6]
+    ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    ch = [c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4 for c in ch]
+    return .2126 * ch[0] + .7152 * ch[1] + .0722 * ch[2]
+
+
+def contrast(a, b):
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + .05) / (lo + .05)
+
+
+def check(src, kind="optin", jsx=False, final=False, template=False):
+    errors, warns = [], []
+    err, warn = errors.append, warns.append
+
+    m = re.search(r"const\s+CONTENT\s*=\s*", src)
+    if not m:
+        return ["content: no `const CONTENT = {...}` block"], warns
+    reader = Literal(src, m.end())
+    try:
+        content = reader.value()
+    except (ValueError, IndexError) as e:
+        return [f"content: cannot read CONTENT ({e})"], warns
+    block = src[m.start():reader.i]
+    code = src[:m.start()] + src[reader.i:]
+    bare = re.sub(r"<!--.*?-->|/\*.*?\*/", "", code, flags=re.S)
+
+    # words
+    page_words = custom_words = 0
+    for path, text in leaves(content):
+        key = next((k for k in reversed(path) if isinstance(k, str)), "")
+        if key in HIDDEN_KEYS:
+            continue
+        n, name = count(text), ".".join(map(str, path))
+        if path[0] == "custom":
+            custom_words += n
+        elif key in WORDS and n > WORDS[key]:
+            err(f"words: {name} has {n}, most is {WORDS[key]}")
+        if path[0] not in NOT_COUNTED | OTHER_PAGES:
+            page_words += n
+    most_words, most_sections = PAGE[kind]
+    if page_words > most_words:
+        err(f"words: page has {page_words}, most for {kind} is {most_words}")
+    if custom_words > CUSTOM_MAX:
+        err(f"words: custom part has {custom_words}, most is {CUSTOM_MAX}")
+
+    # sections, only when the file is one page
+    pages = re.findall(r"<\w+[^<>]*\sdata-page=", bare)
+    sections = len(re.findall(r"<section\b", bare))
+    if len(pages) < 2 and sections > most_sections:
+        err(f"sections: page has {sections}, most for {kind} is {most_sections}")
+    h1 = len(re.findall(r"<h1\b", bare))
+    if h1 != max(1, len(pages)):
+        err(f"h1: found {h1}, expected {max(1, len(pages))} (one per page)")
+
+    # tokens and contrast
+    root = re.search(r":root\s*\{(.*?)\}", bare, re.S)
+    tokens = dict(re.findall(r"--([\w-]+)\s*:\s*([^;}]+)", root.group(1))) if root else {}
+    if not root:
+        err("tokens: no :root block")
+    defined = set(re.findall(r"--([\w-]+)[\"']?\s*[:,]", bare)) | set(re.findall(r"setProperty\(\s*[\"'`]--([\w-]+)", bare))
+    for name in sorted({n for n, rest in re.findall(r"var\(\s*--([\w-]+)\s*([,)])", bare) if rest == ")"} - defined):
+        err(f"tokens: --{name} is used but never set")
+    pairs = [("text", "bg"), ("muted", "bg"), ("text", "surface"), ("muted", "surface"), ("accent-fg", "accent")]
+    if re.search(r"(?<![\w-])color\s*:\s*var\(--accent\)|text-\[var\(--accent\)\]", bare):
+        pairs.append(("accent", "bg"))
+    for fg, bg in pairs:
+        a, b = (tokens.get(k, "").strip() for k in (fg, bg))
+        if not (re.fullmatch(r"#(?:\w{3}|\w{6})", a) and re.fullmatch(r"#(?:\w{3}|\w{6})", b)):
+            if root:
+                warn(f"contrast: --{fg} on --{bg} not checked (missing, or not a hex color)")
+        elif contrast(a, b) < 4.5:
+            err(f"contrast: --{fg} on --{bg} is {contrast(a, b):.2f}, needs 4.5")
+    for size in re.findall(r"font(?:-size)?\s*:[^;}]*?\b(\d+(?:\.\d+)?)px", bare):
+        if float(size) < 14:
+            err(f"type: {size}px text, smallest is 14px")
+
+    # marks
+    if "[NEED:" in src:
+        err("marks: [NEED: ...] is still in the page")
+    if "{{" in block and not template:
+        err("marks: {{SLOT}} is still in CONTENT")
+    if final:
+        left = sorted(set(re.findall(r"\[[A-Z][A-Z0-9_]+\]|\{IMAGE:[^}]*\}", block)))
+        if left:
+            err("marks: placeholders left: " + ", ".join(left))
+        if "MOCK" in block:
+            err("marks: // MOCK text left")
+        if "cdn.tailwindcss.com" in src or "@tailwindcss/browser" in src:
+            err("build: Tailwind Play CDN is for mockups only")
+
+    # one CTA
+    labels = {content[g][k] for g, k in CTA_SLOTS if isinstance(content.get(g), dict) and content[g].get(k)}
+    if len(labels) > 1:
+        (warn if len(pages) > 1 else err)("cta: different button words: " + " / ".join(sorted(labels)))
+    tags = re.findall(r"<(?:a|button)\b[^>]*data-cta=\"primary\"[^>]*>", bare)
+    if not tags:
+        err('cta: no element has data-cta="primary"')
+    targets = {t for tag in tags for t in re.findall(r"href=[\"{]([^\"}]+)", tag)}
+    if len(targets) > 1 and len(pages) < 2:
+        err("cta: main buttons go to different places: " + ", ".join(sorted(targets)))
+
+    # labels
+    fors = {a or b for a, b in re.findall(r"(?:\bfor|htmlFor)=(?:\"([^\"]+)\"|\{([^}]+)\})", bare)}
+    for tag in re.findall(r"<(?:input|select|textarea)\b(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*", bare):
+        if re.search(r"type=\"(?:hidden|submit)\"", tag):
+            continue
+        ident = re.search(r"\bid=(?:\"([^\"]+)\"|\{([^}]+)\})", tag)
+        if not ident or (ident.group(1) or ident.group(2)) not in fors:
+            err(f"labels: field has no visible label: {' '.join(tag.split())[:60]}")
+
+    # movement
+    moves = re.search(r"\btransition\s*:|\banimation\s*:|@keyframes|data-reveal|\btransition-", bare)
+    if moves and "prefers-reduced-motion" not in bare:
+        err("motion: no prefers-reduced-motion rule")
+    if not re.search(r"data-reveal|@keyframes|IntersectionObserver", bare):
+        err("motion: nothing moves (motion.md)")
+    if re.search(r"(?:^|[},;])\s*\[data-reveal\]\s*\{[^}]*opacity\s*:\s*0", bare):
+        err("motion: text is hidden before the script runs; scope it under .motion")
+
+    # words outside CONTENT
+    if jsx:
+        stray = re.findall(r">\s*([A-Za-z][^<>{}=;()]*?)\s*</", bare)
+    else:
+        body = re.sub(r"<(script|style|title|noscript|svg)\b.*?</\1>|<!doctype[^>]*>", "", bare, flags=re.S | re.I)
+        stray = [t.strip() for t in re.findall(r">([^<]+)<", body) if re.search(r"[A-Za-z]{2}", t)]
+        for need, why in (("<title", "<title>"), ("lang=", "lang"), ('name="viewport"', "viewport tag")):
+            if need not in src:
+                err(f"build: no {why}")
+    if stray:
+        err("content: words outside CONTENT: " + " | ".join(stray[:4]))
+
+    # generic look
+    if re.search(r"background-clip\s*:\s*text|bg-clip-text", bare):
+        err("look: gradient text")
+    odd = set(re.findall("[\u2700-\u27bf\u2600-\u26ff\U0001F300-\U0001FAFF]", src))
+    if odd:
+        err("look: decoration marks or emoji: " + " ".join(sorted(odd)))
+    caps = len(re.findall(r"text-transform\s*:\s*uppercase|\buppercase\b(?!\s*[;}])", bare))
+    if caps > 1:
+        warn(f"look: {caps} uppercase styles; no caps label above every heading")
+    return errors, warns
+
+
+GOOD = """<!doctype html><html lang="en"><head><title>x</title><meta name="viewport" content="width=device-width">
+<style>:root{--bg:#ffffff;--surface:#f4f4f4;--text:#111111;--muted:#555555;--accent:#1f4fd8;--accent-fg:#ffffff}
+body{color:var(--text)} .motion [data-reveal]{opacity:0;transition:opacity .7s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body>
+<section><h1 data-reveal data-t="hero.headline"></h1><label for="e"></label><input id="e" type="email">
+<button data-cta="primary"></button></section>
+<script>const CONTENT = {
+  hero: { headline: 'Sleep through the night', subhead: "Don't count sheep." }, // note
+  capture: { button: 'Send Day 1', error: 'Try again' },
+  finalCta: { headline: 'Tonight', button: 'Send Day 1' },
+};</script></body></html>"""
+
+
+def selftest():
+    long = " ".join(["word"] * 11)
+    cases = [  # (find, replace, expected start of error)
+        ("Sleep through the night", long, "words: hero.headline"),
+        ("Try again'", "Try again' }, extra: { note: '" + "word " * 130 + "'", "words: page has"),
+        ("Try again'", "Try again' }, custom: { mail: '" + "word " * 70 + "'", "words: custom part"),
+        ("--muted:#555555", "--muted:#aaaaaa", "contrast: --muted on --bg"),
+        ("--accent:#1f4fd8", "--accent:#6366f1", "contrast: --accent-fg on --accent"),
+        ("color:var(--text)", "color:var(--text-muted)", "tokens: --text-muted"),
+        ("Sleep through the night", "{{HEADLINE}}", "marks: {{SLOT}}"),
+        ("Sleep through the night", "[NEED: result]", "marks: [NEED"),
+        ("'Tonight', button: 'Send Day 1'", "'Tonight', button: 'Book a call'", "cta: different"),
+        ('<label for="e"></label>', "", "labels: field"),
+        ("prefers-reduced-motion", "min-width", "motion: no prefers"),
+        (".motion [data-reveal]", "[data-reveal]", "motion: text is hidden"),
+        ("</h1>", "Hello there</h1>", "content: words outside"),
+        ("body{", "small{font-size:12px} body{", "type: 12px"),
+        ("</section>", "</section><section></section><section></section><section></section>", "sections: page has 4"),
+        ("Tonight", "\u2726 Tonight", "look: decoration"),
+        ('data-cta="primary"', "", "cta: no element"),
+    ]
+    bad = []
+    errors, _ = check(GOOD, final=True)
+    if errors:
+        bad.append(f"good page flagged: {errors}")
+    for old, new, want in cases:
+        assert old in GOOD, old
+        errors, _ = check(GOOD.replace(old, new))
+        if not any(e.startswith(want) for e in errors):
+            bad.append(f"missed '{want}', got {errors}")
+    errors, _ = check(GOOD.replace("Tonight", "[PRICE] tonight"), final=True)
+    if not any("placeholders left" in e for e in errors):
+        bad.append("missed placeholder in --final")
+    if check(GOOD.replace("Tonight", "[PRICE] tonight"))[0]:
+        bad.append("placeholder flagged in a draft")
+    if check(GOOD.replace("</script>", "document.querySelector('[data-page=thanks]');</script>"))[0]:
+        bad.append("a selector in the script was counted as a page")
+    print("\n".join(bad) or f"selftest: {len(cases) + 4} passed")
+    return 1 if bad else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("page", nargs="?")
+    ap.add_argument("--type", choices=sorted(PAGE), default="optin")
+    ap.add_argument("--final", action="store_true")
+    ap.add_argument("--template", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args()
+    if args.selftest:
+        return selftest()
+    if not args.page:
+        ap.error("give a page, or --selftest")
+    try:
+        src = Path(args.page).read_text(encoding="utf-8")
+    except OSError as e:
+        print(f"cannot read page: {e}")
+        return 2
+    errors, warns = check(src, args.type, args.page.endswith(".jsx"), args.final, args.template)
+    for e in errors:
+        print("ERROR", e)
+    for w in warns:
+        print("WARN ", w)
+    print(f"{'FAIL' if errors else 'PASS'}: {len(errors)} errors, {len(warns)} warnings")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

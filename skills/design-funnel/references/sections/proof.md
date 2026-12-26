@@ -1,50 +1,43 @@
 # Proof
 
-Real proof only. With no given proof, render placeholders (`[TESTIMONIAL_1]`, `[STAT_1]`, `{IMAGE: logo}`), never invented ones.
+Real proof only, never invented. None given: `[TESTIMONIAL_1]`, `[STAT_1]`, `{IMAGE: logo}` in a working draft; no proof section at all in a page people will see.
 
-Slots: `proof.label`, `proof.stats[{value,label}]`, `proof.quotes[{quote,name,role}]`, `proof.logos[]`.
+Slots: `proof.headline`, `proof.stats[{value,label}]`, `proof.quotes[{quote,name,role}]`, `proof.logos[]`.
 
-## proof-stats
+## stats
 ```html
-<section class="bg-[var(--surface)] px-6 py-16 md:py-24">
-  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-    <div><p class="text-4xl md:text-6xl font-bold text-[var(--accent)]">{{proof.stats[0].value}}</p><p class="text-[var(--muted)] mt-2">{{proof.stats[0].label}}</p></div>
-    <!-- repeat for 3 stats -->
-  </div>
+<section class="px-6 py-24">
+  <dl class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 md:gap-24">
+    <div data-reveal><dd class="text-5xl md:text-7xl font-semibold tracking-tight">{{proof.stats[0].value}}</dd><dt class="text-[var(--muted)] mt-2">{{proof.stats[0].label}}</dt></div>
+    <!-- 1 to 3 -->
+  </dl>
 </section>
 ```
 
-## proof-quotes-A: 3 cards
+## quotes-A: one large quote (default)
 ```html
-<section class="bg-[var(--surface)] px-6 py-16 md:py-24">
-  <div class="max-w-5xl mx-auto">
-    <h2 class="text-2xl md:text-4xl font-bold mb-8 md:mb-12 text-center">{{proof.label}}</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <figure class="bg-[var(--bg)] border border-[var(--border)] rounded-[var(--radius)] p-6">
-        <blockquote class="mb-6">{{proof.quotes[0].quote}}</blockquote>
-        <figcaption class="flex items-center gap-4"><span class="w-12 h-12 rounded-full bg-[var(--surface)] border border-[var(--border)]"></span><span><strong>{{proof.quotes[0].name}}</strong><br><span class="text-sm text-[var(--muted)]">{{proof.quotes[0].role}}</span></span></figcaption>
-      </figure>
-      <!-- repeat for 3 -->
+<section class="px-6 py-24 md:py-40">
+  <figure data-reveal class="max-w-4xl mx-auto">
+    <blockquote class="text-2xl md:text-4xl leading-snug mb-8">{{proof.quotes[0].quote}}</blockquote>
+    <figcaption class="text-[var(--muted)]"><span class="text-[var(--text)]">{{proof.quotes[0].name}}</span>, {{proof.quotes[0].role}}</figcaption>
+  </figure>
+</section>
+```
+
+## quotes-B: a list, for 2 to 4 short quotes
+```html
+<section class="px-6 py-24 md:py-40">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-5xl font-semibold leading-[1.1] mb-10 md:mb-16">{{proof.headline}}</h2>
+    <div class="divide-y divide-[var(--border)]">
+      <figure data-reveal class="py-8 flex flex-col md:flex-row gap-4 md:gap-24"><figcaption class="md:w-1/4"><span>{{proof.quotes[0].name}}</span><br><span class="text-sm text-[var(--muted)]">{{proof.quotes[0].role}}</span></figcaption><blockquote class="md:w-3/4">{{proof.quotes[0].quote}}</blockquote></figure>
     </div>
   </div>
 </section>
 ```
 
-## proof-quotes-B: one large quote
+## logos
 ```html
-<section class="bg-[var(--surface)] px-6 py-16 md:py-24">
-  <figure class="max-w-2xl mx-auto text-center">
-    <blockquote class="text-2xl md:text-4xl font-bold leading-snug mb-8">“{{proof.quotes[0].quote}}”</blockquote>
-    <figcaption class="text-[var(--muted)]">{{proof.quotes[0].name}}, {{proof.quotes[0].role}}</figcaption>
-  </figure>
-</section>
+<section class="px-6 py-16"><div class="max-w-6xl mx-auto flex flex-wrap gap-12 text-[var(--muted)]"><span>{{proof.logos[0]}}</span></div></section>
 ```
-
-## proof-logos
-```html
-<section class="bg-[var(--bg)] px-6 py-8 border-y border-[var(--border)]">
-  <div class="max-w-5xl mx-auto flex flex-wrap justify-center gap-8 text-[var(--muted)]">
-    <span>{IMAGE: logo 1}</span><span>{IMAGE: logo 2}</span><span>{IMAGE: logo 3}</span>
-  </div>
-</section>
-```
+Write each logo as `{IMAGE: logo of <name>}` until the file exists.
