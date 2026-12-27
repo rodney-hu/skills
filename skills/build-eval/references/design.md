@@ -16,7 +16,7 @@ Design standards live in the design skills. Use the owning skill's check as writ
 |---|---|---|
 | D1 | No horizontal scroll at 375px | 375px screenshot + `scrollWidth <= 375` |
 | D2 | Visual hierarchy leads with the main promise, supports it (proof, concrete bullets, or working preview where present), and surfaces the primary CTA clearly without burying it | 375px and 1280px screenshots |
-| D3 | Text contrast is 4.5:1 or more; body text 16px or more | axe or Lighthouse accessibility output |
+| D3 | Text contrast is 4.5:1 or more; body text 16px or more | axe or Lighthouse output (launch pages), or `check_funnel.py` contrast pass + computed `bodyFontSize >= 16px` in `metrics.json` (mockups) |
 | D4 | No console errors on load | browser console log |
 | D5 | Lighthouse performance and accessibility are 90 or more (launch pages only) | Lighthouse JSON |
 | D6 | Interactive and asset integrity: no broken images (`naturalWidth > 0`), no dead primary CTA links, and primary button or form responds on click | browser check log + screenshot |

@@ -10,7 +10,7 @@ Pick one for the funnel's main page (`page-schemas.md` says which that is). Ever
 | **Side stage** | Left half stays still with the promise and button. Right half scrolls. On mobile it stacks | Only when a visitor must read three or more things with the button in view. Not a default |
 | **Object first** | The thing itself is large in the center. Few words sit around it. The H1 keeps its size | Products, books, tools, anything with a cover |
 | **Letter** | One narrow column, left-aligned, reads like a note from a person. The form is part of the letter | Email courses, newsletters, solo experts |
-| **Path** | A thin line runs down the page and links the steps, left and right of it | Challenges, multi-day courses, methods |
+| **Path** | A thin line runs down the page and links the steps, left and right of it (keep text inside each stop left-aligned) | Challenges, multi-day courses, methods |
 | **One question** | One question fills the screen. The answer opens the next one | Quiz, audit, application |
 
 Side stage and "left text, right box" are what most pages look like. Before you pick one, name why Letter, Path, Object first, and Open field do not fit. For a service, try Object first (the finished work is the object) or Letter (a note from the expert).

@@ -33,7 +33,7 @@ CUSTOM_MAX = 60
 NOT_COUNTED = {"footer", "custom", "meta"}
 SMALL_PAGES = {"thankYou", "confirmed", "calendar", "checkout", "result"}
 NO_BUTTON = {"thankyou", "confirmed", "calendar"}
-HIDDEN_KEYS = {"error", "href", "embed", "image", "placeholder", "alt", "type", "kind", "id", "key", "slug"}
+HIDDEN_KEYS = {"error", "href", "embed", "image", "placeholder", "alt", "ariaLabel", "type", "kind", "id", "key", "slug"}
 CTA_SLOTS = [("hero", "cta"), ("capture", "button"), ("finalCta", "button"), ("pricing", "cta"), ("nav", "cta"), ("video", "cta"), ("application", "button")]
 MARK = re.compile(r"\{\{[^}]*\}\}|\{IMAGE:[^}]*\}|\[[A-Z][A-Z0-9_]*(?::[^\]]*)?\]")
 
@@ -127,10 +127,22 @@ def count(text):
     return len(re.findall(r"\S*\w\S*", MARK.sub(" X ", text)))
 
 
-def luminance(hexa):
-    h = hexa.lstrip("#")
-    h = "".join(c * 2 for c in h) if len(h) == 3 else h[:6]
-    ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+def parse_color(val):
+    s = val.strip()
+    if re.fullmatch(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})", s):
+        h = s[1:]
+        h = "".join(c * 2 for c in h) if len(h) == 3 else h
+        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    m = re.fullmatch(r"rgba?\(\s*(\d+)\s*[,\s]\s*(\d+)\s*[,\s]\s*(\d+)(?:\s*[,/]\s*[\d.%]+)?\s*\)|(\d+)\s+(\d+)\s+(\d+)", s)
+    if m:
+        nums = [int(x) for x in m.groups() if x is not None]
+        if all(0 <= n <= 255 for n in nums):
+            return tuple(nums)
+    return None
+
+
+def luminance(color):
+    ch = [c / 255 for c in parse_color(color)]
     ch = [c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4 for c in ch]
     return .2126 * ch[0] + .7152 * ch[1] + .0722 * ch[2]
 
@@ -221,9 +233,9 @@ def check(src, kind="optin", jsx=False, final=False, template=False, verbatim=Fa
         pairs.append(("accent", "bg"))
     for fg, bg in pairs:
         a, b = (tokens.get(k, "").strip() for k in (fg, bg))
-        if not (re.fullmatch(r"#(?:\w{3}|\w{6})", a) and re.fullmatch(r"#(?:\w{3}|\w{6})", b)):
+        if not (parse_color(a) and parse_color(b)):
             if root:
-                warn(f"contrast: --{fg} on --{bg} not checked (missing, or not a hex color)")
+                warn(f"contrast: --{fg} on --{bg} not checked (missing, or unsupported color format)")
         elif contrast(a, b) < 4.5:
             err(f"contrast: --{fg} on --{bg} is {contrast(a, b):.2f}, needs 4.5")
     css_src = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", bare, re.S | re.I))
@@ -235,6 +247,21 @@ def check(src, kind="optin", jsx=False, final=False, template=False, verbatim=Fa
                     err(f"contrast: ::placeholder has opacity {om.group(1)}; set opacity: 1 with --muted so placeholder text stays >= 4.5:1")
                 else:
                     warn(f"contrast: opacity {om.group(1)} can drop text below 4.5:1; use --muted or solid colors for readable states")
+    body_w, non_btn_w, all_w = False, set(), set()
+    wmap = {"normal": 400, "bold": 700}
+    for sel, body in re.findall(r"([^{};]+)\{([^{}]*)\}", css_src):
+        for wm in re.finditer(r"font-weight\s*:\s*(normal|bold|[1-9]00)\b", body, re.I):
+            w = wmap.get(wm.group(1).lower()) or int(wm.group(1))
+            all_w.add(w)
+            if re.search(r"\bbody\b", sel, re.I):
+                body_w = True
+            if not re.search(r"button|cta|btn", sel, re.I):
+                non_btn_w.add(w)
+    if non_btn_w and not body_w:
+        non_btn_w.add(400)
+        all_w.add(400)
+    if len(non_btn_w) > 2 or len(all_w) > 3:
+        err(f"type: too many font weights (non-button {sorted(non_btn_w)}, all {sorted(all_w)}); max 2 plus 1 for buttons")
     for size in re.findall(r"font(?:-size)?\s*:[^;}]*?\b(\d+(?:\.\d+)?)px", bare):
         if float(size) < 14:
             err(f"type: {size}px text, smallest is 14px")
@@ -420,7 +447,16 @@ def selftest():
     end_op, end_warn = check(GOOD.replace("body{color:var(--text)}", ".hide{opacity:0} .show{opacity:1} body{color:var(--text)}"))
     if end_op or end_warn:
         bad.append(f"opacity 0/1 should not flag: errors={end_op}, warns={end_warn}")
-    print("\n".join(bad) or f"selftest: {len(cases) + 27} passed")
+    rgb_bad, _ = check(GOOD.replace("--muted:#555555", "--muted:170 170 170"))
+    if not any(e.startswith("contrast: --muted on --bg") for e in rgb_bad):
+        bad.append(f"missed low-contrast space-separated RGB token: {rgb_bad}")
+    w_bad, _ = check(GOOD.replace("body{color:var(--text)}", "body{color:var(--text)} label{font-weight:500} h1{font-weight:600}"))
+    if not any(e.startswith("type: too many font weights") for e in w_bad):
+        bad.append(f"missed 3 non-button font weights: {w_bad}")
+    w_ok, _ = check(GOOD.replace("body{color:var(--text)}", "body{color:var(--text)} h1{font-weight:600} button{font-weight:700}"))
+    if w_ok:
+        bad.append(f"valid 2+1 weights flagged: {w_ok}")
+    print("\n".join(bad) or f"selftest: {len(cases) + 30} passed")
     return 1 if bad else 0
 
 

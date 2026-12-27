@@ -41,6 +41,7 @@ Keep the accent, then check it again: text on `--accent` and accent-colored text
 ## Colors nobody gave you
 
 Work these out from the given ones. This does not count as adding a color. `--border`: the text color mixed 12% into the background, as hex. `--muted`: the text color mixed into the background, still 4.5:1 or more. `--surface`: the text color mixed 4% into the background.
+Validation errors: use `--text` with a 2px border and bold alert text unless the style input gives an error token; never invent an extra hex.
 
 ## Templates
 

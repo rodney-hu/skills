@@ -22,7 +22,7 @@ Tested parts to build pages from. They set spacing, slots, and behavior. The pag
 
 ## Recipes
 
-"Hero" means the block that `../layouts.md` ("First screen") names for your layout, with the email form or the button as written here. The custom part (`../layouts.md`) goes on the funnel's main page only, right after its first part or inside it, unless the recipe names another place. A page that is not the main page skips it. Limits are in `../design-rules.md`. For a course, modules go in steps-B. Use inside only for things that are not modules.
+"Hero" means the block that `../layouts.md` ("First screen") names for your layout, with the email form or the button as written here. The custom part (`../layouts.md`) goes on the funnel's main page only, right after its first part or inside it, unless the recipe names another place ("custom part inside" means inside that block's same `<section>`, above or beside the list, so it does not add an extra section). A page that is not the main page skips it. Limits are in `../design-rules.md`. For a course, modules go in steps-B. Use inside only for things that are not modules.
 
 | Page | Parts, in order | Page rules |
 |---|---|---|

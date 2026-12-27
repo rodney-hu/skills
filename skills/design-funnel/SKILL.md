@@ -64,7 +64,7 @@ If a skill is missing: note it in the handoff and continue. Without `copy-asset`
 4. **Build** the page following `design-rules.md`, `motion.md`, and `build-rules.md`. Move and resize `sections/` blocks to fit the layout.
 5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (`--type` is the first page in the file; `--verbatim` for "word for word" or missing `copy-edit`) and fix every error. On real pages, also run with `--final` to capture remaining placeholders or unapproved `// MOCK` errors for the launch list. Open at 375px and 1280px and verify the visual check in `design-rules.md`.
 6. **Handoff.** Write the handoff note (Output section below), including the `--final` launch list on real pages.
-7. **Grade (real pages only).** Call `build-eval` (Gate, design) with the page path, handoff path, and goal, and fix every fail (updating the handoff if anything changes). If `build-eval` is unavailable, run Step 4.5 yourself and note in the handoff that no separate reviewer graded it.
+7. **Grade (real pages, or when asked).** Call `build-eval` (Gate, design) with the page path, handoff path, and goal, and fix every fail (updating the handoff if anything changes). If `build-eval` is unavailable, run Step 4.5 yourself and note in the handoff that no separate reviewer graded it.
 
 ## Rules
 
