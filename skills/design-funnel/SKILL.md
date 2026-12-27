@@ -62,9 +62,9 @@ If a skill is missing: note it in the handoff and continue. Without `copy-asset`
 2. **Style.** Turn the style input into tokens with `style-tokens.md`. Priority: design system, inspiration, description, default.
 3. **Copy.** Map given copy into `CONTENT`. For "word for word", keep all copy and its own labels, and list long parts. Fill gaps per `page-schemas.md`.
 4. **Build** the page following `design-rules.md`, `motion.md`, and `build-rules.md`. Move and resize `sections/` blocks to fit the layout.
-5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (`--type` is the first page in the file; `--verbatim` for "word for word" or missing `copy-edit`) and fix every error. Open at 375px and 1280px and verify the visual check in `design-rules.md`.
-6. **Grade (real pages only).** Call `build-eval` (Gate, design) with the page path and goal, and fix every fail. If `build-eval` is unavailable, run Step 4.5 yourself and note in the handoff that no separate reviewer graded it.
-7. **Launch (real pages only).** Run `check_funnel.py` again with `--final`. Put any remaining placeholders or unapproved `// MOCK` errors in the handoff as the user's launch list.
+5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (`--type` is the first page in the file; `--verbatim` for "word for word" or missing `copy-edit`) and fix every error. On real pages, also run with `--final` to capture remaining placeholders or unapproved `// MOCK` errors for the launch list. Open at 375px and 1280px and verify the visual check in `design-rules.md`.
+6. **Handoff.** Write the handoff note (Output section below), including the `--final` launch list on real pages.
+7. **Grade (real pages only).** Call `build-eval` (Gate, design) with the page path, handoff path, and goal, and fix every fail (updating the handoff if anything changes). If `build-eval` is unavailable, run Step 4.5 yourself and note in the handoff that no separate reviewer graded it.
 
 ## Rules
 

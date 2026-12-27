@@ -51,6 +51,7 @@ Whitespace creates the calm, premium feel. Let `sections/*.md` own block-level p
 - One accent: main button, focus ring, and custom part only. If the style gives two accents, use the main button's accent.
 - One background for the page. Shift it once at most where the story turns (no light/dark stripes; a scroll color shift counts as that one change).
 - 4.5:1 contrast or higher for all text and button text.
+- Do not dim readable text or placeholders with `opacity` (set `::placeholder { color: var(--muted); opacity: 1; }`); use `--muted` or strikethrough instead.
 
 ## Parts
 

@@ -26,7 +26,7 @@ Long sales pages: use one of these for the first two screens, then the sales rec
 | Open field | `hero-A` | On the empty side of the scene, scene behind the whole screen | The final CTA, over the end of the scene |
 | Side stage | `hero-C` | In the half that stays | It stays in view. On mobile, repeat it |
 | Object first | `hero-C`, not split: the object large in the center, the words above or below it | Under the headline or under the object. The object is bigger than the text. At 1280px most of it shows | Under the finished object |
-| Letter | `hero-B`, one centered `max-w-xl` column | Inside the letter, after a greeting (mock it as `// MOCK` when the copy has none) and at most two short lines | In the last line, as the sign-off |
+| Letter | `hero-B`, one centered `max-w-xl` column | Inside the letter, after a greeting (mock it as `// MOCK` when the copy has none), at most two short lines, and up to 3 given bullets if the button still fits on the first phone screen | In the last line, as the sign-off |
 | Path | `hero-B`, the line starts beside the headline | At the first stop of the line | At the last stop |
 | One question | The question. For an application, place the hero headline above Q1 (skip `application.headline`), the custom part beside it (below on mobile), and `fit` or quotes below the form | After the last answer | Same |
 

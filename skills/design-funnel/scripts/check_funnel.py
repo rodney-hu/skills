@@ -33,7 +33,7 @@ CUSTOM_MAX = 60
 NOT_COUNTED = {"footer", "custom", "meta"}
 SMALL_PAGES = {"thankYou", "confirmed", "calendar", "checkout", "result"}
 NO_BUTTON = {"thankyou", "confirmed", "calendar"}
-HIDDEN_KEYS = {"error", "href", "embed", "image", "placeholder", "alt"}
+HIDDEN_KEYS = {"error", "href", "embed", "image", "placeholder", "alt", "type", "kind", "id", "key", "slug"}
 CTA_SLOTS = [("hero", "cta"), ("capture", "button"), ("finalCta", "button"), ("pricing", "cta"), ("nav", "cta"), ("video", "cta"), ("application", "button")]
 MARK = re.compile(r"\{\{[^}]*\}\}|\{IMAGE:[^}]*\}|\[[A-Z][A-Z0-9_]*(?::[^\]]*)?\]")
 
@@ -226,6 +226,15 @@ def check(src, kind="optin", jsx=False, final=False, template=False, verbatim=Fa
                 warn(f"contrast: --{fg} on --{bg} not checked (missing, or not a hex color)")
         elif contrast(a, b) < 4.5:
             err(f"contrast: --{fg} on --{bg} is {contrast(a, b):.2f}, needs 4.5")
+    css_src = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", bare, re.S | re.I))
+    for sel, body in re.findall(r"([^{};]+)\{([^{}]*)\}", css_src):
+        for om in re.finditer(r"(?<![\w-])opacity\s*:\s*([0-9]*\.?[0-9]+)", body):
+            val = float(om.group(1))
+            if 0 < val < 1:
+                if ":placeholder" in sel:
+                    err(f"contrast: ::placeholder has opacity {om.group(1)}; set opacity: 1 with --muted so placeholder text stays >= 4.5:1")
+                else:
+                    warn(f"contrast: opacity {om.group(1)} can drop text below 4.5:1; use --muted or solid colors for readable states")
     for size in re.findall(r"font(?:-size)?\s*:[^;}]*?\b(\d+(?:\.\d+)?)px", bare):
         if float(size) < 14:
             err(f"type: {size}px text, smallest is 14px")
@@ -399,7 +408,19 @@ def selftest():
     split = GOOD.replace("  finalCta: {", "  application: { button: 'Apply' },\n  finalCta: {")
     if not any(e.startswith("cta: different") for e in check(split)[0]):
         bad.append("missed a form button with other words")
-    print("\n".join(bad) or f"selftest: {len(cases) + 23} passed")
+    meta = GOOD.replace("  finalCta: {", "  custom: { items: [{ type: '" + "word " * 35 + "', kind: '" + "word " * 35 + "' }] },\n  finalCta: {")
+    if check(meta)[0]:
+        bad.append("non-visible metadata keys (type/kind) were counted as words")
+    ph_op = GOOD.replace("body{color:var(--text)}", "input::placeholder{opacity:0.75} body{color:var(--text)}")
+    if not any(e.startswith("contrast: ::placeholder") for e in check(ph_op)[0]):
+        bad.append("missed fractional opacity on ::placeholder")
+    dim_op, dim_warn = check(GOOD.replace("body{color:var(--text)}", ".dim{opacity:0.48} body{color:var(--text)}"))
+    if dim_op or not any(w.startswith("contrast: opacity") for w in dim_warn):
+        bad.append(f"fractional opacity should warn, not fail: errors={dim_op}, warns={dim_warn}")
+    end_op, end_warn = check(GOOD.replace("body{color:var(--text)}", ".hide{opacity:0} .show{opacity:1} body{color:var(--text)}"))
+    if end_op or end_warn:
+        bad.append(f"opacity 0/1 should not flag: errors={end_op}, warns={end_warn}")
+    print("\n".join(bad) or f"selftest: {len(cases) + 27} passed")
     return 1 if bad else 0
 
 

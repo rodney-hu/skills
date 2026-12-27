@@ -6,7 +6,7 @@ Design standards live in the design skills. Use the owning skill's check as writ
 
 | Output | Standard | IDs |
 |---|---|---|
-| Funnel or landing page | `design-funnel` Done check, then `design-funnel/references/design-rules.md` "Check before handoff" | `D-FUN`, `D-RULES` |
+| Funnel or landing page | `design-funnel` Done check, then `design-funnel/references/design-rules.md` "Visual check (browser, 375px and 1280px)" | `D-FUN`, `D-RULES` |
 | Design system (SKILL.md + DESIGN.md) | `design-system` Done check | `D-SYS` |
 | Any UI built on a design system | `check-tokens.mjs` guard script, when the project has one | `D-TOKENS` |
 
@@ -15,13 +15,15 @@ Design standards live in the design skills. Use the owning skill's check as writ
 | ID | Check | Evidence |
 |---|---|---|
 | D1 | No horizontal scroll at 375px | 375px screenshot + `scrollWidth <= 375` |
-| D2 | Hierarchy reads promise, then proof, then CTA | 375px and 1280px screenshots |
+| D2 | Visual hierarchy leads with the main promise, supports it (proof, concrete bullets, or working preview where present), and surfaces the primary CTA clearly without burying it | 375px and 1280px screenshots |
 | D3 | Text contrast is 4.5:1 or more; body text 16px or more | axe or Lighthouse accessibility output |
 | D4 | No console errors on load | browser console log |
 | D5 | Lighthouse performance and accessibility are 90 or more (launch pages only) | Lighthouse JSON |
 | D6 | Interactive and asset integrity: no broken images (`naturalWidth > 0`), no dead primary CTA links, and primary button or form responds on click | browser check log + screenshot |
 
 Judge the 375px screenshot first.
+
+On pages without real proof yet (e.g. a new opt-in or waitlist where fake proof is banned), D2 passes when the first screen reads promise, concrete outcomes or preview, then CTA (or promise, CTA, then custom part when the layout recipe puts the form on screen 1).
 
 ## Evidence recipe
 

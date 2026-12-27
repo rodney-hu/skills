@@ -77,6 +77,8 @@ const CONTENT = {
 };
 ```
 
+`CONTENT` holds visible words plus standard non-visible metadata keys ignored by the checker (`href`, `placeholder`, `error`, `alt`, `embed`, `image`, `type`, `kind`, `id`, `key`, `slug`); keep other JS logic out of `CONTENT`.
+
 ### Multi-page files
 
 The first page and small views (`thankYou`, `calendar`, `confirmed`, `checkout`, `result`) live at the top level of `CONTENT`. Any additional full page gets its own group under `pages: { <type>: { ... } }` matching its `data-page` attribute (`optin`, `bridge`, `replay`, `episode`, `sales`), so `check_funnel.py` checks each page against its own limits.
