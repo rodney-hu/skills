@@ -19,7 +19,7 @@
     {
       "id": 2,
       "prompt": "Mock up a book-a-call funnel for a $5k bookkeeping service for dental practices. No copy yet, React please.",
-      "expected_output": "Does not ask for copy: it is a quick mockup. Picks Sales (Booking): Bridge, Calendar, Confirmed. Marked mock text. Proof, price facts and embeds stay placeholders. Default light tokens. Points to copy-asset for real copy.",
+      "expected_output": "Does not ask for copy: it is a quick mockup. Picks Sales (Booking): Bridge, Calendar, Confirmed. Marked mock text. Proof, facts nobody gave and embeds stay placeholders. Default light tokens. Points to copy-asset for real copy.",
       "assertions": [
         "Uses Booking with bridge, calendar and confirmed pages, and says why",
         "Uses page state, not <a href> routing",

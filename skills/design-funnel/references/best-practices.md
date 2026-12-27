@@ -7,7 +7,7 @@ A letter in brackets points to the source list. **House** means a working rule w
 ## Every page
 
 - Use short, common words. Pages at a 5th to 7th grade level converted at 11.1%, against 5.3% for professional-level writing [A].
-- Put the promise and the button on the first screen. On a quiz the answers are the button; thank-you and confirmed pages need none (House). People spent about 57% of their viewing time there, and 74% in the first two screens [B].
+- Put the promise and the button on the first screen. Pages that need no button there are listed in `design-rules.md`, "Parts" (House). People spent about 57% of their viewing time there, and 74% in the first two screens [B].
 - Cut form fields. If you can work it out or ask later, remove it [C].
 - Keep the label visible above the field. Hint text inside the box disappears when people type [D].
 - One column in forms [C].
@@ -28,6 +28,7 @@ A letter in brackets points to the source list. **House** means a working rule w
 | Bridge / VSL | Video on the first screen: up to 50% more engagement [H]. About 30 seconds for an offer, 60 for an explainer [H]. A long VSL shows its length (House) | Autoplay [H] |
 | Episode or replay | Video first, then one next step. Show the length and what they will be able to do (House) | Autoplay [H]. Locked episodes with no reason given (House) |
 | Quiz or audit | One question per screen [I]. Say what the result gives before asking for the email (House). Planning number: 40.1% of people who start leave their details, but single quizzes vary a lot [J] | An invented score or average (House) |
+| Result | Name their answer, give one useful next step, one button (House) | Hiding the result behind a second form (House) |
 | Application | One question per screen, or one short column [C, I]. Say who it is for, and what happens after (House) | Asking for facts you will not use [C] |
 | Demo request | Show the calendar right after the form. In one vendor's 2024 data, booking went from 30% to 66.7% [K] | "We will be in touch" as the last step (House) |
 | Calendar | Call length, topic, and who they meet, beside the calendar (House) | Repeating the full pitch (House) |
@@ -41,7 +42,7 @@ A letter in brackets points to the source list. **House** means a working rule w
 |---|---|
 | Cold (ads, search, shared posts, first visit) | One small free step; a free call counts. Show the problem before the price; the custom part can do it (House) |
 | Warm (email list, followers) | Shorter page. Go to the offer sooner (House). Email traffic often converted better than paid search and paid social [A] |
-| Hot (referral, repeat visitor, replied to you) | Calendar or price first (House) |
+| Hot (referral, repeat visitor, replied to you) | Same pages, same order. Put the price or the call length in the first subhead (House) |
 
 ## Sources
 

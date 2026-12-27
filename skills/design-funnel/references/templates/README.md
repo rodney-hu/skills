@@ -26,7 +26,7 @@ For code templates, add a short header comment so the skill can match it:
 1. Matches on type and pages from the header (or file name).
 2. Keeps the layout, section order, components, sizes, and spacing.
 3. Restyles it with the style input (`../style-tokens.md`).
-4. Puts every word in one `CONTENT` object: given copy first, then `// MOCK`, then `[PLACEHOLDERS]`.
+4. Puts every word in one `CONTENT` object: given copy first, then `// MOCK`, then `[PLACEHOLDERS]`. Ready-made template words keep their mark until the user gives or approves them. On a real page with no proof, the quote section goes.
 5. Builds a new custom part where the template's `CUSTOM PART` comment is, so two builds never match (`../layouts.md`).
 6. Says which template it used in the handoff.
 

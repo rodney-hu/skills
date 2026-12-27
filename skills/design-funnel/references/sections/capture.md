@@ -1,6 +1,6 @@
 # Forms and thank-you
 
-Slots: `capture.emailLabel`, `capture.nameLabel`, `capture.placeholder`, `capture.button`, `capture.microcopy`, `capture.error`, `capture.href` (where the form sends: `[FORM_ENDPOINT]` until given), `application.{headline,questions[{label,type,options[]}],button}`, `thankYou.{headline,steps[]}`, `confirmed.{headline,body,steps[]}`.
+Slots: `capture.emailLabel`, `capture.nameLabel`, `capture.placeholder`, `capture.button`, `capture.microcopy`, `capture.error`, `capture.href` (where the form sends: `[FORM_ENDPOINT]` until given), `application.{headline,questions[{label,type,options[]}],button,next,back,progress}`, `thankYou.{headline,steps[]}`, `confirmed.{headline,body,steps[]}`.
 
 Give each form's fields their own `id`. Check the email before moving on, and show `capture.error` in the `role="alert"` line. Field borders use `--muted`: `--border` is too faint to find. In JSX use `onClick` on the button, not a form submit.
 
@@ -23,20 +23,23 @@ Same as A, stacked, with a first field: `<label for="name-1">{{capture.nameLabel
 ## application form
 ```html
 <section class="px-6 py-24 md:py-40">
-  <form novalidate class="max-w-xl mx-auto space-y-8">
-    <h2 class="text-3xl md:text-5xl font-semibold leading-[1.1]">{{application.headline}}</h2>
+  <form novalidate class="max-w-xl mx-auto space-y-6">
+    <h2 data-reveal class="text-3xl md:text-5xl font-semibold leading-[1.1]">{{application.headline}}</h2>
     <div><label for="q-1" class="block mb-2">{{application.questions[0].label}}</label><input id="q-1" class="w-full bg-transparent border-b border-[var(--muted)] py-4 text-base" /></div>
-    <!-- 3 to 5 questions. The last one asks for the email -->
+    <!-- 3 to 5 questions. The last one asks for the email. On a page with a hero button, application.button has the same words -->
     <button data-cta="primary" class="w-full md:w-auto bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4 font-semibold">{{application.button}}</button>
   </form>
 </section>
 ```
+A question with `options` is a `<fieldset>` with the question as its `<legend>`, and one labeled radio button for each option, each row 44px tall. `type` is `text`, `email`, or `choice`.
+
+In the One question layout, one question shows at a time. A choice moves on by itself. A typed answer has a quiet outlined `application.next` button, which is not the main button. The main button comes after the last answer. `application.back` and `application.progress` work as in the quiz.
 
 ## thank-you steps
 ```html
 <section class="min-h-[80svh] flex items-center px-6 py-24">
   <div class="w-full max-w-xl mx-auto">
-    <h1 data-reveal class="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] mb-10">{{thankYou.headline}}</h1>
+    <h1 data-reveal class="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] mb-10 md:mb-16">{{thankYou.headline}}</h1>
     <ol class="space-y-6 list-decimal pl-6"><li data-reveal>{{thankYou.steps[0]}}</li><!-- 2 or 3 short steps toward one action. The first says when the email comes: [SEND_TIME] if unknown --></ol>
   </div>
 </section>

@@ -8,18 +8,19 @@ import { useEffect, useState } from "react";
 const CONTENT = {
   brand: { name: "{{CHALLENGE_NAME}}" },
   hero: {
-    headline: "{{NUMBER}} days to fix {{TOPIC}}",
-    subhead: "One small task a day. By Day 5 you have {{OUTCOME}}.",
+    headline: "{{NUMBER}} days to fix {{TOPIC}}", // MOCK
+    subhead: "One small task a day. By Day 5 you have {{OUTCOME}}.", // MOCK
   },
   capture: {
-    emailLabel: "Your email",
-    placeholder: "you@example.com",
-    button: "Join the challenge",
-    microcopy: "{{PRICE_OR_FREE}}. Starts {{START_DATE}}. {{MINUTES}} minutes a day.",
-    error: "Please enter a valid email.",
+    emailLabel: "Your email", // MOCK ok
+    placeholder: "you@example.com", // MOCK ok
+    button: "Join the challenge", // MOCK
+    microcopy: "{{PRICE_OR_FREE}}. Starts {{START_DATE}}. {{MINUTES}} minutes a day.", // MOCK
+    error: "Please enter a valid email.", // MOCK ok
+    href: "[FORM_ENDPOINT]",
   },
   steps: {
-    headline: "Five days, five tasks",
+    headline: "Five days, five tasks", // MOCK
     items: [
       { title: "{{DAY_1_TITLE}}", teaser: "{{DAY_1_TEASER}}" },
       { title: "{{DAY_2_TITLE}}", teaser: "{{DAY_2_TEASER}}" },
@@ -30,13 +31,13 @@ const CONTENT = {
   },
   proof: { quotes: [{ quote: "{{QUOTE_1}}", name: "{{NAME_1}}", role: "{{ROLE_1}}" }] },
   author: { name: "{{AUTHOR_NAME}}", title: "{{AUTHOR_TITLE}}", bio: "{{AUTHOR_BIO}}", image: "{IMAGE: portrait of the author}" },
-  finalCta: { headline: "Start with Day 1", button: "Join the challenge" },
-  thankYou: { headline: "You are in", steps: ["Day 1 arrives {{START_DATE}}.", "Look for an email from {{SENDER_NAME}}."] },
+  finalCta: { headline: "Start with Day 1", button: "Join the challenge" }, // MOCK
+  thankYou: { headline: "You are in", steps: ["Day 1 arrives {{START_DATE}}.", "Look for an email from {{SENDER_NAME}}."] }, // MOCK
   footer: {
     copyright: "{{COPYRIGHT}}",
     links: [
-      { label: "Terms", href: "[TERMS_LINK]" },
-      { label: "Privacy", href: "[PRIVACY_LINK]" },
+      { label: "Terms", href: "[TERMS_LINK]" }, // MOCK ok
+      { label: "Privacy", href: "[PRIVACY_LINK]" }, // MOCK ok
     ],
   },
 };
@@ -82,7 +83,7 @@ const style = `
   .author .bio { margin-top:24px; max-width:30em; }
   .portrait { flex:0 0 280px; aspect-ratio:4/5; background:var(--surface); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; font-size:15px; color:var(--muted); }
   footer { display:flex; justify-content:space-between; gap:16px; padding:48px 0; font-size:15px; color:var(--muted); }
-  footer a { color:inherit; margin-left:24px; }
+  footer a { display:inline-block; padding:12px 0; color:inherit; margin-left:24px; }
   .motion [data-reveal] { opacity:0; transform:translateY(24px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); transition-delay:calc(var(--i,0)*90ms); }
   .motion [data-reveal].in { opacity:1; transform:none; }
   @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none!important; transition:none!important; } }

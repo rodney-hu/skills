@@ -18,23 +18,29 @@ from pathlib import Path
 # type: (most words, most sections)
 PAGE = {
     "optin": (120, 3), "waitlist": (120, 3),
-    "thankyou": (80, 2), "confirmed": (80, 2), "calendar": (80, 2), "replay": (80, 2), "checkout": (80, 2),
+    "thankyou": (80, 2), "confirmed": (80, 2), "result": (80, 2), "calendar": (80, 2), "replay": (80, 2), "checkout": (80, 2),
     "bridge": (200, 4), "webinar": (200, 4), "quiz": (200, 4), "application": (200, 4),
     "demo": (200, 4), "episode": (200, 4),
     "offer": (350, 6), "challenge": (350, 6), "sales": (1200, 13),
 }
 WORDS = {
     "headline": 10, "subhead": 20, "title": 10, "teaser": 20, "result": 20, "body": 40, "bio": 40,
-    "a": 40, "quote": 40, "cta": 5, "button": 5, "microcopy": 20, "bullets": 10, "steps": 20,
-    "yes": 10, "no": 10,
+    "a": 40, "quote": 40, "cta": 5, "button": 5, "microcopy": 20, "reassurance": 20, "bullets": 10, "steps": 20,
+    "yes": 10, "no": 10, "question": 10, "emailHeadline": 10, "options": 10, "items": 10, "promise": 20,
+    "takeaway": 20, "note": 20,
 }
 CUSTOM_MAX = 60
 NOT_COUNTED = {"footer", "custom", "meta"}
-OTHER_PAGES = {"thankYou", "confirmed", "success", "calendar", "checkout", "result", "video", "episodes"}
-SMALL_PAGES = {"thankYou", "confirmed", "calendar", "checkout"}
+SMALL_PAGES = {"thankYou", "confirmed", "calendar", "checkout", "result"}
+NO_BUTTON = {"thankyou", "confirmed", "calendar"}
 HIDDEN_KEYS = {"error", "href", "embed", "image", "placeholder", "alt"}
-CTA_SLOTS = [("hero", "cta"), ("capture", "button"), ("finalCta", "button"), ("pricing", "cta"), ("nav", "cta"), ("video", "cta")]
+CTA_SLOTS = [("hero", "cta"), ("capture", "button"), ("finalCta", "button"), ("pricing", "cta"), ("nav", "cta"), ("video", "cta"), ("application", "button")]
 MARK = re.compile(r"\{\{[^}]*\}\}|\{IMAGE:[^}]*\}|\[[A-Z][A-Z0-9_]*(?::[^\]]*)?\]")
+
+
+def page_type(name):
+    """data-page or pages.<name> to a type: "thank-you" is thankyou, "episode-2" is episode."""
+    return re.sub(r"[^a-z]", "", name.lower())
 
 
 class Literal:
@@ -152,36 +158,52 @@ def check(src, kind="optin", jsx=False, final=False, template=False, verbatim=Fa
     bare = re.sub(r"<!--.*?-->|/\*.*?\*/", "", code, flags=re.S)
 
     # words
-    page_words = custom_words = 0
-    other_words = {}
+    page_words = 0
+    custom = {}
+    other_words, result_words = {}, {}
     for path, text in leaves(content):
         key = next((k for k in reversed(path) if isinstance(k, str)), "")
         if key in HIDDEN_KEYS:
             continue
         n, name = count(text), ".".join(map(str, path))
-        if path[0] == "custom":
-            custom_words += n
+        where = path[2:] if path[0] == "pages" else path
+        if where[0] == "custom":
+            custom[path[:-len(where)]] = custom.get(path[:-len(where)], 0) + n
         elif key in WORDS and n > WORDS[key]:
             long(f"words: {name} has {n}, most is {WORDS[key]}")
-        if path[0] not in NOT_COUNTED | OTHER_PAGES:
-            page_words += n
-        elif path[0] in SMALL_PAGES:
+        if path[0] == "pages":
+            if path[2] not in NOT_COUNTED:
+                other_words[path[1]] = other_words.get(path[1], 0) + n
+        elif path[:2] == ("result", "items"):  # the visitor sees one result
+            result_words[path[2]] = result_words.get(path[2], 0) + n
+        elif path[0] in SMALL_PAGES and page_type(path[0]) != kind:
             other_words[path[0]] = other_words.get(path[0], 0) + n
+        elif path[0] not in NOT_COUNTED:
+            page_words += n
     most_words, most_sections = PAGE[kind]
     if page_words > most_words:
         long(f"words: page has {page_words}, most for {kind} is {most_words}")
+    if result_words:
+        other_words["result"] = other_words.get("result", 0) + max(result_words.values())
     for name, n in other_words.items():
-        if n > 80:
-            long(f"words: {name} view has {n}, most is 80")
-    if custom_words > CUSTOM_MAX:
-        err(f"words: custom part has {custom_words}, most is {CUSTOM_MAX}")
+        if page_type(name) not in PAGE:
+            err(f"pages: '{name}' is not a page type. Use one of: {', '.join(sorted(PAGE))}")
+        elif n > PAGE[page_type(name)][0]:
+            long(f"words: {name} view has {n}, most is {PAGE[page_type(name)][0]}")
+    for n in custom.values():
+        if n > CUSTOM_MAX:
+            err(f"words: custom part has {n}, most is {CUSTOM_MAX}")
 
     # sections, counted for each data-page view
     pages = re.findall(r"<\w+[^<>]*\sdata-page=", bare)
     starts = [m.start() for m in re.finditer(r"<\w+[^<>]*\sdata-page=", bare)] if len(pages) > 1 else [0]
     counts = [len(re.findall(r"<section\b", bare[a:b])) for a, b in zip(starts, starts[1:] + [len(bare)])]
-    if max(counts) > most_sections:  # the longest view is the main page
-        err(f"sections: page has {max(counts)}, most for {kind} is {most_sections}")
+    names = re.findall(r"<\w+[^<>]*\sdata-page=[\"']([^\"']+)", bare) if len(pages) > 1 else []
+    for i, n in enumerate(counts):  # a view with an unknown name gets the main type
+        view = page_type(names[i]) if len(names) == len(counts) else kind
+        view = view if view in PAGE else kind
+        if n > PAGE[view][1]:
+            long(f"sections: page has {n}, most for {view} is {PAGE[view][1]}")
     h1 = len(re.findall(r"<h1\b", bare))
     if h1 != max(1, len(pages)):
         err(f"h1: found {h1}, expected {max(1, len(pages))} (one per page)")
@@ -214,7 +236,8 @@ def check(src, kind="optin", jsx=False, final=False, template=False, verbatim=Fa
     if "{{" in block and not template:
         err("marks: {{SLOT}} is still in CONTENT")
     if final:
-        left = sorted(set(re.findall(r"\[[A-Z][A-Z0-9_]+\]|\{IMAGE:[^}]*\}", block)))
+        links = " ".join(re.findall(r"(?:href|src|action)=[\"']([^\"']*)", bare))
+        left = sorted(set(re.findall(r"\[[A-Z][A-Z0-9_ ]+\]|\{IMAGE:[^}]*\}", block + links)))
         if left:
             err("marks: placeholders left: " + ", ".join(left))
         if re.search(r"MOCK(?! ok\b)", block):
@@ -223,11 +246,13 @@ def check(src, kind="optin", jsx=False, final=False, template=False, verbatim=Fa
             err("build: Tailwind Play CDN is for mockups only")
 
     # one CTA
-    labels = {content[g][k] for g, k in CTA_SLOTS if isinstance(content.get(g), dict) and content[g].get(k)}
-    if len(labels) > 1:
-        (warn if len(pages) > 1 else err)("cta: different button words: " + " / ".join(sorted(labels)))
-    tags = re.findall(r"<(?:a|button)\b[^>]*data-cta=\"primary\"[^>]*>", bare)
-    if not tags:
+    for group in [content, *(content.get("pages") or {}).values()]:
+        labels = {group[g][k] for g, k in CTA_SLOTS if isinstance(group.get(g), dict) and group[g].get(k)}
+        if len(labels) > 1:
+            (warn if len(pages) > 1 or verbatim else err)("cta: different button words: " + " / ".join(sorted(labels)))
+    tags = re.findall(r"<(?:a|button)\b(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*>", bare)
+    tags = [t for t in tags if 'data-cta="primary"' in t]
+    if not tags and kind not in NO_BUTTON:
         err('cta: no element has data-cta="primary"')
     targets = {t for tag in tags for t in re.findall(r"href=[\"{]([^\"}]+)", tag)}
     if len(targets) > 1 and len(pages) < 2:
@@ -292,7 +317,7 @@ def selftest():
     long = " ".join(["word"] * 11)
     cases = [  # (find, replace, expected start of error)
         ("Sleep through the night", long, "words: hero.headline"),
-        ("Try again'", "Try again' }, extra: { note: '" + "word " * 130 + "'", "words: page has"),
+        ("Try again'", "Try again' }, extra: { filler: '" + "word " * 130 + "'", "words: page has"),
         ("Try again'", "Try again' }, custom: { mail: '" + "word " * 70 + "'", "words: custom part"),
         ("--muted:#555555", "--muted:#aaaaaa", "contrast: --muted on --bg"),
         ("--accent:#1f4fd8", "--accent:#6366f1", "contrast: --accent-fg on --accent"),
@@ -335,7 +360,7 @@ def selftest():
         bad.append("missed // MOCK in --final")
     if check(GOOD.replace("'Tonight',", "'Tonight', // MOCK ok\n"), final=True)[0]:
         bad.append("// MOCK ok flagged in --final")
-    crowded = GOOD.replace("  finalCta: {", "  confirmed: { note: '" + "word " * 81 + "' },\n  finalCta: {")
+    crowded = GOOD.replace("  finalCta: {", "  confirmed: { filler: '" + "word " * 81 + "' },\n  finalCta: {")
     if not any("confirmed view has 81" in e for e in check(crowded)[0]):
         bad.append("missed a crowded confirmed view")
     views = GOOD.replace("<section>", '<main data-page="a"><section>').replace("</section>", "</section>" + "%s" + '</main><main data-page="b"><h1></h1><section></section></main>')
@@ -343,7 +368,38 @@ def selftest():
         bad.append("sections of two views were added together")
     if not any(e.startswith("sections: page has 4") for e in check(views % ("<section></section>" * 3))[0]):
         bad.append("missed 4 sections in a two-view file")
-    print("\n".join(bad) or f"selftest: {len(cases) + 11} passed")
+    many = GOOD.replace("</section>", "</section>" + "<section></section>" * 3)
+    if check(many, verbatim=True)[0]:
+        bad.append("--verbatim still failed on section count")
+    def group(name, n):
+        return GOOD.replace("  finalCta: {", "  pages: { " + name + ": { hero: { filler: '" + "word " * n + "' } } },\n  finalCta: {")
+    if check(group("sales", 900))[0] or not any("bridge view has 201" in e for e in check(group("bridge", 201))[0]):
+        bad.append("a later page must be counted against its own limit")
+    if not any(e.startswith("pages: ") for e in check(group("extra", 5))[0]):
+        bad.append("missed an unknown page name")
+    results = GOOD.replace("  finalCta: {", "  result: { items: [{ filler: '" + "word " * 60 + "' }, { filler: '" + "word " * 60 + "' }] },\n  finalCta: {")
+    if check(results)[0]:
+        bad.append("quiz results were added together")
+    two = GOOD.replace("<section>", '<main data-page="optin"><section>').replace("</section>", '</section></main><main data-page="%s"><h1></h1>' + "<section></section>" * 6 + "</main>")
+    if check(two % "sales")[0] or not any("most for bridge is 4" in e for e in check(two % "bridge")[0]):
+        bad.append("sections of a later page need its own limit")
+    if not any("[CTA_LINK]" in e for e in check(GOOD.replace("</section>", '<a href="[CTA_LINK]"></a></section>'), final=True)[0]):
+        bad.append("missed a blank link in the markup")
+    if any(e.startswith("cta: no") for e in check(GOOD.replace('data-cta="primary"', 'onClick={() => go()} data-cta="primary"'))[0]):
+        bad.append("an arrow function hid the main button")
+    if not any("[CHECKOUT LINK]" in e for e in check(GOOD.replace("Tonight", "[CHECKOUT LINK]"), final=True)[0]):
+        bad.append("missed a mark with a space")
+    if not any(e.startswith("words: custom part") for e in check(group("sales", 5).replace("sales: {", "sales: { custom: { a1: '" + "word " * 61 + "' },"))[0]):
+        bad.append("missed a long custom part on a later page")
+    if any(e.startswith("cta: no") for e in check(GOOD.replace('data-cta="primary"', ""), kind="thankyou")[0]):
+        bad.append("a thank-you page needs no button")
+    labels = GOOD.replace("'Tonight', button: 'Send Day 1'", "'Tonight', button: 'Join now'")
+    if check(labels, verbatim=True)[0]:
+        bad.append("--verbatim must keep given button labels")
+    split = GOOD.replace("  finalCta: {", "  application: { button: 'Apply' },\n  finalCta: {")
+    if not any(e.startswith("cta: different") for e in check(split)[0]):
+        bad.append("missed a form button with other words")
+    print("\n".join(bad) or f"selftest: {len(cases) + 23} passed")
     return 1 if bad else 0
 
 

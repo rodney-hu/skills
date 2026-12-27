@@ -1,6 +1,6 @@
 # Layouts
 
-Pick one for the funnel's main page. The small pages after it (thank-you, calendar, checkout) keep its colors, type and alignment. Each has a different shape, so two funnels never look like the same page in new colors.
+Pick one for the funnel's main page (`page-schemas.md` says which that is). Every page after it keeps its colors, type and alignment. Each has a different shape, so two funnels never look like the same page in new colors.
 
 ## Pick
 
@@ -19,22 +19,24 @@ Long sales pages: use one of these for the first two screens, then the sales rec
 
 ## First screen
 
-"Left headline, email box with the button beside it, empty right side" is not a finished first screen. Give the form its own place:
+"Left headline, email box with the button beside it, empty right side" is not a finished first screen. The recipes say only "hero". This table says how to build it:
 
-| Layout | Where the form or button goes first | At the end |
-|---|---|---|
-| Open field | On the empty side of the scene, scene behind the whole screen | Alone, one line, over the end of the scene |
-| Side stage | In the half that stays | It stays in view |
-| Object first | Beside or under the object. At 1280px most of the object shows | Under the finished object |
-| Letter | Inside the letter, after the greeting and first lines | In the last line, as the sign-off |
-| Path | At the first stop of the line | At the last stop |
-| One question | After the last answer | Same |
+| Layout | Start from | Where the form or button goes first | At the end |
+|---|---|---|---|
+| Open field | `hero-A` | On the empty side of the scene, scene behind the whole screen | The final CTA, over the end of the scene |
+| Side stage | `hero-C` | In the half that stays | It stays in view. On mobile, repeat it |
+| Object first | `hero-C`, not split: the object large in the center, the words above or below it | Under the headline or under the object. The object is bigger than the text. At 1280px most of it shows | Under the finished object |
+| Letter | `hero-B`, one centered `max-w-xl` column | Inside the letter, after a greeting (mock it as `// MOCK` when the copy has none) and at most two short lines | In the last line, as the sign-off |
+| Path | `hero-B`, the line starts beside the headline | At the first stop of the line | At the last stop |
+| One question | The question. An application puts its hero headline above the first question (no `application.headline`), the custom part beside it (under it on a phone), and the fit part (on a demo request, the quotes) below the form | After the last answer | Same |
 
-A template, or a Bridge with its video, keeps its own first screen.
+In every row but the last, the button still shows on the first phone screen. In Object first, Letter, and Path the custom part can be this first screen.
+
+A page that starts with a video, a calendar, or an episode keeps that block as its first screen. The layout then shapes what comes after. A template keeps its own first screen.
 
 ## Custom part
 
-The main page has one part no other page could use. It shows the offer working, so it replaces text.
+The main page has one part no other page could use. The pages after it need none. It shows the offer working, so it replaces text.
 
 1. Name the one thing the visitor gets or feels.
 2. Show it happening. Examples:
@@ -52,6 +54,7 @@ Build it with HTML, CSS, or inline SVG. No stock icons. Use made-up data only if
 Before building, write one line: `Layout: <name>. Custom part: <what it does>. Last build: <pair or none known>.`
 
 - Same person, last build known (earlier in the chat, or files in the folder): use a different layout and a different custom part.
-- Two pages in one job: different layout, custom part, and first screen.
-- A design system, or the default style, fixes colors, fonts, and buttons. It does not fix the layout, so still pick a new one.
+- A quiz always uses One question. A second quiz changes only the custom part.
+- Two separate funnels in one job: different layout, custom part, and first screen.
+- A design system, or the default style, fixes colors, fonts, and corners. It does not fix the layout, so still pick a new one.
 - The user names a layout or template: use it. Only the custom part must be new.

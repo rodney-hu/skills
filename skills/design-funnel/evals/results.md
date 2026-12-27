@@ -49,4 +49,19 @@ Same 10 tests, new agents, new reviewer. The target was 86 (95%). It was not rea
 
 Fixed after this round and NOT scored again: a first-screen table in `layouts.md`, the three clashes, the five unclear rules, and `video.cta` in the checker.
 
+## Rules check, 2026-12-26
+
+Only the "Rules agree" row (10 points). Paper review, no pages built. A new reader each time, who did not see earlier scores. Every point found was fixed before the next pass.
+
+| Pass | Jobs walked | Score | Found |
+|---|---|---|---|
+| 1 | 9 | 3 | 2 clashes, 3 unclear rules |
+| 2 | 9 | 8 | 0 clashes, 2 unclear rules |
+| 3 | 11 | 5 | 2 clashes, 1 unclear rule |
+| 4 | 11 | 7 | 1 clash, 1 unclear rule |
+
+Two more readers compared the rules value by value: 24 findings, then 12. All fixed. The two findings of pass 4 are fixed and NOT scored again. The other rows were not scored again, so the total above stays 77.
+
+Biggest fixes: each layout names its first-screen block, later full pages get their own `pages.<type>` group, and the checker holds each page in a file to its own limits.
+
 Still open: no line in `files/sales-copy.md` is over a limit, so test 7 does not test the list of long lines.

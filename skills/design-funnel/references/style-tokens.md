@@ -20,9 +20,9 @@ These values are also the default when no style is given: light, quiet, one blue
 
 | Input | How to read it |
 |---|---|
-| Design system (`design-system` DESIGN.md, tokens CSS, or Tailwind preset) | Use its tokens as is. Map names onto the set above. Do not add colors it lacks: no button text color given, use its ink or its white, whichever passes 4.5:1 |
+| Design system (`design-system` DESIGN.md, tokens CSS, or Tailwind preset) | Use its tokens as is. Map names onto the set above. Do not bring in new colors: no button text color given, use its ink or its white, whichever passes 4.5:1 |
 | Inspiration URL | `firecrawl_scrape` with `branding` and `screenshot` formats. The two disagree: the screenshot wins. Fallback: WebFetch the page and read CSS colors and fonts, or ask for a screenshot |
-| Screenshot | Read colors, type style, spacing, and corner shape by eye. Name the hexes you pick |
+| Screenshot | Read colors, type style, and corner shape by eye. Name the hexes you pick |
 | Plain description ("warm, calm, light, serif headlines") | Pick tokens that match. State your picks in the handoff |
 | Nothing, or "default style" | The default above, as it is |
 
@@ -36,9 +36,11 @@ A style you pick from a description starts from the subject. Take colors from th
 --bg:#101114; --surface:#191b1f; --border:#2b2e34; --text:#f3f3f1; --muted:#a3a7ae;
 ```
 
-Keep the accent, then check it again: text on `--accent` and any accent-colored text on `--bg` both need 4.5:1.
+Keep the accent, then check it again: text on `--accent` and accent-colored text in the custom part both need 4.5:1.
 
-`--border` not given: the text color at 12% opacity.
+## Colors nobody gave you
+
+Work these out from the given ones. This does not count as adding a color. `--border`: the text color mixed 12% into the background, as hex. `--muted`: the text color mixed into the background, still 4.5:1 or more. `--surface`: the text color mixed 4% into the background.
 
 ## Templates
 

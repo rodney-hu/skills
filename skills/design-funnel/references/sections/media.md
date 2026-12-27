@@ -1,6 +1,6 @@
 # Media and interactive parts
 
-Slots: `video.{headline,subhead,runtime,embed,cta}`, `calendar.{headline,subhead,embed}`, `episodes.{headline,items[{title,takeaway,runtime,embed}]}`, `quiz.{questions[{question,options[]}],back}`, `result.{headline,body,cta}`.
+Slots: `video.{headline,subhead,runtime,embed,cta,reassurance}`, `calendar.{headline,subhead,embed}`, `episodes.{headline,items[{title,takeaway,runtime,embed,cta}]}`, `quiz.{promise,questions[{question,options[]}],progress,back,emailHeadline}`, `result.items[{headline,body}]`, `result.cta`.
 
 ## video
 ```html
@@ -15,22 +15,22 @@ Slots: `video.{headline,subhead,runtime,embed,cta}`, `calendar.{headline,subhead
   </div>
 </section>
 ```
-Bridge and replay pages use this. `video.embed` is `[VIDEO_URL]` until given. No autoplay. The picture, headline and button all show on the first screen, in any layout.
+Bridge and replay pages use this. `video.embed` is `[VIDEO_URL]` until given. `video.reassurance` is one optional small line under the button. No autoplay. The picture, headline and button all show on the first screen, in any layout.
 
 ## calendar
 ```html
 <section class="px-6 py-24">
   <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 md:gap-24">
-    <div class="md:w-1/3"><h1 class="text-4xl font-semibold leading-[1.05] mb-4">{{calendar.headline}}</h1><p class="text-[var(--muted)]">{{calendar.subhead}}</p></div>
+    <div class="md:w-1/3"><h1 data-reveal class="text-4xl font-semibold tracking-tight leading-[1.05] mb-6">{{calendar.headline}}</h1><p class="text-[var(--muted)]">{{calendar.subhead}}</p></div>
     <div class="md:w-2/3 min-h-[560px] bg-[var(--surface)] rounded-[var(--radius)] flex items-center justify-center text-[var(--muted)]">{{calendar.embed}}</div>
   </div>
 </section>
 ```
 
 ## episodes
-Use the video part for the open episode, with `episodes.items[n]`. Under it, a plain list of the episodes. Mark the open one with `aria-current="true"`.
+Use the video part for the open episode. The H1 is `episodes.items[n].title`, the subhead is its `takeaway`. Its `cta` is the button in the video part and in the final CTA. It opens the next episode. In the last one it opens the sales page or calendar. `episodes.headline` is the H2 of the list. Under it, a plain list of the episodes. Mark the open one with `aria-current="true"`.
 
 ## quiz
-One question per screen. The question is the `<h1>`. Answers are full-width `<button>`s at least 56px tall. A click moves on, with the page-change fade. Show progress as "2 of 5" in text, and a `quiz.back` link. Ask for the email after the last question and before the result, and say what the visitor will get. 3 to 7 questions.
+One question per screen. The question is the `<h1>`. On the first one, `quiz.promise` is a line above it that says what the visitor gets. Answers are full-width `<button>`s at least 56px tall. A click moves on, with the page-change fade. Show progress as "2 of 5" in text (`quiz.progress`, the script fills in the numbers), and a `quiz.back` link (`py-3`). Ask for the email after the last question and before the result, with `quiz.emailHeadline` as the `<h1>` (one `<h1>` element, the script changes its text at each step): it says what the visitor will get. 3 to 7 questions. The result card (the custom part) sits beside the question, under it on a phone, and fills in with each answer.
 
-**result:** one sentence that names their answer, one line of advice, one button. Never invent a score or a benchmark.
+**result:** write 2 to 4 results in `result.items`. The answers pick one, and only that one shows. Each has a headline that names their answer (the `<h1>`), one line of advice, and the same button, `result.cta`. Never invent a score or a benchmark.

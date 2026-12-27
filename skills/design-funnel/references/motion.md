@@ -9,8 +9,8 @@ Movement should feel like the page is breathing. If a visitor notices the animat
 | Page opens | Hero parts fade up, one after another | 700ms each, 90ms apart |
 | Section enters the screen | Fade up once | 700ms, 24px |
 | Main button | Color shift on hover, tiny press on click | 200ms, `scale(.98)` |
-| Page change, form sent | Old page fades out, new page fades in, scroll to top | 350ms |
-| Custom part | One effect: scroll-linked, slow looping, or hands-on (a slider the visitor drags) | The one place to be bold |
+| Page change, form sent | New page fades up through its own `data-reveal` parts, scroll to top. The next quiz question fades in | 700ms, question 350ms |
+| Custom part | One effect: opens once on entry, scroll-linked, slow looping, or hands-on (a slider the visitor drags) | The one place to be bold |
 
 Easing: `cubic-bezier(.22,1,.36,1)`. Parts that enter, leave, or press use `opacity` and `transform` only. Two exceptions: the button's color shift, and colors or sizes inside the custom part. No bounce, no spin, no parallax on text, no counters running up. Never change how fast the page scrolls or block it; a pinned scene with normal scrolling is fine.
 
@@ -35,7 +35,7 @@ if (!calm && 'IntersectionObserver' in window) {
 }
 ```
 
-Put `data-reveal` on a part, and `style="--i:1"`, `--i:2` to stagger. Run the script after `CONTENT` is rendered. JSX: same CSS, and run the script in `useEffect` with `io.disconnect()` as cleanup. Run it again when the page state changes.
+Put `data-reveal` on a part, and `style="--i:1"`, `--i:2` to stagger. Never put it on a button: it would slow the button's own movement. Put it on a wrapper around the button. Run the script after `CONTENT` is rendered. JSX: same CSS, and run the script in `useEffect` with `io.disconnect()` as cleanup. Run it again when the page state changes. In a new view, its headline has `data-reveal`.
 
 ## Scroll-linked custom part
 
@@ -53,7 +53,7 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
 update();
 ```
 
-The section is taller than the screen (`height: 220svh`) with a `position: sticky; top: 0; height: 100svh` child. The end state must make sense as a still picture: "reduce motion" shows that one, at normal height.
+The section is taller than the screen (`height: 220svh`) with a `position: sticky; top: 0; height: 100svh` child. The end state must make sense as a still picture: "reduce motion" shows that one, at normal height (set `--p` to 1 and skip this script).
 
 The pinned child holds its own words. No words from the section before or after may pass behind it.
 
