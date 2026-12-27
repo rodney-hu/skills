@@ -31,38 +31,34 @@ Example text inside the custom part (a sample email, a receipt) has its own limi
 
 ## Space
 
-- One idea per screen. A visitor should see one headline and one thing to look at.
-- Nothing slides over words. A sticky or moving scene has its own space, and text stops before it.
-- Sections: `py-24 md:py-40 px-6`, short ones too (guarantee, price, FAQ). Only these use less, as their block shows: first screens, one-screen pages (calendar, checkout, thank-you, confirmed), number and logo rows, nav, footer. A pinned or full-screen scene sets its own height.
-- Every section keeps its top and bottom space, also after a background change. Never set one to 0 to save room.
-- Section heading to a list, cards, or steps: `mb-10 md:mb-16`. To one paragraph, a price, or a button: `mb-6` to `mb-10`. A name and its job title: `mb-2`.
-- Between cards, steps, and columns: `8` or more. Lines of one list or form, and the parts of one row (name and quote, label and field): `2` to `6`.
-- Use only Tailwind steps 2, 3, 4, 6, 8, 10, 12, 16, 24, 32, 40.
-- Widths: wide `max-w-6xl`, headlines and one large quote `max-w-2xl` to `4xl`, text and narrow columns `max-w-xl` (the headline inside keeps that width), email form, price, and checkout `max-w-md`, application form `max-w-xl`.
+Whitespace creates the calm, premium feel. Let `sections/*.md` own block-level padding and margins; follow these rules across every page:
+
+- One idea per screen: one headline and one thing to look at.
+- Nothing slides over words. A sticky or moving scene keeps its own space; text stops before it.
+- Generous section breathing room (`py-24 md:py-40 px-6` default; shorter only where a block in `sections/` sets less). Never set top or bottom padding to 0 to save room, even after a background change.
+- Keep reading widths narrow (`max-w-xl` for prose, `max-w-md` for email/price/checkout, `max-w-6xl` wide).
 - Separate with space first, a hairline second, a box last. At most one boxed element per section.
 
 ## Type
 
-- H1 `text-4xl md:text-6xl leading-[1.05] tracking-tight`. A layout may go bigger from `md:` up. Calendar and checkout stay at `text-4xl`. A headline beside a video or in a half column may use `md:text-5xl`. Quotes and prices may be large, as their blocks show. H2 `text-3xl md:text-5xl leading-[1.1]`. H3 `text-lg md:text-xl`. Body `text-base md:text-lg leading-relaxed`, set once on `<body>`. Smallest text is 14px.
+- Baseline sizes: H1 `text-4xl md:text-6xl leading-[1.05] tracking-tight`, H2 `text-3xl md:text-5xl leading-[1.1]`, H3 `text-lg md:text-xl`, Body `text-base md:text-lg leading-relaxed` (set once on `<body>`). Blocks in `sections/` may adjust H1 size where noted. Smallest text is `14px`.
 - Two fonts at most. Two weights at most, plus one for buttons.
-- `text-wrap: balance` on headlines. From 768px up, no headline ends on a single word.
+- `text-wrap: balance` on headlines; from 768px up, no headline ends on a single word.
 - Left-align anything longer than 2 lines.
 
 ## Color
 
-- One accent. It goes on the main button, the focus ring, and in the custom part. Nowhere else. The style has two accents: use the one on its main button.
-- One background for the whole page. Change it once at most, where the story turns. No light and dark stripes. A page that slowly changes color as its custom part has used that one change. A scene inside the custom part does not count.
-- Text on every background, and button text on the accent: 4.5:1 or more.
+- One accent: main button, focus ring, and custom part only. If the style gives two accents, use the main button's accent.
+- One background for the page. Shift it once at most where the story turns (no light/dark stripes; a scroll color shift counts as that one change).
+- 4.5:1 contrast or higher for all text and button text.
 
 ## Parts
 
-- Main button: `bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4`. One style and one label per page ("word for word" copy keeps its own labels), and the nav link and form button use that label too. Each `data-page` view is a page, so a checkout can have its own words.
-- CTA: visible on the first screen and at the end. No button on the first screen of a quiz or a One question page (the answers are the button), a thank-you, a confirmed page, or a calendar (the embed is the action). A page that fits one screen needs one. A button that stays on the screen all the way down counts for both. On a One question page the button after the last answer counts as the end. The sales page adds one after proof (after the steps when there is no proof) and one after the price: repeat the main button under that part.
-- Form fields have a visible label above them. Ask only for what the next step needs.
-- Logo: check its contrast against the header. A dark see-through logo needs a light surface.
-- Images: sized box, `alt` text, `{IMAGE: what it shows}` until a real one exists. A hero photo keeps its subject clear: nothing on top of it.
-- Real proof only. No proof given: `[PLACEHOLDER]` in a mockup. On a real page, leave the section out and list it in the handoff.
-- Movement: `motion.md`.
+- **Main button:** `bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4`. One style and one label per `data-page` view (including nav and form buttons; "word for word" keeps given labels).
+- **CTA placement:** Visible on the first screen and at the end. Skip the first-screen button only when the screen itself is the action (quiz, One question, thank-you, confirmed, calendar); a sticky button counts for both. Sales pages repeat the CTA after proof (or steps if no proof) and after price.
+- **Forms:** Visible label above every field. Ask only for what the next step needs.
+- **Logo & images:** Check logo contrast against the header. Give images a sized box, `alt` text, and `{IMAGE: what it shows}` until real art exists. Keep hero subjects clear of overlapping text.
+- **Proof & motion:** Real proof only (mockup uses `[PLACEHOLDER]`; real page drops empty proof and notes it). Movement follows `motion.md`.
 
 ## Signs of a generic page (never)
 
@@ -74,6 +70,6 @@ Example text inside the custom part (a sample email, a receipt) has its own limi
 - Numbers like 01, 02, 03 on things that are not in order
 - Trust rows that say nothing ("Free. Simple. No fluff.")
 
-## Check before handoff
+## Visual check (browser, 375px and 1280px)
 
-Word limits kept · one idea per screen · section count kept · every section keeps its space · one background, one accent · one button style, one CTA target · layout and custom part named, not a repeat · none of the generic signs · labels on every field · contrast 4.5:1 · logo contrast checked · hero subject clear · scroll slowly at 375px and 1280px: no words covered at any point · movement works, and "reduce motion" shows everything at once · no sideways scroll at 375px · `scripts/check_funnel.py` passes.
+Run `scripts/check_funnel.py` first, then verify what the script cannot see: one idea per screen · generous section space · one background and one accent · distinct layout and custom part · no generic signs · logo contrast and clear hero subject · scroll slowly at both widths with no covered words or sideways scroll · motion works and reduced motion shows everything at once.

@@ -63,11 +63,11 @@ The user asks for one page by name: build that page. It has a form: also build t
 | Sales | Offer page | Offer page, Checkout, Confirmed |
 | Sales | Long-form, course launch | Sales page, Checkout, Confirmed |
 
-Each page name matches a recipe in `sections/README.md`. Framing (challenge, course, sprint, bootcamp, workshop) only changes the words. It comes from the copy. When the user names no page type, a free one is a Challenge and a paid one follows the price rows above. The user says "challenge page" and no price: build the Challenge page and write `[PRICE]` in `capture.microcopy`.
+Each page name matches a recipe in `sections/README.md`. Framing (challenge, sprint, bootcamp, workshop) only changes the words. No page type named: free uses Challenge; paid follows the price rows above. "Challenge page" with no price puts `[PRICE]` in `capture.microcopy`.
 
 ## Slots
 
-Slot names live in the `sections/` files. `brand` and `footer` are always there. `hero` is there when the recipe starts with a hero. Other pages take their H1 from their first part (`video.headline`, `thankYou.headline`, `calendar.headline`). On a quiz each question is the H1 while it shows, then `quiz.emailHeadline`, then the result.
+Slot names live in `sections/*.md`. Always include `brand` and `footer`, plus `hero` when the recipe starts with a hero (other pages take their H1 from their first part: `video.headline`, `thankYou.headline`, `calendar.headline`, or the active quiz question). Add only the slots your chosen blocks list, plus `custom: { ... }` for the custom part.
 
 ```js
 const CONTENT = {
@@ -77,35 +77,23 @@ const CONTENT = {
 };
 ```
 
-Then add only the slots the chosen parts list. The custom part gets its own group, `custom: { ... }`.
+### Multi-page files
 
-### More than one full page in a file
-
-The first page and the small views (`thankYou`, `calendar`, `confirmed`, `checkout`, `result`) use the slots above. Every other page in the file gets its own group with the same slot names inside: `pages: { bridge: { video: {...}, finalCta: {...} } }`. Name the group, and the view's `data-page`, after the checker's type: `optin`, `bridge`, `replay`, `episode` (views `episode-1` to `episode-3` share one group), `sales`. The checker then counts each page against its own limits.
+The first page and small views (`thankYou`, `calendar`, `confirmed`, `checkout`, `result`) live at the top level of `CONTENT`. Any additional full page gets its own group under `pages: { <type>: { ... } }` matching its `data-page` attribute (`optin`, `bridge`, `replay`, `episode`, `sales`), so `check_funnel.py` checks each page against its own limits.
 
 ## Mapping given copy
 
+Standard sections map straight to their block slots (`problem`, `others`, `steps`, `proof`, `inside`, `bonuses`, `fit`, `pricing`, `guarantee`, `faq`, `finalCta`, `thankYou`). Non-obvious mappings:
+
 | Given copy | Slot |
 |---|---|
-| Headline, Subheadline | `hero.headline`, `hero.subhead`. On a Bridge: `video.headline`, `video.subhead`. A Bridge confirm line goes before the subhead, in the same slot |
-| Bullets | `hero.bullets[]`. They push the button off the first phone screen: show them beside the custom part |
-| Button | `capture.button` when the hero has the form, else `hero.cta`. Application and demo request: `hero.cta`, and the same words in `application.button`. Bridge: `video.cta`. A button at the end repeats it from the same slot, or `finalCta.button` with the same words. The copy has several button labels for the same step: use the first one everywhere and list the others in the handoff. "Word for word": keep them all |
-| Price, only when given | Bridge: `finalCta.subhead`. Application and demo request: `hero.reassurance`, also in One question (the small line under the headline). Pages with a price part: `pricing.*` |
-| About the offer | `finalCta.subhead` |
-| About a person | `author.bio` |
-| Trust line | `capture.microcopy` when the hero has the form, else `hero.reassurance`. Bridge: `video.reassurance`. A quote goes in `proof.quotes[0]` |
-| Problem, Cost of staying put | `problem.*` |
-| Why other fixes fail | `others.*` |
-| The method | `steps.*` |
-| Proof | `proof.*` |
-| What's inside, Bonuses | `inside.*`, `bonuses.*` |
-| Who it is for / not for | `fit.*` |
-| Price + value anchor | `pricing.*` |
-| Guarantee, FAQ, Final CTA + PS | `guarantee.*`, `faq.*`, `finalCta.*` |
-| Bridge: pattern break, offer summary, "no thanks" link | `finalCta.headline`, `finalCta.subhead`, `finalCta.decline` |
-| Thank-you steps | `thankYou.*` |
+| Headline, Subheadline | `hero.headline`, `hero.subhead` (Bridge: `video.headline`, `video.subhead`; put any confirm line before the subhead) |
+| Bullets | `hero.bullets[]` (if they push the button off the first phone screen, move them beside the custom part) |
+| Button | `capture.button` (hero with form), `video.cta` (Bridge), or `hero.cta` (repeat the same label in `application.button` / `finalCta.button`; if copy has multiple labels for one step, use the first everywhere and list the rest unless "word for word") |
+| Price (when given) | `pricing.*` on priced pages; `finalCta.subhead` on Bridge; `hero.reassurance` on Application and Demo request |
+| About offer / person | `finalCta.subhead` / `author.bio` |
+| Trust line | `capture.microcopy` (hero with form), `video.reassurance` (Bridge), else `hero.reassurance` (quotes go in `proof.quotes[0]`) |
+| Bridge break / summary / decline | `finalCta.headline`, `finalCta.subhead`, `finalCta.decline` |
 
-- **gtm-campaign-brief JSON:** `goal.type` picks the category, `assets` rows where `skill` is `design-funnel` list the pages, `concept.hero_asset` is the main page, `offer.name` / `offer.price` fill offer slots, `message.cta` fills every CTA. The brief is a plan, not page copy: anything it does not spell out is mock or placeholder.
-- Given copy in another order than the recipe: the copy's order wins.
-- **Gaps in the copy.** Words the page needs to work (headline, subhead, button, steps, thank-you): mock them, marked `// MOCK`. Facts, prices, names, dates, links: `[PLACEHOLDER]`. Proof: `design-rules.md`, "Parts". Bonuses and a guarantee: only when given. Any other part: in a mockup mock it, on a real page drop it. List what you dropped.
-- Copy with no matching slot: add a slot. Never drop given copy silently.
+- **`gtm-campaign-brief` JSON:** `goal.type` picks category, `assets` rows where `skill` is `design-funnel` list pages, `concept.hero_asset` is the main page, `offer.name` / `offer.price` fill offer slots, `message.cta` fills CTAs. Unspecified copy is mock or placeholder.
+- **Order & gaps:** Given copy's section order wins over the recipe. Mock essential missing text (`// MOCK`), use `[PLACEHOLDER]` for missing facts (see `build-rules.md`), and only include bonuses or guarantees when given. For other missing sections, mock on a mockup or drop on a real page (list drops in the handoff). Add a slot if given copy fits none; never drop given copy silently.

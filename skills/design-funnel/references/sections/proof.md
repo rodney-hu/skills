@@ -1,6 +1,6 @@
 # Proof
 
-Real proof only, never invented. None given: `[TESTIMONIAL_1]`, `[STAT_1]`, `{IMAGE: logo}` in a mockup; no proof section at all on a real page.
+Real proof only. If none is given: use `[TESTIMONIAL_1]`, `[STAT_1]`, or `{IMAGE: logo}` in mockups; drop the section on real pages.
 
 Slots: `proof.headline`, `proof.stats[{value,label}]`, `proof.quotes[{quote,name,role}]`, `proof.logos[]`.
 

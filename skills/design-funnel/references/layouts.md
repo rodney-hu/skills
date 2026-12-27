@@ -28,11 +28,9 @@ Long sales pages: use one of these for the first two screens, then the sales rec
 | Object first | `hero-C`, not split: the object large in the center, the words above or below it | Under the headline or under the object. The object is bigger than the text. At 1280px most of it shows | Under the finished object |
 | Letter | `hero-B`, one centered `max-w-xl` column | Inside the letter, after a greeting (mock it as `// MOCK` when the copy has none) and at most two short lines | In the last line, as the sign-off |
 | Path | `hero-B`, the line starts beside the headline | At the first stop of the line | At the last stop |
-| One question | The question. An application puts its hero headline above the first question (no `application.headline`), the custom part beside it (under it on a phone), and the fit part (on a demo request, the quotes) below the form | After the last answer | Same |
+| One question | The question. For an application, place the hero headline above Q1 (skip `application.headline`), the custom part beside it (below on mobile), and `fit` or quotes below the form | After the last answer | Same |
 
-In every row but the last, the button still shows on the first phone screen. In Object first, Letter, and Path the custom part can be this first screen.
-
-A page that starts with a video, a calendar, or an episode keeps that block as its first screen. The layout then shapes what comes after. A template keeps its own first screen.
+In every row except One question, the button stays visible on the first phone screen. In Object first, Letter, and Path, the custom part can serve as this first screen. Pages starting with a video, calendar, or episode keep that block first; the layout shapes what follows.
 
 ## Custom part
 
@@ -53,8 +51,8 @@ Build it with HTML, CSS, or inline SVG. No stock icons. Use made-up data only if
 
 Before building, write one line: `Layout: <name>. Custom part: <what it does>. Last build: <pair or none known>.`
 
-- Same person, last build known (earlier in the chat, or files in the folder): use a different layout and a different custom part.
-- A quiz always uses One question. A second quiz changes only the custom part.
-- Two separate funnels in one job: different layout, custom part, and first screen.
-- A design system, or the default style, fixes colors, fonts, and corners. It does not fix the layout, so still pick a new one.
-- The user names a layout or template: use it. Only the custom part must be new.
+- Known last build (earlier in chat or in the folder): pick a different layout and custom part.
+- Quizzes always use One question; vary the custom part.
+- Two funnels in one job: use different layouts, custom parts, and first screens.
+- A design system or default style fixes colors and type, never the layout.
+- If the user names a layout or template, keep it and build a new custom part.

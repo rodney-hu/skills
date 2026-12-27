@@ -32,53 +32,50 @@ Ask only for what is missing. Skip anything already given.
 
 ## Step 2: Route
 
-| Need | Load |
+| When | Load |
 |---|---|
-| Pick funnel type, page set, CONTENT slots | `references/page-schemas.md` |
-| What works on each page type, with sources | `references/best-practices.md`: "Every page" and the rows you build |
-| Compose the page from tested blocks and page recipes | `references/sections/README.md`, then the block files it lists |
-| Word limits, space, type, color, closing check | `references/design-rules.md` |
-| Page shape and custom part | `references/layouts.md` |
-| Movement | `references/motion.md` |
-| JSX or HTML build rules, mobile rules | `references/build-rules.md` |
-| Turn a style input into tokens | `references/style-tokens.md` |
-| Start from a saved layout | `references/templates/README.md`, then the template |
+| Always: funnel type, page set, `CONTENT` slots | `references/page-schemas.md` |
+| Always: blocks, page recipes, and page rules | `references/sections/README.md`, then only the block files your page uses |
+| Always: word limits, space, type, color | `references/design-rules.md` |
+| Always: page shape, first screen, custom part | `references/layouts.md` |
+| Always: JSX/HTML rules, mobile, and marks | `references/build-rules.md` |
+| Always: base fade-up (scroll section only if needed) | `references/motion.md` |
+| Only when turning a style input into tokens (else use its default block) | `references/style-tokens.md` |
+| Only when starting from a saved template | `references/templates/README.md`, then the template |
 
-## Step 3: Fill the gaps with other skills
+## Step 3: Fill pre-build gaps with other skills
 
-Call a skill only when its row is true. Go down the table in order.
+Call a skill only when its row is true, in order.
 
 | When | Call | Give it | Take back |
 |---|---|---|---|
-| No copy, and the page is real | `copy-asset` | Audience, offer, page type, proof, word limits from `design-rules.md` | Copy file |
-| No copy and a quick mockup, or a small gap in given copy | None | | Mock text (Rule 3) |
-| Copy is over a word or section limit, and the user did not say "word for word" | `copy-edit`, Point edit | The long parts, the extra sections, and the limits. The limits win over its "smallest edit" rule | Cut copy. List the cuts |
-| User gave a site or brand to match, and wants a system to reuse | `design-system` | URL or brief | Tokens or DESIGN.md |
-| Any other style, or none | None | | Tokens from `style-tokens.md` |
-| The custom part needs one timeline with several pinned steps | `gsap` | The effect and its end state | Script for that part |
-| Page is built, and it is real work (not a mockup) | `build-eval`, Gate, design | Page path and the goal | Verdict. Fix every fail |
+| No copy, and the page is real | `copy-asset` | Audience, offer, page type, proof, limits from `design-rules.md` | Copy file |
+| No copy on a mockup, or a small gap in given copy | None | | Mock text (Rule 3) |
+| Copy is over a limit, and user did not say "word for word" | `copy-edit` (Point edit) | Long parts, extra sections, limits (limits win over smallest-edit) | Cut copy + list of cuts |
+| User gave a site or brand to reuse as a system | `design-system` | URL or brief | Tokens or DESIGN.md |
 
-A skill is not installed, or cannot run here: say so in the handoff and go on. Without `copy-asset`, use mock text. Without `copy-edit`, keep the copy, run the checker with `--verbatim`, and list the long parts. Without `build-eval`, run Step 4's check yourself and say no one else graded it.
+If a skill is missing: note it in the handoff and continue. Without `copy-asset`, use mock text. Without `copy-edit`, keep the copy, run the checker with `--verbatim`, and list the long parts.
 
 ## Step 4: Build
 
-1. **Shape.** Pick a layout and a custom part from `layouts.md` and write its one-line note. Use a file from `references/templates/` only when the user names it or asks for a quick start; then keep its layout.
-2. **Style.** Turn the style input into tokens with `style-tokens.md`. Order when several are given: design system, then inspiration, then description, then default.
-3. **Copy.** Map given copy into `CONTENT`. The user said "word for word": keep it all, use its own labels as headings, and list the long parts. Fill gaps by "Gaps in the copy" in `page-schemas.md`.
-4. **Build** the page, following `design-rules.md`, `motion.md`, and `build-rules.md`. Parts from `sections/` are a start. Move and resize them to fit the layout.
-5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (the type of the first page in the file: a booking funnel is `bridge`) and fix every error (`--verbatim` for "word for word" copy, or when `copy-edit` is missing). Then open the page at 375px and 1280px and go through the closing check in `design-rules.md`.
-6. **Launch.** Real page: run it again with `--final`. It stops on open blanks and on mock text no one approved. Those errors are the user's launch list: put them in the handoff and leave the marks in. Approved mock text is marked `// MOCK ok`.
+1. **Shape.** Pick a layout and a custom part from `layouts.md` and write its one-line note. Use a template from `references/templates/` only when asked; then keep its layout.
+2. **Style.** Turn the style input into tokens with `style-tokens.md`. Priority: design system, inspiration, description, default.
+3. **Copy.** Map given copy into `CONTENT`. For "word for word", keep all copy and its own labels, and list long parts. Fill gaps per `page-schemas.md`.
+4. **Build** the page following `design-rules.md`, `motion.md`, and `build-rules.md`. Move and resize `sections/` blocks to fit the layout.
+5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (`--type` is the first page in the file; `--verbatim` for "word for word" or missing `copy-edit`) and fix every error. Open at 375px and 1280px and verify the visual check in `design-rules.md`.
+6. **Grade (real pages only).** Call `build-eval` (Gate, design) with the page path and goal, and fix every fail. If `build-eval` is unavailable, run Step 4.5 yourself and note in the handoff that no separate reviewer graded it.
+7. **Launch (real pages only).** Run `check_funnel.py` again with `--final`. Put any remaining placeholders or unapproved `// MOCK` errors in the handoff as the user's launch list.
 
 ## Rules
 
-1. **Build only.** Never rewrite given copy yourself. Cuts go through `copy-edit`. If copy is weak or missing a section, say so in the handoff and point to `copy-asset`.
+1. **Build only.** Never rewrite given copy yourself. Cuts go through `copy-edit`. If copy is weak or missing a section, note it in the handoff and point to `copy-asset`.
 2. **One funnel, one file, one CONTENT object.** Every visible word comes from `CONTENT`. Two offers: two files.
-3. **Copy order: given copy first, then mock, then placeholder.** Mock text fits the page and is marked `// MOCK` in `CONTENT`. Proof, numbers, names, prices, dates, and links that nobody gave you are `[PLACEHOLDERS]`, never mocked. One exception: example data inside the custom part, marked `// MOCK`, with "Example" next to it. A brief from another skill, with no user to ask, approves that example data: mark it `// MOCK ok` and list it. Never make up advice or lines and say they come from the user's real product: ask for them, or use a placeholder. A caption inside the custom part counts as example data. Small working labels (field label, error text, "Example", link names, alt text) are marked `// MOCK ok`: they need no approval, may be added to "word for word" copy, and get one shared line in the handoff.
+3. **Copy order: given copy first, then mock, then placeholder.** Mark made-up text `// MOCK` in `CONTENT`. Never mock proof, numbers, names, prices, dates, links, or real-product advice: use `[PLACEHOLDERS]`. Exception: example data inside the custom part (marked `// MOCK` with "Example" next to it, or `// MOCK ok` when a brief from another skill approves it). Small working labels (field labels, errors, alt text, link names) use `// MOCK ok`. Full mark rules live in `references/build-rules.md`.
 4. **Never fake proof.** No invented testimonials, counts, logos, or results, even as mock.
-5. **Style from input, not taste.** Use the given tokens exactly. One exception: a text pair under 4.5:1. Then use the nearest given color that passes, and say so. No style input, or "default style": use the default tokens in `style-tokens.md` as they are. The layout and custom part make the page different.
-6. **Read URLs with Firecrawl first** (`firecrawl_scrape` with `branding` and `screenshot` formats). Fallback: WebFetch, or ask for a screenshot.
-7. **Less, with more space.** One idea per screen. When a page feels full, delete a mock part. Given copy is cut only by `copy-edit`. Mobile first: every page works at 375px.
-8. **One CTA target per page.** It can repeat, never split. Each `data-page` view counts as a page. Quiz answers, a back link, and a "no thanks" link are not CTAs. A second payment plan goes to the same checkout.
+5. **Style from input, not taste.** Use given tokens as-is. If a text pair fails 4.5:1, use the nearest given color that passes and note it. No style input or "default style": use the default tokens in `style-tokens.md`; layout and custom part create the difference.
+6. **Read URLs with Firecrawl first** (`firecrawl_scrape` with `branding` and `screenshot`). Fallback: WebFetch, or ask for a screenshot.
+7. **Less, with more space.** One idea per screen. If a page feels full, delete a mock part (given copy is cut only by `copy-edit`). Mobile first: every page works at 375px.
+8. **One CTA target per page.** It can repeat, never split. Each `data-page` view is a page; quiz answers, back links, "no thanks" links, and a second payment plan to the same checkout are not separate CTAs.
 
 ## Output
 

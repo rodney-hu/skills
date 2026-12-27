@@ -2,45 +2,37 @@
 
 ## Both formats
 
-- `CONTENT` object at the top. Every visible word comes from it, form labels and success text too.
-- Mark the main button `data-cta="primary"`. In a multi-page file, mark each page `<main data-page="<name>">`, never a `<section>`. The checker counts sections.
-- Set `<title>`, `lang`, and the viewport tag (HTML). Real `<button>`, `<a>`, `<label>`, one `<h1>` per page.
-- A main button that opens another view in the file is a `<button>`, in both formats. The blocks' `<a data-cta>` stays a link only when it leaves the file or jumps down the same page (a hero button that goes to the form).
-- Real page with more than one view: each view also opens from its own address, `#<data-page>` (`#confirmed`, `#replay`, `#episode-2`). Put those addresses in the handoff: they are the return links for the hosted checkout, the calendar, and the emails.
-- Write `data-page` names as plain text, not built from a variable: the checker reads them.
-- Visible focus ring: `:focus-visible{outline:2px solid var(--accent);outline-offset:3px}`. Accent under 3:1 on the background: use `var(--text)`.
+- Mark main buttons `data-cta="primary"`. In multi-page files, wrap each view in `<main data-page="<literal-name>">` (never `<section>`; the checker counts sections and reads literal `data-page` names).
+- Use semantic `<button>`, `<a>`, `<label>`, and one `<h1>` per page. A button that switches views in the same file is a `<button>`; keep `<a>` only for external links or same-page anchors.
+- Multi-view real pages: support `#<data-page>` hash URLs (`#confirmed`, `#replay`, `#episode-2`) and list them in the handoff for hosted checkout, calendar, and email return links.
+- Visible focus ring: `:focus-visible{outline:2px solid var(--accent);outline-offset:3px}` (if accent is under 3:1 on background, use `var(--text)`).
 
 ## React JSX
 
-- One `.jsx` file, default export.
-- Multi-page funnels: a `page` state switches views. No `<a href>` routing between pages.
-- Tailwind utility classes, on a real page too: the user's project builds them (or the template's own CSS block when a template is used).
-- Buttons use `onClick`, not `<form>` submit. The blocks' `<form>` tag becomes a `<div>`.
-- At each page switch, add a 1-line comment on the visitor's mindset at that step (for example `// Bridge: they just opted in, interest is highest`).
+- One `.jsx` file with default export. Switch multi-page views with `page` state (no `<a href>` view routing).
+- Use Tailwind utilities (or the template's CSS block when using a template).
+- Use button `onClick`, not `<form>` submit (blocks' `<form>` becomes `<div>`).
+- Add a 1-line comment at each view switch noting the visitor's mindset (e.g. `// Bridge: they just opted in, interest is highest`).
 
 ## Standalone HTML
 
-- One `.html` file. Pages are `<main>` blocks toggled with the `hidden` attribute.
-- `CONTENT` as a JS object at the top of the script; render text from it with `textContent`.
-- **Real page, or any page that will be deployed:** plain CSS in one `<style>` block, using the same values as the block classes. No Tailwind script: Play CDN is for development only.
-- **Quick mockup:** Tailwind Play CDN is fine.
-- Prototype step nav, or a link that skips an empty calendar or checkout, is allowed in a mockup only. Flag it in the handoff to remove.
+- One `.html` file with `<title>`, `lang`, and viewport meta. Toggle views with `hidden` on `<main>`. Render `CONTENT` with `textContent`.
+- **Real / deployed page:** plain CSS in one `<style>` block matching the block values. No Tailwind Play CDN.
+- **Mockup only:** Tailwind Play CDN and prototype step-nav / skip links are allowed (flag in handoff to remove).
 
 ## Mobile (375px)
 
-- Type sizes come from `design-rules.md`.
-- CTAs `w-full md:w-auto`; in a narrow column (price, checkout) they stay full width. Layouts `flex-col md:flex-row`, or `lg:flex-row` when the headline is too tight at 768px. No 2 columns at 375px.
-- The button is visible on the first screen without scrolling, where `design-rules.md` asks for one.
-- Touch targets at least 44px tall: text links get `py-3`. Input text at least 16px, or phones zoom in.
+- CTAs `w-full md:w-auto` (stay full width in narrow columns like price or checkout). Stack layouts `flex-col md:flex-row` (or `lg:flex-row` if tight at 768px); no 2 columns at 375px.
+- Touch targets at least 44px tall (`py-3` on text links). Input text at least `16px` to prevent phone zoom.
 - Full-height sections use `min-height:100svh`, not `100vh`.
 
-## Marks
+## Marks (single source of truth)
 
-| Mark | Meaning | What to do |
+| Mark | Meaning | Rule |
 |---|---|---|
-| `// MOCK` | Text you made up to fit | On the line, or on a block's opening line to cover all of it |
-| `// MOCK ok` | Mock text the user, or the skill that sent the brief, approved. Also small working labels (SKILL.md, Rule 3) | `--final` accepts it. List approved text in the handoff; one line covers all the small labels |
-| `[NEED: ...]` | Fact missing, from `copy-asset` | Never show it. Turn it into the matching placeholder, or leave the part out. List it in the handoff |
-| `[FORM_ENDPOINT]`, `[CALENDAR_EMBED_URL]`, `[VIDEO_URL]`, and every `[..._LINK]`, in `CONTENT` or in an `href`. `copy-asset` writes `[CHECKOUT LINK]`: change the space to `_` | Link or embed to add | Keep until the user gives it. `--final` lists it |
-| `{IMAGE: what it shows}` | Image to add | Sized quiet box |
-| `[TESTIMONIAL_1]`, `[PRICE]`, `[START_DATE]`, `[SEND_TIME]` | Proof, number, name, price, date to add | Never invent one. Prices, dates and names keep the mark. Proof: a mockup keeps the mark, a real page leaves the part out |
+| `// MOCK` | Made-up copy or custom-part example data (must show "Example" next to it) | Place on the line or block opening line; blocked by `--final` until approved |
+| `// MOCK ok` | Approved mock text (user or brief-approved example data) and small working labels (field labels, errors, "Example", link names, alt text) | Accepted by `--final`; list approved text in handoff (one shared line for small labels) |
+| `[NEED: ...]` | Missing fact from `copy-asset` | Never ship; convert to placeholder or drop, and list in handoff |
+| `[FORM_ENDPOINT]`, `[CALENDAR_EMBED_URL]`, `[VIDEO_URL]`, `[..._LINK]` | Missing link or embed (change `copy-asset`'s `[CHECKOUT LINK]` space to `_`) | Keep until given; `--final` lists them |
+| `{IMAGE: what it shows}` | Missing image | Render in a sized quiet box |
+| `[TESTIMONIAL_1]`, `[PRICE]`, `[START_DATE]`, `[SEND_TIME]` | Missing proof, number, name, price, or date | Never invent; keep facts as placeholders; for proof, keep in mockup or drop on real page |

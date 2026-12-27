@@ -2,7 +2,7 @@
 
 Slots: `capture.emailLabel`, `capture.nameLabel`, `capture.placeholder`, `capture.button`, `capture.microcopy`, `capture.error`, `capture.href` (where the form sends: `[FORM_ENDPOINT]` until given), `application.{headline,questions[{label,type,options[]}],button,next,back,progress}`, `thankYou.{headline,steps[]}`, `confirmed.{headline,body,steps[]}`.
 
-Give each form's fields their own `id`. Check the email before moving on, and show `capture.error` in the `role="alert"` line. Field borders use `--muted`: `--border` is too faint to find. In JSX use `onClick` on the button, not a form submit.
+Give each form's fields unique `id`s. Validate email before moving on and show `capture.error` in `role="alert"`. Field borders use `--muted` (`--border` is too faint).
 
 ## capture-A: email only
 ```html
