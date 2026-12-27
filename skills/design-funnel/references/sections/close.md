@@ -22,13 +22,13 @@ Pick the real objections. Price, time, "will it work for me", and refund are the
   </div>
 </section>
 ```
-`finalCta.subhead` is optional. `finalCta.button` has the same words as the first button.
+`finalCta.subhead` is optional: `<p class="max-w-xl text-[var(--muted)] mb-10">` under the heading. `finalCta.button` has the same words as the first button.
 
 ## final-CTA-B: with form
 The same heading, then `capture-A` in place of the link.
 
 ## footer
 ```html
-<footer class="px-6 py-12"><div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-4 text-sm text-[var(--muted)]"><span>{{footer.copyright}}</span><span class="flex gap-6"><a class="py-2" href="{{footer.links[0].href}}">{{footer.links[0].label}}</a></span></div></footer>
+<footer class="px-6 py-12"><div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-4 text-sm text-[var(--muted)]"><span>{{footer.copyright}}</span><span class="flex gap-6"><a class="py-3" href="{{footer.links[0].href}}">{{footer.links[0].label}}</a></span></div></footer>
 ```
-Default links: Terms, Privacy, Contact, with `[TERMS_LINK]`, `[PRIVACY_LINK]`, `[CONTACT_LINK]`.
+Default links: Terms, Privacy, Contact, with `[TERMS_LINK]`, `[PRIVACY_LINK]`, `[CONTACT_LINK]`. A demo made for someone else leaves out links with no real target.

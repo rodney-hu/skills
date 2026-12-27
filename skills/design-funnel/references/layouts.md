@@ -1,27 +1,44 @@
 # Layouts
 
-Pick one per page. Each has a different shape, so two funnels never look like the same page in new colors.
+Pick one for the funnel's main page. The small pages after it (thank-you, calendar, checkout) keep its colors, type and alignment. Each has a different shape, so two funnels never look like the same page in new colors.
 
 ## Pick
 
 | Layout | Shape | Good for |
 |---|---|---|
-| **Open field** | First screen is one big headline on the empty side of a full-width scene. Then one custom part. Then the form again | A feeling or a place: health, travel, hobbies |
-| **Side stage** | Left half stays still with the promise and button. Right half scrolls. On mobile it stacks | Services and B2B: explain while the button stays in view |
-| **Object first** | The thing itself is large in the center. Words sit small around it | Products, books, tools, anything with a cover |
-| **Letter** | One narrow column, left-aligned, reads like a note from a person. The form is part of the last line | Email courses, newsletters, solo experts |
+| **Open field** | First screen is one big headline on the empty side of a full-width scene. Then one custom part. Then the form or button again | A feeling or a place: health, travel, hobbies |
+| **Side stage** | Left half stays still with the promise and button. Right half scrolls. On mobile it stacks | Only when a visitor must read three or more things with the button in view. Not a default |
+| **Object first** | The thing itself is large in the center. Few words sit around it. The H1 keeps its size | Products, books, tools, anything with a cover |
+| **Letter** | One narrow column, left-aligned, reads like a note from a person. The form is part of the letter | Email courses, newsletters, solo experts |
 | **Path** | A thin line runs down the page and links the steps, left and right of it | Challenges, multi-day courses, methods |
 | **One question** | One question fills the screen. The answer opens the next one | Quiz, audit, application |
 
+Side stage and "left text, right box" are what most pages look like. Before you pick one, name why Letter, Path, Object first, and Open field do not fit. For a service, try Object first (the finished work is the object) or Letter (a note from the expert).
+
 Long sales pages: use one of these for the first two screens, then the sales recipe in `sections/README.md`.
+
+## First screen
+
+"Left headline, email box with the button beside it, empty right side" is not a finished first screen. Give the form its own place:
+
+| Layout | Where the form or button goes first | At the end |
+|---|---|---|
+| Open field | On the empty side of the scene, scene behind the whole screen | Alone, one line, over the end of the scene |
+| Side stage | In the half that stays | It stays in view |
+| Object first | Beside or under the object. At 1280px most of the object shows | Under the finished object |
+| Letter | Inside the letter, after the greeting and first lines | In the last line, as the sign-off |
+| Path | At the first stop of the line | At the last stop |
+| One question | After the last answer | Same |
+
+A template, or a Bridge with its video, keeps its own first screen.
 
 ## Custom part
 
-Every page has one part no other page could use. It shows the offer working, so it replaces text.
+The main page has one part no other page could use. It shows the offer working, so it replaces text.
 
 1. Name the one thing the visitor gets or feels.
 2. Show it happening. Examples:
-   - Email course: an envelope that opens and shows the real first lines of Day 1.
+   - Email course: an envelope that opens and shows the first lines of Day 1.
    - Bookkeeping: loose receipts that slide into a tidy list.
    - Sleep product: the page itself gets darker as you scroll.
    - Consulting: a messy process map that straightens out.
@@ -35,5 +52,6 @@ Build it with HTML, CSS, or inline SVG. No stock icons. Use made-up data only if
 Before building, write one line: `Layout: <name>. Custom part: <what it does>. Last build: <pair or none known>.`
 
 - Same person, last build known (earlier in the chat, or files in the folder): use a different layout and a different custom part.
-- A design system fixes colors, fonts, and buttons. It does not fix the layout, so still pick a new one.
+- Two pages in one job: different layout, custom part, and first screen.
+- A design system, or the default style, fixes colors, fonts, and buttons. It does not fix the layout, so still pick a new one.
 - The user names a layout or template: use it. Only the custom part must be new.

@@ -2,8 +2,9 @@
 """Check a funnel page (.html or .jsx) against references/design-rules.md.
 
   check_funnel.py page.html --type optin          working draft
-  check_funnel.py page.html --type optin --final  ready to share: no placeholders, no mock marks
-  check_funnel.py page.jsx --type offer --template  allows {{SLOTS}}
+  check_funnel.py page.html --type optin --final  ready to share: no placeholders, no mock text except `// MOCK ok`
+  check_funnel.py page.html --type sales --verbatim  user said "word for word": long parts only warn
+  check_funnel.py page.jsx --type challenge --template  allows {{SLOTS}}
   check_funnel.py --selftest
 
 Exit 0: no errors. Exit 1: errors. Exit 2: could not read the page.
@@ -20,7 +21,7 @@ PAGE = {
     "thankyou": (80, 2), "confirmed": (80, 2), "calendar": (80, 2), "replay": (80, 2), "checkout": (80, 2),
     "bridge": (200, 4), "webinar": (200, 4), "quiz": (200, 4), "application": (200, 4),
     "demo": (200, 4), "episode": (200, 4),
-    "offer": (350, 6), "sales": (1200, 13),
+    "offer": (350, 6), "challenge": (350, 6), "sales": (1200, 13),
 }
 WORDS = {
     "headline": 10, "subhead": 20, "title": 10, "teaser": 20, "result": 20, "body": 40, "bio": 40,
@@ -30,8 +31,9 @@ WORDS = {
 CUSTOM_MAX = 60
 NOT_COUNTED = {"footer", "custom", "meta"}
 OTHER_PAGES = {"thankYou", "confirmed", "success", "calendar", "checkout", "result", "video", "episodes"}
+SMALL_PAGES = {"thankYou", "confirmed", "calendar", "checkout"}
 HIDDEN_KEYS = {"error", "href", "embed", "image", "placeholder", "alt"}
-CTA_SLOTS = [("hero", "cta"), ("capture", "button"), ("finalCta", "button"), ("pricing", "cta"), ("nav", "cta")]
+CTA_SLOTS = [("hero", "cta"), ("capture", "button"), ("finalCta", "button"), ("pricing", "cta"), ("nav", "cta"), ("video", "cta")]
 MARK = re.compile(r"\{\{[^}]*\}\}|\{IMAGE:[^}]*\}|\[[A-Z][A-Z0-9_]*(?::[^\]]*)?\]")
 
 
@@ -132,9 +134,10 @@ def contrast(a, b):
     return (hi + .05) / (lo + .05)
 
 
-def check(src, kind="optin", jsx=False, final=False, template=False):
+def check(src, kind="optin", jsx=False, final=False, template=False, verbatim=False):
     errors, warns = [], []
     err, warn = errors.append, warns.append
+    long = warn if verbatim else err
 
     m = re.search(r"const\s+CONTENT\s*=\s*", src)
     if not m:
@@ -150,6 +153,7 @@ def check(src, kind="optin", jsx=False, final=False, template=False):
 
     # words
     page_words = custom_words = 0
+    other_words = {}
     for path, text in leaves(content):
         key = next((k for k in reversed(path) if isinstance(k, str)), "")
         if key in HIDDEN_KEYS:
@@ -158,20 +162,26 @@ def check(src, kind="optin", jsx=False, final=False, template=False):
         if path[0] == "custom":
             custom_words += n
         elif key in WORDS and n > WORDS[key]:
-            err(f"words: {name} has {n}, most is {WORDS[key]}")
+            long(f"words: {name} has {n}, most is {WORDS[key]}")
         if path[0] not in NOT_COUNTED | OTHER_PAGES:
             page_words += n
+        elif path[0] in SMALL_PAGES:
+            other_words[path[0]] = other_words.get(path[0], 0) + n
     most_words, most_sections = PAGE[kind]
     if page_words > most_words:
-        err(f"words: page has {page_words}, most for {kind} is {most_words}")
+        long(f"words: page has {page_words}, most for {kind} is {most_words}")
+    for name, n in other_words.items():
+        if n > 80:
+            long(f"words: {name} view has {n}, most is 80")
     if custom_words > CUSTOM_MAX:
         err(f"words: custom part has {custom_words}, most is {CUSTOM_MAX}")
 
-    # sections, only when the file is one page
+    # sections, counted for each data-page view
     pages = re.findall(r"<\w+[^<>]*\sdata-page=", bare)
-    sections = len(re.findall(r"<section\b", bare))
-    if len(pages) < 2 and sections > most_sections:
-        err(f"sections: page has {sections}, most for {kind} is {most_sections}")
+    starts = [m.start() for m in re.finditer(r"<\w+[^<>]*\sdata-page=", bare)] if len(pages) > 1 else [0]
+    counts = [len(re.findall(r"<section\b", bare[a:b])) for a, b in zip(starts, starts[1:] + [len(bare)])]
+    if max(counts) > most_sections:  # the longest view is the main page
+        err(f"sections: page has {max(counts)}, most for {kind} is {most_sections}")
     h1 = len(re.findall(r"<h1\b", bare))
     if h1 != max(1, len(pages)):
         err(f"h1: found {h1}, expected {max(1, len(pages))} (one per page)")
@@ -207,8 +217,8 @@ def check(src, kind="optin", jsx=False, final=False, template=False):
         left = sorted(set(re.findall(r"\[[A-Z][A-Z0-9_]+\]|\{IMAGE:[^}]*\}", block)))
         if left:
             err("marks: placeholders left: " + ", ".join(left))
-        if "MOCK" in block:
-            err("marks: // MOCK text left")
+        if re.search(r"MOCK(?! ok\b)", block):
+            err("marks: // MOCK text left that no one approved")
         if "cdn.tailwindcss.com" in src or "@tailwindcss/browser" in src:
             err("build: Tailwind Play CDN is for mockups only")
 
@@ -315,7 +325,25 @@ def selftest():
         bad.append("placeholder flagged in a draft")
     if check(GOOD.replace("</script>", "document.querySelector('[data-page=thanks]');</script>"))[0]:
         bad.append("a selector in the script was counted as a page")
-    print("\n".join(bad) or f"selftest: {len(cases) + 4} passed")
+    long_line = GOOD.replace("'Tonight'", "'" + "one more word " * 5 + "'")
+    if not any(e.startswith("words: ") for e in check(long_line)[0]):
+        bad.append("missed a long headline")
+    errors, warns = check(long_line, verbatim=True)
+    if errors or not any(w.startswith("words: ") for w in warns):
+        bad.append(f"--verbatim should warn, not fail: {errors}")
+    if not any("no one approved" in e for e in check(GOOD.replace("'Tonight',", "'Tonight', // MOCK\n"), final=True)[0]):
+        bad.append("missed // MOCK in --final")
+    if check(GOOD.replace("'Tonight',", "'Tonight', // MOCK ok\n"), final=True)[0]:
+        bad.append("// MOCK ok flagged in --final")
+    crowded = GOOD.replace("  finalCta: {", "  confirmed: { note: '" + "word " * 81 + "' },\n  finalCta: {")
+    if not any("confirmed view has 81" in e for e in check(crowded)[0]):
+        bad.append("missed a crowded confirmed view")
+    views = GOOD.replace("<section>", '<main data-page="a"><section>').replace("</section>", "</section>" + "%s" + '</main><main data-page="b"><h1></h1><section></section></main>')
+    if any(e.startswith("sections") for e in check(views % ("<section></section>" * 2))[0]):
+        bad.append("sections of two views were added together")
+    if not any(e.startswith("sections: page has 4") for e in check(views % ("<section></section>" * 3))[0]):
+        bad.append("missed 4 sections in a two-view file")
+    print("\n".join(bad) or f"selftest: {len(cases) + 11} passed")
     return 1 if bad else 0
 
 
@@ -325,6 +353,7 @@ def main():
     ap.add_argument("--type", choices=sorted(PAGE), default="optin")
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--template", action="store_true")
+    ap.add_argument("--verbatim", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
@@ -336,7 +365,7 @@ def main():
     except OSError as e:
         print(f"cannot read page: {e}")
         return 2
-    errors, warns = check(src, args.type, args.page.endswith(".jsx"), args.final, args.template)
+    errors, warns = check(src, args.type, args.page.endswith(".jsx"), args.final, args.template, args.verbatim)
     for e in errors:
         print("ERROR", e)
     for w in warns:

@@ -1,0 +1,11 @@
+:root {
+  --color-primary: 14 165 233;
+  --color-ink: 15 23 42;
+  --color-muted: 71 85 105;
+  --color-paper: 255 255 255;
+  --color-panel: 241 245 249;
+  --color-line: 203 213 225;
+  --font-display: 'Sora';
+  --font-text: 'Inter';
+  --radius-md: 12px;
+}

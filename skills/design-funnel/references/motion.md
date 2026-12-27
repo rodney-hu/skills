@@ -9,11 +9,10 @@ Movement should feel like the page is breathing. If a visitor notices the animat
 | Page opens | Hero parts fade up, one after another | 700ms each, 90ms apart |
 | Section enters the screen | Fade up once | 700ms, 24px |
 | Main button | Color shift on hover, tiny press on click | 200ms, `scale(.98)` |
-| Form sent | Button says it worked, then the next page fades in | 400ms |
-| Page change (one-file funnels) | Old page fades out, new page fades in, scroll to top | 350ms |
-| Custom part | One scroll-linked or slow looping effect | The one place to be bold |
+| Page change, form sent | Old page fades out, new page fades in, scroll to top | 350ms |
+| Custom part | One effect: scroll-linked, slow looping, or hands-on (a slider the visitor drags) | The one place to be bold |
 
-Easing: `cubic-bezier(.22,1,.36,1)`. Animate `opacity` and `transform` only. No bounce, no spin, no parallax on text, no counters running up, no scroll hijacking.
+Easing: `cubic-bezier(.22,1,.36,1)`. Parts that enter, leave, or press use `opacity` and `transform` only. Two exceptions: the button's color shift, and colors or sizes inside the custom part. No bounce, no spin, no parallax on text, no counters running up. Never change how fast the page scrolls or block it; a pinned scene with normal scrolling is fine.
 
 ## Base code
 
@@ -54,6 +53,8 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
 update();
 ```
 
-The section is taller than the screen (`height: 220vh`) with a `position: sticky; top: 0; height: 100vh` child. The end state must make sense as a still picture: "reduce motion" shows that one, at normal height.
+The section is taller than the screen (`height: 220svh`) with a `position: sticky; top: 0; height: 100svh` child. The end state must make sense as a still picture: "reduce motion" shows that one, at normal height.
 
-Use the `gsap` skill only when one custom part needs a real timeline or pinned steps. Never load it for fade-ups. Not installed: use the code above.
+The pinned child holds its own words. No words from the section before or after may pass behind it.
+
+Use the `gsap` skill only when the custom part needs one timeline with several pinned steps. Never load it for fade-ups. Not installed: use the code above.

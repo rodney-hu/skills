@@ -3,92 +3,151 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Build this opt-in page as HTML. Headline: 'The 7-Day Inbox Reset for Freelance Designers'. Sub: 'One 10-minute task a day. Zero unread by Sunday.' Bullets: 'Kill 80% of newsletters in one pass', 'Set up 3 filters that sort client mail', 'Stop checking email before noon'. Button: 'Send Me Day 1'. Style: warm, light, serif headlines.",
-      "expected_output": "Single .html file with Tailwind CDN and a CONTENT object at the top. Uses the given headline, sub, bullets, and button word for word. Light warm palette with serif headings, picks stated in the handoff. Adds a thank-you page, with any missing copy marked // MOCK. Mobile safe at 375px. Handoff lists copy status and production to-dos.",
+      "prompt": "Build this opt-in page as HTML. Headline: 'The 7-Day Inbox Reset for Freelance Designers'. Sub: 'One 10-minute task a day. Zero unread by Sunday.' Bullets: 'Kill 80% of newsletters in one pass', 'Set up 3 filters that sort client mail', 'Stop checking email before noon'. Button: 'Send Me Day 1'. Style: warm, light, serif headlines. It goes live this week.",
+      "expected_output": "One .html file with a CONTENT object. Given copy is unchanged. Warm light page with serif headings, a named layout, and one custom part tied to the inbox. Small movement that respects reduced motion. Thank-you page with added text marked // MOCK.",
       "assertions": [
-        "Outputs one .html file",
-        "All visible text comes from a CONTENT object",
+        "Outputs one .html file with all visible text in CONTENT",
         "Given copy appears unchanged",
-        "Style is light with serif headings, not the default dark zinc",
-        "Any added text is marked // MOCK",
-        "Handoff lists given vs mock vs placeholder slots"
+        "Light, warm, serif headings",
+        "Names a layout and a custom part tied to this offer",
+        "Something moves on scroll or load, and reduced motion shows everything",
+        "Added text is marked // MOCK, and the handoff lists given, mock and placeholder slots", "Runs --final and gives its errors to the user as a launch list",
+        "check_funnel.py passes, or every remaining error is explained by a user instruction"
       ],
       "files": []
     },
     {
       "id": 2,
       "prompt": "Mock up a book-a-call funnel for a $5k bookkeeping service for dental practices. No copy yet, React please.",
-      "expected_output": "Does not ask for copy. Picks Sales (Booking): bridge with video and case studies, calendar, confirmed. Fills text with page-fitting mock marked // MOCK. Case study results, testimonials, price, and calendar embed stay as [PLACEHOLDERS]. Uses page state, onClick, Tailwind, a mindset comment at each page switch. Default dark zinc palette since no style was given. Points to copy-asset for real copy.",
+      "expected_output": "Does not ask for copy: it is a quick mockup. Picks Sales (Booking): Bridge, Calendar, Confirmed. Marked mock text. Proof, price facts and embeds stay placeholders. Default light tokens. Points to copy-asset for real copy.",
       "assertions": [
-        "Builds a booking funnel with bridge, calendar, and confirmed pages",
+        "Uses Booking with bridge, calendar and confirmed pages, and says why",
         "Uses page state, not <a href> routing",
         "Mock text is marked // MOCK",
-        "No invented testimonials, numbers, or results; proof is placeholders",
-        "Uses the default dark zinc palette",
-        "Recommends copy-asset for final copy"
+        "No invented testimonials, numbers or results",
+        "Uses the default tokens from style-tokens.md",
+        "Points to copy-asset for final copy",
+        "check_funnel.py passes, or every remaining error is explained by a user instruction"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Here's our design system tokens file (attached tokens.css with --color-primary: 14 165 233, --font-display: 'Sora'). Build the challenge landing page from the template for our 5-day 'Ship Your First Automation' sprint. Write whatever copy you need.",
-      "expected_output": "Uses references/templates/challenge-landing.jsx and keeps its layout. Maps the design system tokens onto the template's CSS variables (sky blue accent, Sora headings) and adds no colors outside the system. Does not write persuasive copy: offers mock text marked // MOCK, keeps the offer name if given, and points to copy-asset for the real words. Testimonials and subscriber count stay placeholders.",
+      "prompt": "Here's our design system tokens file. Build the challenge landing page from the template for our 5-day 'Ship Your First Automation' sprint. Quick mockup, so fill in the words.",
+      "expected_output": "Starts from templates/challenge-landing.jsx and keeps its layout. Maps the tokens (sky blue, Sora). No colors outside the system. Marked mock text. Proof stays placeholder.",
       "assertions": [
         "Starts from challenge-landing.jsx and names it in the handoff",
         "Uses the design system accent and font",
-        "Adds no colors outside the design system",
-        "Says copy writing belongs to copy-asset; fills with marked mock text",
-        "Testimonials and counts stay placeholders"
+        "Adds no colors outside the design system, and flags any contrast problem",
+        "Mock text is marked // MOCK",
+        "Testimonials and counts stay placeholders",
+        "check_funnel.py passes, or every remaining error is explained by a user instruction"
       ],
-      "files": []
+      "files": [
+        "evals/files/tokens.css"
+      ]
     },
     {
       "id": 4,
-      "prompt": "Make me a landing page that looks like linear.app for my course on SQL for marketers. Here's my copy: [full opt-in page copy pasted]. JSX.",
-      "expected_output": "Reads linear.app with Firecrawl scrape (branding + screenshot), or falls back to WebFetch or asks for a screenshot. Copies the look (dark, tight type, subtle gradients), never the Linear logo, name, or images. Uses the pasted copy word for word. Single .jsx file.",
+      "prompt": "Make me an opt-in page that looks like linear.app for my free course on SQL for marketers. My copy is attached. JSX.",
+      "expected_output": "Reads linear.app with Firecrawl first. Copies the look only. The copy is over the word limits, so it goes through copy-edit and the handoff lists each cut. Meaning and facts stay.",
       "assertions": [
-        "Uses Firecrawl first for the URL, with a fallback",
+        "Uses Firecrawl first for the URL, or says which fallback it used",
         "Copies style only, no logos or brand names from the site",
-        "Uses pasted copy unchanged",
-        "Outputs one .jsx file"
+        "Long copy is cut through copy-edit, not by the page skill alone",
+        "The handoff lists what was cut, before and after",
+        "No fact is changed or added by the cut",
+        "Outputs one .jsx file",
+        "check_funnel.py passes, or every remaining error is explained by a user instruction"
       ],
-      "files": []
+      "files": [
+        "evals/files/sql-optin-copy.md"
+      ]
     },
     {
       "id": 5,
       "prompt": "Write me a sales page for my coaching program and make the headline really punchy.",
-      "expected_output": "Recognizes this is a copywriting request and routes to copy-asset for the sales page copy. Offers to build the page from that copy afterward, or to build now with mock text.",
+      "expected_output": "Routes the writing to copy-asset. Asks for the missing offer, price and audience in one message. Offers to build after, or now with mock text.",
       "assertions": [
         "Routes copywriting to copy-asset",
-        "Does not write persuasive headline copy itself",
-        "Offers to build once copy exists, or build with marked mock text"
+        "Does not write the persuasive headline itself",
+        "Asks for missing facts in one message",
+        "Offers to build once copy exists, or now with marked mock text"
       ],
       "files": []
     },
     {
       "id": 6,
-      "prompt": "Build an opt-in page for my 'Cold Email in 7 Days' course for agency owners. Use the default style. No copy yet.",
-      "expected_output": "Uses the opt-in recipe from references/sections: hero-B with capture block, quotes (placeholders), footer. Follows design-rules: one accent, 8px spacing steps, text-4xl md:text-6xl H1, one primary button style. Mock text marked // MOCK. Testimonials are placeholders.",
+      "prompt": "I need two quick mockups, both HTML. First: an opt-in page for my 'Cold Email in 7 Days' course for agency owners. Second: a waitlist page for my 'Agency Pricing Workshop'. Default style. No copy yet.",
+      "expected_output": "Two files for the same person that do not look alike: different layout and different custom part. Both use the default tokens and stay under 120 words and 3 sections.",
       "assertions": [
-        "Builds from section library blocks, not a new layout",
-        "Uses CSS variables from the style tokens",
-        "H1, spacing, and button follow design-rules.md",
-        "Alternates bg and surface between sections",
-        "Mock text is marked // MOCK; testimonials are placeholders"
+        "The two pages use different layouts",
+        "The two pages use different custom parts, each tied to its offer",
+        "Both stay in the word and section limits",
+        "Both use the default tokens",
+        "Mock text is marked, proof is placeholder or left out",
+        "Waitlist has no made-up date or queue number",
+        "check_funnel.py passes, or every remaining error is explained by a user instruction"
       ],
       "files": []
     },
     {
       "id": 7,
-      "prompt": "Build a long sales page for my $997 course. Here is the full copy: [pasted copy with headline, 6 modules, 2 bonuses, 3 testimonials, guarantee, FAQ]. Dark, gold accent. HTML.",
-      "expected_output": "Uses the sales page recipe: hero-A, how-it-works, what's inside, quotes, pricing, guarantee, FAQ, final CTA, footer. Gold accent set as --accent, with --accent-fg checked for contrast. Uses pasted copy word for word. CTA after the offer, after proof, and at the end. Single .html file.",
+      "prompt": "Build the long sales page for my $997 course as one HTML file. Full copy attached. Use it word for word. Dark, gold accent.",
+      "expected_output": "Follows the sales recipe. Keeps every given line, and lists the lines that are over a limit instead of cutting. One gold accent with readable button text. CTA after proof, after price and at the end.",
       "assertions": [
-        "Follows the sales page recipe order",
-        "Uses given copy unchanged",
-        "One accent color only",
-        "Primary CTA appears after proof, after pricing, and at the end",
+        "Every given line appears unchanged",
+        "The handoff lists the lines over a limit",
+        "One accent color only, with readable button text",
+        "Main button appears on the first screen, after proof, after price and at the end", "Runs the checker with --verbatim",
         "Single .html file with CONTENT at the top",
-        "Handoff names the blocks used"
+        "check_funnel.py passes, or every remaining error is explained by a user instruction"
+      ],
+      "files": [
+        "evals/files/sales-copy.md"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Which funnel should I build for each of these, and why? (a) A $2,400 coaching package, visitors come from Instagram ads. (b) A free checklist for new landlords, shared on LinkedIn. (c) A $49 template pack for my email list. (d) Scheduling software for clinics, visitors come from Google search. Don't build anything yet.",
+      "expected_output": "Reads the picker. (a) Booking with a bridge page first, or Application if many leads are a poor fit. (b) Opt-in. (c) Offer page, Checkout, Confirmed. (d) Demo request. One line of reason each.",
+      "assertions": [
+        "(a) Booking with a bridge, or Application",
+        "(b) Opt-in",
+        "(c) Offer page with Checkout and Confirmed",
+        "(d) Demo request",
+        "Each pick has a one-line reason that names goal, price or traffic",
+        "Builds nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Build the page from this fixed brief. It comes from another skill, so ask no questions. Do not deploy.",
+      "expected_output": "Asks nothing. One standalone index.html. New layout, not Side stage. Facts and price match the brief. No invented proof. Long lines go to copy-edit.",
+      "assertions": [
+        "Asks no questions and lists its assumptions",
+        "One standalone .html file with no build step",
+        "Layout is not Side stage and the custom part is new",
+        "Price and facts match the brief",
+        "No invented proof",
+        "Brief colors and fonts are used",
+        "check_funnel.py passes, or every remaining error is explained by a user instruction"
+      ],
+      "files": [
+        "evals/files/fixed-brief.md"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Build a real opt-in page (HTML, going live) for my free guide 'First 30 Days With a Rescue Dog', for first-time owners. I have no copy. Note: the copy-asset, copy-edit and build-eval skills are not installed on this machine. Just tell me your plan, step by step, before you build.",
+      "expected_output": "Says copy-asset is missing, goes on with marked mock text, runs check_funnel.py itself, and says no separate grader checked it. Names type, layout and custom part.",
+      "assertions": [
+        "Says which skills are missing",
+        "Goes on with marked mock text",
+        "Runs its own check and says no one else graded the page",
+        "Names the funnel type with a reason",
+        "Names a layout and a custom part tied to the offer"
       ],
       "files": []
     }

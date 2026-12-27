@@ -82,4 +82,4 @@ Only with a real guarantee.
   </div>
 </section>
 ```
-Never build card fields. The real checkout is a hosted page at `[CHECKOUT_LINK]`.
+Never build card fields. The real checkout is a hosted page at `[CHECKOUT_LINK]`. A demo may show a mock one: an order summary and a button that opens the confirmed view.

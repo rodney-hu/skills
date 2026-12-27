@@ -1,18 +1,21 @@
 # Media and interactive parts
 
-Slots: `video.{headline,runtime,embed,cta}`, `calendar.{headline,subhead,embed}`, `episodes.{headline,items[{title,takeaway,runtime,embed}]}`, `quiz.{questions[{question,options[]}],back}`, `result.{headline,body,cta}`.
+Slots: `video.{headline,subhead,runtime,embed,cta}`, `calendar.{headline,subhead,embed}`, `episodes.{headline,items[{title,takeaway,runtime,embed}]}`, `quiz.{questions[{question,options[]}],back}`, `result.{headline,body,cta}`.
 
 ## video
 ```html
 <section class="px-6 py-24">
-  <div class="max-w-6xl mx-auto">
-    <h1 data-reveal class="max-w-3xl text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] mb-10">{{video.headline}}</h1>
-    <div data-reveal class="aspect-video bg-[var(--surface)] rounded-[var(--radius)] flex items-center justify-center text-[var(--muted)]">{{video.embed}} {{video.runtime}}</div>
-    <a data-cta="primary" href="[CTA_LINK]" class="inline-block w-full md:w-auto text-center mt-10 bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4 font-semibold">{{video.cta}}</a>
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 md:gap-16 md:items-center">
+    <div class="md:w-5/12">
+      <h1 data-reveal class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.05] mb-6">{{video.headline}}</h1>
+      <p data-reveal style="--i:1" class="text-base md:text-lg text-[var(--muted)] mb-10">{{video.subhead}}</p>
+      <a data-cta="primary" href="[CTA_LINK]" class="inline-block w-full md:w-auto text-center bg-[var(--accent)] text-[var(--accent-fg)] rounded-[var(--radius)] px-8 py-4 font-semibold">{{video.cta}}</a>
+    </div>
+    <div data-reveal style="--i:2" class="w-full md:w-7/12 aspect-video bg-[var(--surface)] rounded-[var(--radius)] flex items-center justify-center text-[var(--muted)]">{{video.embed}} {{video.runtime}}</div>
   </div>
 </section>
 ```
-Bridge and replay pages use this. `video.embed` is `[VIDEO_URL]` until given. No autoplay with sound.
+Bridge and replay pages use this. `video.embed` is `[VIDEO_URL]` until given. No autoplay. The picture, headline and button all show on the first screen, in any layout.
 
 ## calendar
 ```html

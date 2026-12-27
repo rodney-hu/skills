@@ -4,7 +4,7 @@ Turn whatever style input you have into the same small token set, then build wit
 
 ## Token set
 
-Write the tokens once on `:root` (a `<style>` block in HTML, an inline style block in JSX). These are the only names. Blocks, templates, and `scripts/check_funnel.py` read them.
+Write the tokens once on `:root` (a `<style>` block in HTML, an inline style block in JSX). These are the only names. Blocks, templates, and `scripts/check_funnel.py` read them. Write colors as hex, also when the source uses RGB or HSL, so the script can check contrast. The style has a second corner size: `--radius` is the button's, write the other as a plain value.
 
 ```css
 :root {
@@ -20,15 +20,15 @@ These values are also the default when no style is given: light, quiet, one blue
 
 | Input | How to read it |
 |---|---|
-| Design system (`design-system` DESIGN.md, tokens CSS, or Tailwind preset) | Use its tokens as is. Map names onto the set above. Do not add colors it lacks |
-| Inspiration URL | `firecrawl_scrape` with `branding` and `screenshot` formats. Fallback: WebFetch the page and read CSS colors and fonts, or ask for a screenshot |
+| Design system (`design-system` DESIGN.md, tokens CSS, or Tailwind preset) | Use its tokens as is. Map names onto the set above. Do not add colors it lacks: no button text color given, use its ink or its white, whichever passes 4.5:1 |
+| Inspiration URL | `firecrawl_scrape` with `branding` and `screenshot` formats. The two disagree: the screenshot wins. Fallback: WebFetch the page and read CSS colors and fonts, or ask for a screenshot |
 | Screenshot | Read colors, type style, spacing, and corner shape by eye. Name the hexes you pick |
 | Plain description ("warm, calm, light, serif headlines") | Pick tokens that match. State your picks in the handoff |
-| Nothing | The default above |
+| Nothing, or "default style" | The default above, as it is |
 
 Copy the look, never the brand: no logos, product names, or images from an inspiration site.
 
-A picked style starts from the subject. Take colors from the offer's own world (sea, paper, steel, clay), not from a stock palette.
+A style you pick from a description starts from the subject. Take colors from the offer's own world (sea, paper, steel, clay), not from a stock palette.
 
 ## Dark themes
 

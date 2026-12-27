@@ -20,7 +20,7 @@ Slots: `hero.headline`, `hero.subhead`, `hero.cta`, `hero.reassurance`, `hero.bu
     <div class="max-w-2xl">
       <h1 data-reveal class="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] mb-6">{{hero.headline}}</h1>
       <p data-reveal style="--i:1" class="text-base md:text-lg text-[var(--muted)] mb-10">{{hero.subhead}}</p>
-      <!-- up to 3 bullets, only if the subhead does not cover them -->
+      <!-- up to 3 bullets, only if the button still shows on the first phone screen. Else put them beside the custom part -->
       <ul data-reveal style="--i:2" class="space-y-4 mb-10"><li>{{hero.bullets[0]}}</li></ul>
       <!-- capture-A -->
     </div>

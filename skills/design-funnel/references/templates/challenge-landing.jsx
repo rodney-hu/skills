@@ -1,6 +1,6 @@
 // Template: challenge-landing
-// Type: offer page (single page). Framing: challenge (works for course, sprint, bootcamp, workshop)
-// Pages: hero + email form, 5-day path, quote, author, second form, success state
+// Type: Leads (Challenge). Words can say challenge, sprint, bootcamp, or workshop
+// Pages: challenge page (hero + email form, 5-day path, quote, author, second form), thank-you
 // Layout: Path. Style: dark + gold, Cormorant Garamond + DM Sans. Restyle via the :root variables.
 
 import { useEffect, useState } from "react";
@@ -15,7 +15,7 @@ const CONTENT = {
     emailLabel: "Your email",
     placeholder: "you@example.com",
     button: "Join the challenge",
-    microcopy: "Free. One email a day for 5 days.",
+    microcopy: "{{PRICE_OR_FREE}}. Starts {{START_DATE}}. {{MINUTES}} minutes a day.",
     error: "Please enter a valid email.",
   },
   steps: {
@@ -31,7 +31,7 @@ const CONTENT = {
   proof: { quotes: [{ quote: "{{QUOTE_1}}", name: "{{NAME_1}}", role: "{{ROLE_1}}" }] },
   author: { name: "{{AUTHOR_NAME}}", title: "{{AUTHOR_TITLE}}", bio: "{{AUTHOR_BIO}}", image: "{IMAGE: portrait of the author}" },
   finalCta: { headline: "Start with Day 1", button: "Join the challenge" },
-  success: { headline: "You are in", body: "Day 1 arrives tomorrow morning." },
+  thankYou: { headline: "You are in", steps: ["Day 1 arrives {{START_DATE}}.", "Look for an email from {{SENDER_NAME}}."] },
   footer: {
     copyright: "{{COPYRIGHT}}",
     links: [
@@ -62,7 +62,7 @@ const style = `
   .form { max-width:480px; }
   .form label { display:block; font-size:15px; margin-bottom:8px; }
   .row { display:flex; gap:12px; }
-  .row input { flex:1; min-width:0; font:inherit; color:var(--text); background:transparent; border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; }
+  .row input { flex:1; min-width:0; font:inherit; color:var(--text); background:transparent; border:1px solid var(--muted); border-radius:var(--radius); padding:14px 16px; }
   .row input::placeholder { color:var(--muted); }
   .row button { font:500 17px/1.65 var(--font-body); color:var(--accent-fg); background:var(--accent); border:0; border-radius:var(--radius); padding:14px 28px; cursor:pointer; white-space:nowrap; transition:filter .2s, transform .2s; }
   .row button:hover { filter:brightness(1.1); }
@@ -73,6 +73,9 @@ const style = `
   .path { list-style:none; border-left:1px solid var(--border); max-width:560px; }
   .path li { padding:0 0 64px 40px; }
   .path li:last-child { padding-bottom:0; }
+  .thanks { min-height:80svh; display:flex; flex-direction:column; justify-content:center; }
+  .thanks ol { padding-left:24px; }
+  .thanks li { margin-bottom:16px; }
   blockquote { font-size:clamp(28px,4vw,44px); line-height:1.25; margin-bottom:32px; }
   .author { display:flex; gap:64px; align-items:flex-end; }
   .author h2 { margin-bottom:8px; }
@@ -92,17 +95,14 @@ const style = `
   }
 `;
 
-function CaptureForm({ id, button, done, onDone }) {
+function CaptureForm({ id, button, onDone }) {
   const [email, setEmail] = useState("");
   const [bad, setBad] = useState(false);
-  const { capture, success } = CONTENT;
+  const { capture } = CONTENT;
   const submit = () => {
     if (/^\S+@\S+\.\S+$/.test(email)) onDone();
     else setBad(true);
   };
-  if (done) {
-    return <div role="status"><h3>{success.headline}</h3><p className="muted">{success.body}</p></div>;
-  }
   return (
     <div className="form">
       <label htmlFor={id}>{capture.emailLabel}</label>
@@ -119,8 +119,10 @@ function CaptureForm({ id, button, done, onDone }) {
 }
 
 export default function ChallengeLanding() {
-  const [done, setDone] = useState(false);
-  const { brand, hero, capture, steps, proof, author, finalCta, footer } = CONTENT;
+  const [page, setPage] = useState("challenge");
+  // Thank-you: they just said yes. Tell them when Day 1 comes, sell nothing.
+  const join = () => { setPage("thank-you"); window.scrollTo(0, 0); };
+  const { brand, hero, capture, steps, proof, author, finalCta, thankYou, footer } = CONTENT;
 
   useEffect(() => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,7 +133,7 @@ export default function ChallengeLanding() {
     document.documentElement.classList.add("motion");
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
     return () => { io.disconnect(); document.documentElement.classList.remove("motion"); };
-  }, []);
+  }, [page]);
 
   return (
     <>
@@ -139,11 +141,20 @@ export default function ChallengeLanding() {
       <div className="wrap">
         <p className="brand">{brand.name}</p>
 
+        {page === "thank-you" ? (
+        <main key="thank-you" data-page="thank-you">
+          <section className="thanks">
+            <h1 data-reveal>{thankYou.headline}</h1>
+            <ol>{thankYou.steps.map((s, i) => <li data-reveal style={{ "--i": i + 1 }} key={s}>{s}</li>)}</ol>
+          </section>
+        </main>
+        ) : (
+        <main key="challenge" data-page="challenge">
         <section className="hero">
           <h1 data-reveal>{hero.headline}</h1>
           <p data-reveal style={{ "--i": 1 }} className="lead">{hero.subhead}</p>
           <div data-reveal style={{ "--i": 2 }}>
-            <CaptureForm id="email-top" button={capture.button} done={done} onDone={() => setDone(true)} />
+            <CaptureForm id="email-top" button={capture.button} onDone={join} />
           </div>
         </section>
 
@@ -154,6 +165,7 @@ export default function ChallengeLanding() {
               <li data-reveal key={d.title}><h3>{d.title}</h3><p className="muted">{d.teaser}</p></li>
             ))}
           </ol>
+          {/* CUSTOM PART: build it here, inside this section. It shows the five days working (layouts.md) */}
         </section>
 
         <section className="part">
@@ -174,8 +186,10 @@ export default function ChallengeLanding() {
 
         <section className="part">
           <h2 data-reveal>{finalCta.headline}</h2>
-          <CaptureForm id="email-end" button={finalCta.button} done={done} onDone={() => setDone(true)} />
+          <CaptureForm id="email-end" button={finalCta.button} onDone={join} />
         </section>
+        </main>
+        )}
 
         <footer>
           <span>{footer.copyright}</span>
