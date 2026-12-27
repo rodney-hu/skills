@@ -93,7 +93,7 @@ Standard sections map straight to their block slots (`problem`, `others`, `steps
 | Bullets | `hero.bullets[]` (if they push the button off the first phone screen, move them beside the custom part) |
 | Button | `capture.button` (hero with form), `video.cta` (Bridge), or `hero.cta` (repeat the same label in `application.button` / `finalCta.button`; if copy has multiple labels for one step, use the first everywhere and list the rest unless "word for word") |
 | Price (when given) | `pricing.*` on priced pages; `finalCta.subhead` on Bridge; `hero.reassurance` on Application and Demo request |
-| About offer / person | `finalCta.subhead` / `author.bio` |
+| About offer / person | `finalCta.body` (or `finalCta.subhead` when 20 words or less) / `author.bio` |
 | Trust line | `capture.microcopy` (hero with form), `video.reassurance` (Bridge), else `hero.reassurance` (quotes go in `proof.quotes[0]`) |
 | Bridge break / summary / decline | `finalCta.headline`, `finalCta.subhead`, `finalCta.decline` |
 

@@ -1,6 +1,6 @@
 # Close parts
 
-Slots: `faq.{headline,items[{q,a}]}`, `finalCta.{headline,subhead,button,decline}`, `footer.{copyright,links[{label,href}]}`.
+Slots: `faq.{headline,items[{q,a}]}`, `finalCta.{headline,subhead,body,button,decline}`, `footer.{copyright,links[{label,href}]}`.
 
 ## faq
 ```html
@@ -22,7 +22,7 @@ Pick the real objections. Price, time, "will it work for me", and refund are the
   </div>
 </section>
 ```
-`finalCta.subhead` is optional: `<p class="max-w-xl text-[var(--muted)] mb-10">` under the heading. `finalCta.button` has the same words as the first button. `finalCta.decline` is optional: a quiet "no thanks" text link under the button (`py-3`).
+`finalCta.subhead` (up to 20 words) or `finalCta.body` (up to 40 words, for an About block) is optional: `<p class="max-w-xl text-[var(--muted)] mb-10">` under the heading. `finalCta.button` has the same words as the first button. `finalCta.decline` is optional: a quiet "no thanks" text link under the button (`py-3`).
 
 ## final-CTA-B: with form
 The same heading, then `capture-A` in place of the link.

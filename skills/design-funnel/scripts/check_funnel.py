@@ -239,14 +239,18 @@ def check(src, kind="optin", jsx=False, final=False, template=False, verbatim=Fa
         elif contrast(a, b) < 4.5:
             err(f"contrast: --{fg} on --{bg} is {contrast(a, b):.2f}, needs 4.5")
     css_src = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", bare, re.S | re.I))
+    transient_sel = re.compile(r":disabled|\[disabled\]|\[aria-busy|\.is-running|\.loading|^\s*(?:\d+%|from|to)\s*$", re.I)
     for sel, body in re.findall(r"([^{};]+)\{([^{}]*)\}", css_src):
         for om in re.finditer(r"(?<![\w-])opacity\s*:\s*([0-9]*\.?[0-9]+)", body):
             val = float(om.group(1))
             if 0 < val < 1:
                 if ":placeholder" in sel:
                     err(f"contrast: ::placeholder has opacity {om.group(1)}; set opacity: 1 with --muted so placeholder text stays >= 4.5:1")
-                else:
+                elif not transient_sel.search(sel):
                     warn(f"contrast: opacity {om.group(1)} can drop text below 4.5:1; use --muted or solid colors for readable states")
+        if re.search(r"\b(?:badge|pill|chip|tag)\b", sel, re.I) and not re.search(r"button|cta|btn|input", sel, re.I):
+            if re.search(r"border-radius\s*:\s*(?:9999?px|50%|var\(--radius\))", body, re.I) and re.search(r"border\s*:|background(?:-color)?\s*:", body, re.I):
+                err(f"look: pill badge in selector '{sel.strip()}' (design-rules.md bans pill badges)")
     body_w, non_btn_w, all_w = False, set(), set()
     wmap = {"normal": 400, "bold": 700}
     for sel, body in re.findall(r"([^{};]+)\{([^{}]*)\}", css_src):
@@ -456,7 +460,13 @@ def selftest():
     w_ok, _ = check(GOOD.replace("body{color:var(--text)}", "body{color:var(--text)} h1{font-weight:600} button{font-weight:700}"))
     if w_ok:
         bad.append(f"valid 2+1 weights flagged: {w_ok}")
-    print("\n".join(bad) or f"selftest: {len(cases) + 30} passed")
+    busy_err, busy_warn = check(GOOD.replace("body{color:var(--text)}", ".btn[aria-busy=\"true\"]{opacity:0.7} .pane.is-running{opacity:0.35} body{color:var(--text)}"))
+    if busy_err or busy_warn:
+        bad.append(f"transient busy/running opacity flagged: errors={busy_err}, warns={busy_warn}")
+    pill_err, _ = check(GOOD.replace("body{color:var(--text)}", ".example-tag{border:1px solid #ccc;border-radius:var(--radius)} body{color:var(--text)}"))
+    if not any(e.startswith("look: pill badge") for e in pill_err):
+        bad.append(f"missed pill badge selector: {pill_err}")
+    print("\n".join(bad) or f"selftest: {len(cases) + 32} passed")
     return 1 if bad else 0
 
 

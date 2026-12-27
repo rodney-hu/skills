@@ -4,7 +4,7 @@ Turn whatever style input you have into the same small token set, then build wit
 
 ## Token set
 
-Write the tokens once on `:root` (a `<style>` block in HTML, an inline style block in JSX). These are the only names. Blocks, templates, and `scripts/check_funnel.py` read them. Write colors as hex, also when the source uses RGB or HSL, so the script can check contrast. The style has a second corner size: `--radius` is the button's, write the other as a plain value.
+Write the tokens once on `:root` (a `<style>` block in HTML, an inline style block in JSX). These are the required names (you may add `--font-mono` when the second font is monospace). Blocks, templates, and `scripts/check_funnel.py` read them. Write colors as hex, also when the source uses RGB or HSL, so the script can check contrast. The style has a second corner size: `--radius` is the button's, write the other as a plain value.
 
 ```css
 :root {
@@ -41,7 +41,7 @@ Keep the accent, then check it again: text on `--accent` and accent-colored text
 ## Colors nobody gave you
 
 Work these out from the given ones. This does not count as adding a color. `--border`: the text color mixed 12% into the background, as hex. `--muted`: the text color mixed into the background, still 4.5:1 or more. `--surface`: the text color mixed 4% into the background.
-Validation errors: use `--text` with a 2px border and bold alert text unless the style input gives an error token; never invent an extra hex.
+Validation errors: use `--text` with a 2px border and your heading weight for alert text (avoid adding a third font weight) unless the style input gives an error token; never invent an extra hex.
 
 ## Templates
 
