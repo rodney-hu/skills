@@ -22,6 +22,7 @@ Ask only for what is missing. Skip anything already given.
 | Build | Which funnel type or pages | Pick with `page-schemas.md` and say why |
 | Copy | `copy-asset` output, `gtm-campaign-brief` JSON, pasted text, a doc | See Step 3 |
 | Style | Design system, inspiration (URL or screenshot), or a plain description | See Step 3 |
+| Style reference | Optional visual grammar or category style (editorial, bento, brutalist, etc., or a style guide doc) | None. Use default rules in `design-rules.md` |
 | Template | A file in `references/templates/` | None. Pick a layout instead |
 | Format | React JSX or standalone HTML | The template's file type, else HTML. Say so |
 
@@ -59,7 +60,7 @@ If a skill is missing: note it in the handoff and continue. Without `copy-asset`
 ## Step 4: Build
 
 1. **Shape.** Pick a layout and a custom part from `layouts.md` and write its one-line note. Use a template from `references/templates/` only when asked; then keep its layout.
-2. **Style.** Turn the style input into tokens with `style-tokens.md`. Priority: design system, inspiration, description, default.
+2. **Style.** Turn the style input into tokens with `style-tokens.md`. Priority: design system, inspiration, description, default. If a `Style reference` is also given, brand tokens own material (colors, fonts, radius) and the style reference owns visual grammar (grid, framing, borders, surface feel); `layouts.md` still owns funnel shape.
 3. **Copy.** Map given copy into `CONTENT`. For "word for word", keep all copy and its own labels, and list long parts. Fill gaps per `page-schemas.md`.
 4. **Build** the page following `design-rules.md`, `motion.md`, and `build-rules.md`. Move and resize `sections/` blocks to fit the layout.
 5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (`--type` is the first page in the file; `--verbatim` for "word for word" or missing `copy-edit`) and fix every error. On real pages, also run with `--final` to capture remaining placeholders or unapproved `// MOCK` errors for the launch list. Open at 375px and 1280px and verify the visual check in `design-rules.md`.
@@ -81,7 +82,7 @@ If a skill is missing: note it in the handoff and continue. Without `copy-asset`
 
 The single `.jsx` or `.html` file, then a short handoff note:
 
-1. Funnel type and why, pages built, layout and custom part, template if used, style source, and any category warning.
+1. Funnel type and why, pages built, layout and custom part, template if used, style source (and style reference if used), and any category warning.
 2. Skills called, and any that were missing. Copy status: which `CONTENT` slots are given copy, `// MOCK`, or `[PLACEHOLDER]`.
 3. Production to-dos: wire forms and CTAs, embed calendar or video, add real proof, remove prototype step nav.
 

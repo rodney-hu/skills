@@ -30,6 +30,13 @@ Copy the look, never the brand: no logos, product names, or images from an inspi
 
 A style you pick from a description starts from the subject. Take colors from the offer's own world (sea, paper, steel, clay), not from a stock palette.
 
+## Combining a style reference with a design system
+
+When the user gives both a brand design system (material) and a visual style reference or category guide (mold: editorial, bento, brutalist, etc.):
+- **Brand design system wins on material:** colors, typography, button radius, and contrast pairs. Ignore sample hexes and fonts from the style reference.
+- **Style reference wins on visual grammar:** grid structure, card/border framing, spacing density, and surface treatment.
+- **`layouts.md` still wins on funnel shape:** first-screen composition, scroll flow, and CTA placement.
+
 ## Dark themes
 
 ```css
