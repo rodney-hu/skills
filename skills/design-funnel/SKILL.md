@@ -22,7 +22,7 @@ Ask only for what is missing. Skip anything already given.
 | Build | Which funnel type or pages | Pick with `page-schemas.md` and say why |
 | Copy | `copy-asset` output, `gtm-campaign-brief` JSON, pasted text, a doc | See Step 3 |
 | Style | Design system, inspiration (URL or screenshot), a plain description, or the words "default style" | Pick from the library (Step 4.2). Never the default unless asked |
-| Style reference | Optional visual grammar or category style (editorial, bento, brutalist, etc., or a style guide doc) | None. Use default rules in `design-rules.md` |
+| Style reference | Optional visual grammar or category style (editorial, bento, brutalist, etc., or a style guide doc). Named styles are in `design-system/references/awesome-design-skills/INDEX.md` | None, unless the menu runs (Step 4.2). Use default rules in `design-rules.md` |
 | Template | A file in `references/templates/` | None. Pick a layout instead |
 | Format | React JSX or standalone HTML | The template's file type, else HTML. Say so |
 
@@ -60,7 +60,7 @@ If a skill is missing: note it in the handoff and continue. Without `copy-asset`
 ## Step 4: Build
 
 1. **Shape.** Pick a layout and a custom part from `layouts.md` and write its one-line note. Use a template from `references/templates/` only when asked; then keep its layout.
-2. **Style.** Turn the style input into tokens with `style-tokens.md`. Priority: design system, inspiration, description. **No style input:** read `design-system/references/awesome-design-md/INDEX.md`, pick the 3 systems that fit the offer and audience, and show them as a pick (name, mood, colors, one line on why). Wait for the answer. Nobody can answer (a brief from another skill, or the user is away): take the best fit and say why in the handoff. Read only the chosen `DESIGN.md`, and copy the look, never the brand marks. Use the default tokens only when the user says "default style". If a `Style reference` is also given, brand tokens own material (colors, fonts, radius) and the style reference owns visual grammar (grid, framing, borders, surface feel); `layouts.md` still owns funnel shape.
+2. **Style.** Turn the style input into tokens with `style-tokens.md`. Priority: design system, inspiration, description. **No style input, or the user wants options:** follow `design-system/references/design-menu.md`: name the category, show 3 brand designs and 3 design styles, recommend one pair, and wait. Nobody can answer (a brief from another skill, or the user is away): take the recommended pair and say why in the handoff. Read only the chosen `DESIGN.md` files, and copy the look, never the brand marks. Use the default tokens only when the user says "default style". If a `Style reference` is also given, brand tokens own material (colors, fonts, radius) and the style reference owns visual grammar (grid, framing, borders, surface feel); `layouts.md` still owns funnel shape.
 3. **Copy.** Map given copy into `CONTENT`. For "word for word", keep all copy and its own labels, and list long parts. Fill gaps per `page-schemas.md`.
 4. **Build** the page following `design-rules.md`, `motion.md`, and `build-rules.md`. Move and resize `sections/` blocks to fit the layout.
 5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (`--type` is the first page in the file; `--verbatim` for "word for word" or missing `copy-edit`) and fix every error. On real pages, also run with `--final` to capture remaining placeholders or unapproved `// MOCK` errors for the launch list. Open at 375px and 1280px and verify the visual check in `design-rules.md`.
@@ -91,4 +91,4 @@ Done when: the file runs with no errors, `check_funnel.py` passes as a draft, th
 
 ## Pairs with
 
-`copy-asset` (writes the copy first) · `gtm-campaign-brief` (plan and asset list) · `design-system` (style input: DESIGN.md or tokens CSS, and its brand library) · `ui-ux-pro-max` (review rules) · `copy-edit` (cuts long copy) · `copy-offer` (when the offer or price is unclear) · `build-eval` (grades the page)
+`copy-asset` (writes the copy first) · `gtm-campaign-brief` (plan and asset list) · `design-system` (style input: DESIGN.md or tokens CSS, and its brand and style libraries) · `ui-ux-pro-max` (review rules) · `copy-edit` (cuts long copy) · `copy-offer` (when the offer or price is unclear) · `build-eval` (grades the page)

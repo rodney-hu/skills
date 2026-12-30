@@ -24,7 +24,8 @@ These values are the default only when the user says "default style": light, qui
 | Inspiration URL | `firecrawl_scrape` with `branding` and `screenshot` formats. The two disagree: the screenshot wins. Fallback: WebFetch the page and read CSS colors and fonts, or ask for a screenshot |
 | Screenshot | Read colors, type style, and corner shape by eye. Name the hexes you pick |
 | Plain description ("warm, calm, light, serif headlines") | Pick tokens that match. State your picks in the handoff |
-| Nothing | Pick 3 systems from `design-system/references/awesome-design-md/INDEX.md` (`SKILL.md` Step 4.2), then use the chosen `DESIGN.md` as a design system |
+| Nothing | Run `design-system/references/design-menu.md` (`SKILL.md` Step 4.2). Use the chosen brand `DESIGN.md` as a design system, and the chosen style as a style reference (below) |
+| A style name only (bento, cosmic, editorial) | A style reference, not a palette. Offer 3 brands for the colors once (`design-system/references/design-menu.md`). Skipped, or nobody can answer: follow "Style only" there |
 | "default style" (the user's words) | The default above, as it is |
 
 Copy the look, never the brand: no logos, product names, or images from an inspiration site.

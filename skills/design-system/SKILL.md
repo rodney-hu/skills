@@ -31,7 +31,8 @@ Ask only for what is missing. At most 2 questions if a brief is vague (light or 
 | Ask | Do | Load |
 |---|---|---|
 | "Pull the style from this site" | Extract, then package | `references/extract.md` → `references/package-templates.md` |
-| "Make a design system for X" | Create from brief, then package | `references/extract.md` → `references/package-templates.md` |
+| No look given (even "make a design system for my bakery"), "show me options", or only a category, library brand, or style name | Show the menu in place of the Step 1 questions. Package the picks as a brief only if the user wants a system | `references/design-menu.md` → `references/extract.md` → `references/package-templates.md` |
+| "Make a design system for X", and the brief describes a look | Create from brief, then package | `references/extract.md` → `references/package-templates.md` |
 | "Turn it into code", tokens, Tailwind, component library | Package first, then code build | `references/code-build.md` + `assets/` |
 | "Audit" or "harden" an existing system | Score it, fix the "no" rows | `references/audit-checklist.md` |
 | Why does a rule exist? | Look up the bug | `references/bug-catalog.md` |

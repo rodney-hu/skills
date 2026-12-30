@@ -2,7 +2,7 @@
 
 The house look is calm: few words, one idea at a time, a lot of space, small smooth movement. Colors, fonts, and corners come from the style input. The page's shape comes from `layouts.md`. Sizes, space, and word limits come from here, also when a design system has its own. A template keeps its own sizes, widths, and space.
 
-When an explicit `Style reference` (mold) is provided, its visual grammar overrides the default "calm" aesthetic bans below (single boxed element, card grids, glows/gradients, surface effects). Word limits, 4.5:1 contrast, 375px mobile behavior, one CTA target per page, and real-proof rules never yield.
+When an explicit `Style reference` (mold) is provided, its visual grammar overrides the default "calm" aesthetic bans below (single boxed element, card grids, glows/gradients, surface effects) and the space sizes here (spacing density). Word limits, 4.5:1 contrast, 375px mobile behavior, one CTA target per page, and real-proof rules never yield.
 
 ## Words
 
