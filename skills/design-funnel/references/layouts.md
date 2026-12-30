@@ -44,6 +44,7 @@ The main page has one part no other page could use. The pages after it need none
    - Consulting: a messy process map that straightens out.
    - Quiz: a result card that fills in as answers come.
 3. Test: put a rival's name on it. If it still fits, pick again.
+4. It must be visible and bold: big enough to read in a 375px screenshot, and moving or responding to the visitor (an effect from `motion.md`). A small decoration, a thin row of bars, or a faint background fails. Pick again.
 
 Build it with HTML, CSS, or inline SVG. No stock icons. Use made-up data only if it is plainly an example, and say "Example" as plain muted text next to it (never a pill badge).
 

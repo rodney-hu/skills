@@ -18,3 +18,9 @@ MIT License. Condenses rules from:
 
 ## design-system
 MIT License. The `SKILL.md` + `DESIGN.md` package format in `references/package-templates.md` follows `bergside/awesome-design-skills` (TypeUI, MIT License).
+
+## ui-ux-pro-max
+MIT License. Vendored from `nextlevelbuilder/ui-ux-pro-max-skill` (Next Level Builder, MIT License). Skill folder kept as shipped, minus upstream tests and caches. License in `skills/ui-ux-pro-max/LICENSE`.
+
+## design-system (awesome-design-md library)
+MIT License. `references/awesome-design-md/` holds the `DESIGN.md` files from `VoltAgent/awesome-design-md` (VoltAgent, MIT License). License in `references/awesome-design-md/LICENSE`. One path prefix was dropped in 20 files so no link points outside the skill. The systems describe public brand sites. Copy the look, never the brand marks.

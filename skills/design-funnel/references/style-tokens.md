@@ -14,7 +14,7 @@ Write the tokens once on `:root` (a `<style>` block in HTML, an inline style blo
 }
 ```
 
-These values are also the default when no style is given: light, quiet, one blue. `--accent-fg` is the text color on the button: white or near-black, whichever passes 4.5:1.
+These values are the default only when the user says "default style": light, quiet, one blue. `--accent-fg` is the text color on the button: white or near-black, whichever passes 4.5:1.
 
 ## Sources, in priority order
 
@@ -24,7 +24,8 @@ These values are also the default when no style is given: light, quiet, one blue
 | Inspiration URL | `firecrawl_scrape` with `branding` and `screenshot` formats. The two disagree: the screenshot wins. Fallback: WebFetch the page and read CSS colors and fonts, or ask for a screenshot |
 | Screenshot | Read colors, type style, and corner shape by eye. Name the hexes you pick |
 | Plain description ("warm, calm, light, serif headlines") | Pick tokens that match. State your picks in the handoff |
-| Nothing, or "default style" | The default above, as it is |
+| Nothing | Pick 3 systems from `design-system/references/awesome-design-md/INDEX.md` (`SKILL.md` Step 4.2), then use the chosen `DESIGN.md` as a design system |
+| "default style" (the user's words) | The default above, as it is |
 
 Copy the look, never the brand: no logos, product names, or images from an inspiration site.
 

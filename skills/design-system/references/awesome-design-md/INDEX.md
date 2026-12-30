@@ -1,0 +1,140 @@
+# awesome-design-md index
+
+134 ready-made brand design systems. Each `<name>/DESIGN.md` has tokens (frontmatter or palette section) and rules. Pick by mood, read only the files you pick. Colors are the first hexes in each file (often brand, canvas, ink): confirm in the file before use.
+
+Format: `name | mood | key colors`
+
+- 1win | dark betting site, neon green on charcoal | #00b24b #141415 #f0f2f5
+- airbnb | warm white marketplace, coral accent, photo-led | #ff385c #ffffff #222222
+- airtable | clean white SaaS, deep navy ink | #181d26 #ffffff #0d1218
+- algolia | crisp developer search, electric blue on gray | #1e59ff #f6f6f6 #23263b
+- aljazeera | news editorial, orange accent, dense headlines | #fa9000 #ffffff #000000
+- anthropic | warm paper, near-black ink, literary | #141413 #faf9f5 #30302e
+- apple | spare white product pages, blue links, huge type | #0066cc #ffffff #1d1d1f
+- arc | stark black and white browser brand | #0b0b0b #ffffff #000000
+- basecamp | friendly mint-white, practical blue | #2377d2 #f5faf6 #29353c
+- binance | dark exchange, yellow accent, dense data | #fcd535 #181a20 #0b0e11
+- bitbucket | plain white dev tool, strong blue | #1868db #ffffff #101214
+- bmw | clean automotive white, motorsport blue | #1c69d4 #ffffff #262626
+- bmw-m | black performance, M-stripe blue and red | #ffffff #000000 #0066b1
+- bugatti | black luxury, pale blue, cinematic | #ffffff #000000 #c3d9f3
+- cal | monochrome scheduling, minimal black on white | #111111 #ffffff #f5f5f5
+- character | soft dark-gray chat, playful | #202024 #f4f4f5 #26272b
+- chase | banking white, trustworthy blue | #0060f0 #ffffff #101820
+- circleci | light gray dev tool, bright green | #00db75 #f4f6f9 #161616
+- claude | warm cream, terracotta accent, human | #cc785c #faf9f5 #141413
+- clay | cream canvas, black ink, hot pink pop | #0a0a0a #fffaf0 #ff4d8b
+- clickhouse | black with neon yellow, data-heavy | #faff69 #0a0a0a #ffffff
+- cohere | white enterprise AI, near-black ink | #17171c #ffffff #212121
+- coinbase | white finance, saturated blue | #0052ff #ffffff #0a0b0d
+- composio | dark developer, deep blue accent | #0007cd #0f0f0f #ffffff
+- cursor | warm off-white, orange accent, code-editor feel | #f54e00 #f7f7f4 #26251e
+- databricks | white enterprise, red accent, navy ink | #eb1600 #ffffff #1b3139
+- deepseek | light gray AI, calm blue | #4176e6 #f9f8f8 #1e232c
+- dell-1996 | retro 90s corporate, red and white | #e91d2a #ffffff #000000
+- deloitte | white consulting, green-teal accent, formal | #007cb0 #ffffff #000000
+- dji | clean drone tech, white and blue | #0070d5 #ffffff #262626
+- docker | warm white, bright blue, friendly | #475bff #fffdfa #101010
+- dribbble | designer showcase, white, hot pink | #0d0c22 #ffffff #ea4c89
+- elevenlabs | dark audio AI, soft gray, quiet | #f5f5f5 #0c0a09 #292524
+- expo | white developer, black ink, minimal | #000000 #ffffff #171717
+- ferrari | near-black luxury, racing red, cinematic | #da291c #181818 #ffffff
+- figma | black and white, multicolor playful brand | #000000 #ffffff
+- framer | black, bold type, motion-first | #ffffff #090909 #999999
+- gamma | white, deep blue, slides and docs | #0540ad #ffffff #002253
+- gemini | airy off-white, soft sky blue | #9dd2ff #faf9f9 #1f1f1f
+- ghost | white publishing, black ink, editorial | #15171a #ffffff #000000
+- gitbook | white docs, orange accent | #1c1917 #ffffff #fe551b
+- github | white and black, green action | #08872b #ffffff #000000
+- gitlab | white, purple accents, dev platform | #18171d #fcfbfc #7759c2
+- hashicorp | black and white, infrastructure | #000000 #ffffff #b2b6bd
+- hp | white hardware, bright blue | #024ad8 #ffffff #1a1a1a
+- huggingface | white, black ink, friendly AI community | #000000 #ffffff #101828
+- ibm | white enterprise grid, IBM blue | #0f62fe #ffffff #161616
+- intercom | warm beige, black ink, orange accent | #111111 #f5f1ec #ff5600
+- jenkins | light, plain blue, utilitarian | #006cf6 #ffffff #000c1a
+- jobright | white, mint green, job-search app | #00f0a0 #ffffff #000000
+- kraken | white crypto, purple brand | #7132f5 #5741d8 #5b1ecf
+- lamborghini | black, gold, aggressive supercar | #000000 #ffc000 #ffffff
+- langchain | dark navy, pale blue, AI tooling | #e5f4ff #030710 #cce9ff
+- linear.app | near-black, lavender-blue, software craft | #5e6ad2 #010102 #f7f8f8
+- loom | white video tool, blue, friendly | #1868db #ffffff #292a2e
+- lovable | cream parchment, charcoal, warm | #f7f4ed #1c1c1c #eceae4
+- mastercard | warm light gray, black ink, red-orange circles | #f3f0ee #141413 #eb001b
+- mckinsey | white consulting, blue accent, editorial | #2251ff #ffffff #000000
+- mercury | soft white banking, periwinkle | #5266eb #fbfcfd #28253b
+- meta | white social, bright blue | #0064e0 #ffffff #1c1e21
+- midjourney | dark indigo, red-orange, art-led | #f2330d #06051d #ffffff
+- minimax | black and white, coral accent | #0a0a0a #ffffff #d45656
+- mintlify | white docs, black ink, minimal | #0a0a0a #ffffff
+- miro | white canvas tool, dark ink | #1c1c1e #ffffff
+- mistral.ai | white, orange accent, French AI | #fa520f #ffffff #1f1f1f
+- mixpanel | off-white analytics, near-black | #1f2023 #fafafa
+- monday | white work tool, violet-blue, colorful | #6161ff #ffffff #323338
+- mongodb | white, forest ink, neon green | #00ed64 #ffffff #001e2b
+- mydealz | light gray deals feed, green | #30a83c #f3f5f7 #000000
+- nerdwallet | white finance, green, helpful | #008254 #ffffff #000000
+- netlify | warm off-white, cyan accent | #01d4e5 #f7f6f4 #131619
+- nike | white commerce, black pills, huge uppercase type | #111111 #ffffff #f5f5f5
+- nintendo-2001 | early-2000s console, red, blue-gray | #e60012 #7a8aba #21242e
+- notion | white, ink black, violet accent | #5645d4 #ffffff #1a1a1a
+- nuxt | dark, bright green, Vue framework | #00dc82 #0a0a0a #e5e5e5
+- nvidia | white and black, signature green | #76b900 #ffffff #000000
+- ollama | white, black ink, minimal and plain | #000000 #ffffff #090909
+- openai | white, black ink, restrained | #000000 #ffffff #f1f1f1
+- opencode.ai | off-white terminal feel, black ink | #201d1d #fdfcfc #007aff
+- oracle | white enterprise, warm brown-black | #312d2a #ffffff #161513
+- oura | warm cream, deep blue, wellness | #2a72de #f7f1e8 #1c1b1a
+- palantir | white, dark slate, green, austere | #1e2124 #ffffff #2b5945
+- paypal | white, black ink, bright blue | #000000 #ffffff #60cdff
+- perplexity | off-white search, deep teal ink | #252525 #fbfbfb #0b2833
+- pinterest | white, red accent, image grid | #e60023 #ffffff #000000
+- planetscale | off-white database, orange | #f35815 #fafafa #414141
+- playstation | black, console blue, orange | #0070d1 #000000 #d53b00
+- posthog | warm beige, amber accent, hacker humor | #f7a501 #eeefe9 #23251d
+- prisma | white, black ink, database tooling | #000000 #ffffff #3a3b3c
+- ramp | white finance, lime yellow, bold | #e4f222 #ffffff #0c0a08
+- raycast | near-black, red, polished launcher | #07080a #242728 #0d0d0d
+- renault | white, signature yellow, automotive | #ffed00 #ffffff #000000
+- replicate | warm white, red-orange, ML models | #ea2804 #f9f7f3 #202020
+- replit | warm cream, orange, coding playground | #ff3c00 #faf6f1 #18191b
+- resend | white email API, minimal | #fcfdff #000000 #f1f7fe
+- retool | beige, dark ink, blue, internal tools | #e9ebdf #151515 #518dd2
+- revolut | white and dark, violet-blue, fintech | #494fdf #191c1f #000000
+- runwayml | dark gray, cinematic video AI | #767d88 #7d848e #000000
+- sanity | near-black CMS, editorial, dense | #0b0b0b #212121 #353535
+- sap | white enterprise, SAP blue | #0057d2 #ffffff #000000
+- sentry | deep purple, lime accent, error tracking | #150f23 #1f1633 #c2ef4e
+- shopify | black, pale mint green, commerce | #000000 #c1fbd4 #d4f9e0
+- sketch | light gray design tool, black | #151515 #f5f5f5 #212123
+- slack | white, aubergine purple, chat | #4a154b #ffffff #1d1d1d
+- snowflake | white data cloud, sky blue | #249edc #ffffff #000000
+- spacex | black, white type, cinematic | #000000 #0a0a0a #ffffff
+- spotify | dark gray, green accent, media | #121212 #181818 #1f1f1f
+- squareup | white payments, blue | #006aff #ffffff #1a1a1a
+- starbucks | warm cream, forest green | #f2f0eb #edebe9 #006241
+- storybook | white, bright blue, component docs | #029cfd #ffffff #000000
+- stripe | white, indigo, gradient mesh, premium | #533afd #ffffff #0d253d
+- suno | cream, black ink, music AI | #f7f4ef #101012
+- supabase | dark, emerald green, developer | #171717 #3ecf8e #ededed
+- superhuman | white, deep purple, fast email | #1b1938 #ffffff #292827
+- svelte | white, orange-red, framework | #d43008 #ffffff #262626
+- tailwindcss | white, black ink, utility-first docs | #000000 #ffffff #030712
+- tesla | white, single blue, photo-first minimal | #3e6ae1 #ffffff #f4f4f4
+- theverge | black, mint and violet pops, loud editorial | #131313 #3cffd0 #5200ff
+- threads | white, black ink, plain social | #000000 #ffffff
+- todoist | warm white, red, task list | #e34432 #fefdfc #25221e
+- together.ai | white, black ink, AI cloud | #000000 #ffffff #010120
+- uber | black and white, bold simple | #000000 #ffffff #e2e2e2
+- v0 | near-black, white, AI builder | #171717 #fafafa #ffffff
+- vercel | black and white, sharp, developer | #171717 #ffffff #50e3c2
+- vite | white, purple-yellow, frontend tool | #6b1eb9 #16171d #ffffff
+- vodafone | white, red, telecom | #e60000 #ffffff #25282b
+- voltagent | near-black, emerald green, AI agents | #00d992 #101010 #f2f2f2
+- warp | warm off-white, brown ink, terminal | #f7f5f0 #2b2622 #383330
+- webflow | black, violet pop, visual builder | #080808 #ffffff #7a3dff
+- wired | white, black, magazine editorial | #000000 #ffffff #057dbc
+- wise | white fintech, bright lime green | #9fe870 #ffffff #0e0f0c
+- x.ai | black, white type, stark | #ffffff #0a0a0a #191919
+- ysl | black and white luxury, minimal fashion | #000000 #ffffff #f8f7f5
+- zapier | warm white, orange, automation | #ff4f00 #fffefb #201515

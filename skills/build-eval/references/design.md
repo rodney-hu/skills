@@ -20,6 +20,8 @@ Design standards live in the design skills. Use the owning skill's check as writ
 | D4 | No console errors on load | browser console log |
 | D5 | Lighthouse performance and accessibility are 90 or more (launch pages only) | Lighthouse JSON |
 | D6 | Interactive and asset integrity: no broken images (`naturalWidth > 0`), no dead primary CTA links, and primary button or form responds on click | browser check log + screenshot |
+| D7 | Funnel pages: the custom part is clearly visible in the 375px and 1280px screenshots (not a thin or faint decoration) and uses one effect from `design-funnel/references/motion.md` | screenshots + the motion class or code named in the handoff |
+| D8 | Funnel pages: the style is not the default tokens (`--accent:#1f4fd8` with system fonts) unless the user asked for "default style" | `:root` tokens + the handoff's style source |
 
 Judge the 375px screenshot first.
 
