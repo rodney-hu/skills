@@ -26,6 +26,7 @@ These values are the default only when the user says "default style": light, qui
 | Plain description ("warm, calm, light, serif headlines") | Pick tokens that match. State your picks in the handoff |
 | Nothing | Run `design-system/references/design-menu.md` (`SKILL.md` Step 4.2). Use the chosen brand `DESIGN.md` as a design system, and the chosen style as a style reference (below) |
 | A style name only (bento, cosmic, editorial) | A style reference, not a palette. Offer 3 brands for the colors once (`design-system/references/design-menu.md`). Skipped, or nobody can answer: follow "Style only" there |
+| A library brand name only (stripe, linear.app) | Its `design-system/references/awesome-design-md/<name>/DESIGN.md` is the design system. Offer 3 styles once (`design-system/references/design-menu.md`). Skipped, or nobody can answer: follow "Brand only" there |
 | "default style" (the user's words) | The default above, as it is |
 
 Copy the look, never the brand: no logos, product names, or images from an inspiration site.
@@ -35,7 +36,7 @@ A style you pick from a description starts from the subject. Take colors from th
 ## Combining a style reference with a design system
 
 When the user gives both a brand design system (material) and a visual style reference or category guide (mold: editorial, bento, brutalist, etc.):
-- **Brand design system wins on material:** colors, typography, button radius, and contrast pairs. Ignore sample hexes and fonts from the style reference.
+- **Brand design system wins on material:** colors, typography, corner radius (buttons and cards), and contrast pairs. Ignore sample hexes and fonts from the style reference.
 - **Style reference wins on visual grammar:** grid structure, card/border framing, spacing density, and surface treatment.
 - **`layouts.md` still wins on funnel shape:** first-screen composition, scroll flow, and CTA placement.
 

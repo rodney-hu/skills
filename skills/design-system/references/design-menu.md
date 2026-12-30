@@ -5,7 +5,7 @@ Load when the user gives no look, asks for options, or names only a category, a 
 | Pick | Answers | Decides | Where |
 |---|---|---|---|
 | Category | What kind of business? | Nothing on the page. It shortens the brand list | `category` column in `awesome-design-md/INDEX.md` |
-| Brand design | Whose look? | Colors, fonts, button radius, contrast pairs | `awesome-design-md/INDEX.md` |
+| Brand design | Whose look? | Colors, fonts, corner radius, contrast pairs | `awesome-design-md/INDEX.md` |
 | Design style | What layout and feel? | Grid, card and border framing, density, surface feel | `awesome-design-skills/INDEX.md` |
 
 ## Show the menu (one message)
@@ -27,8 +27,8 @@ If they skip the missing pick, or nobody can answer, use "Style only" or "Brand 
 
 ## Combine the picks
 
-- **Brand and style:** brand wins on colors, fonts, button radius, and contrast. Style wins on grid, framing, density, and surface feel. Ignore the style file's hexes and fonts.
-- **Brand only (style pick skipped):** use its `DESIGN.md` as the design system.
-- **Style only (brand pick skipped):** take the layout from the style. Choose colors and fonts from the look line and the offer's own world, not from the style file's samples. Check text on every surface and the button label at 4.5:1.
+- **Brand and style:** brand wins on colors, fonts, corner radius, and contrast. Style wins on grid, framing, density, and surface feel. Ignore the style file's hexes and fonts.
+- **Brand only (style pick skipped):** use its `DESIGN.md` as the design system. It decides all of the above: colors, fonts, corner radius, contrast, grid, framing, density, and surface feel. In a funnel, the brand keeps colors, fonts, corner radius, and contrast, and `design-funnel` wins on the rest: `design-rules.md` on framing, space, and its banned effects (a brand's gradient or glow is dropped), `layouts.md` on page shape.
+- **Style only (brand pick skipped):** take grid, framing, density, and surface feel from the style. Choose colors, fonts, and corner radius from the look line and the offer's own world, not from the style file's samples. Check text on every surface and the button label at 4.5:1.
 
 Read only the chosen `DESIGN.md` files. Copy the look, never logos, names, or brand marks.

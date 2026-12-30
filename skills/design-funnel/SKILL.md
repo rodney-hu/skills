@@ -41,7 +41,7 @@ Ask only for what is missing. Skip anything already given.
 | Always: page shape, first screen, custom part | `references/layouts.md` |
 | Always: JSX/HTML rules, mobile, and marks | `references/build-rules.md` |
 | Always: base fade-up (scroll section only if needed) | `references/motion.md` |
-| Only when turning a style input into tokens (else use its default block) | `references/style-tokens.md` |
+| Always: turning the style input or menu picks into tokens (its default block only for "default style") | `references/style-tokens.md` |
 | Only when starting from a saved template | `references/templates/README.md`, then the template |
 
 ## Step 3: Fill pre-build gaps with other skills
@@ -53,14 +53,14 @@ Call a skill only when its row is true, in order.
 | No copy, and the page is real | `copy-asset` | Audience, offer, page type, proof, limits from `design-rules.md` | Copy file |
 | No copy on a mockup, or a small gap in given copy | None | | Mock text (Rule 3) |
 | Copy is over a limit, and user did not say "word for word" | `copy-edit` (Point edit) | Long parts, extra sections, limits (limits win over smallest-edit) | Cut copy + list of cuts |
-| User gave a site or brand to reuse as a system | `design-system` | URL or brief | Tokens or DESIGN.md |
+| User gave a site or brand to reuse as a system, and it is not in the brand library | `design-system` | URL or brief | Tokens or DESIGN.md |
 
 If a skill is missing: note it in the handoff and continue. Without `copy-asset`, use mock text. Without `copy-edit`, keep the copy, run the checker with `--verbatim`, and list the long parts.
 
 ## Step 4: Build
 
 1. **Shape.** Pick a layout and a custom part from `layouts.md` and write its one-line note. Use a template from `references/templates/` only when asked; then keep its layout.
-2. **Style.** Turn the style input into tokens with `style-tokens.md`. Priority: design system, inspiration, description. **No style input, or the user wants options:** follow `design-system/references/design-menu.md`: name the category, show 3 brand designs and 3 design styles, recommend one pair, and wait. Nobody can answer (a brief from another skill, or the user is away): take the recommended pair and say why in the handoff. Read only the chosen `DESIGN.md` files, and copy the look, never the brand marks. Use the default tokens only when the user says "default style". If a `Style reference` is also given, brand tokens own material (colors, fonts, radius) and the style reference owns visual grammar (grid, framing, borders, surface feel); `layouts.md` still owns funnel shape.
+2. **Style.** Turn the style input into tokens with `style-tokens.md`. Priority: design system, inspiration, description. **No style input, only a library brand or style name, or the user wants options:** follow `design-system/references/design-menu.md`: name the category, show 3 brand designs and 3 design styles, recommend one pair, and wait. One pick already named: keep it and offer only the missing one. Nobody can answer (a brief from another skill, or the user is away): with no pick named, take the recommended pair; with one pick named, follow "Style only" or "Brand only" in the menu. Say why in the handoff. Read only the chosen `DESIGN.md` files, and copy the look, never the brand marks. Use the default tokens only when the user says "default style". If a `Style reference` is also given, brand tokens own material (colors, fonts, radius) and the style reference owns visual grammar (grid, framing, borders, surface feel); `layouts.md` still owns funnel shape.
 3. **Copy.** Map given copy into `CONTENT`. For "word for word", keep all copy and its own labels, and list long parts. Fill gaps per `page-schemas.md`.
 4. **Build** the page following `design-rules.md`, `motion.md`, and `build-rules.md`. Move and resize `sections/` blocks to fit the layout.
 5. **Check.** Run `python3 scripts/check_funnel.py <page> --type <type>` (`--type` is the first page in the file; `--verbatim` for "word for word" or missing `copy-edit`) and fix every error. On real pages, also run with `--final` to capture remaining placeholders or unapproved `// MOCK` errors for the launch list. Open at 375px and 1280px and verify the visual check in `design-rules.md`.
