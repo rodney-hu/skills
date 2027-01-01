@@ -27,3 +27,6 @@ MIT License. `references/awesome-design-md/` holds the `DESIGN.md` files from `V
 
 ## design-system (awesome-design-skills library)
 MIT License. `references/awesome-design-skills/` holds the `DESIGN.md` files from `bergside/awesome-design-skills` (Bergside, MIT License), unchanged. License in `references/awesome-design-skills/LICENSE`. `INDEX.md` is our own.
+
+## diagram-design
+MIT License. Vendored from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (Cathryn Lavery, MIT License), commit `d11bed3ec1e1da14d7c35999b493090a4f28f69a`. Skill folder kept as shipped. License in `skills/diagram-design/LICENSE`; bundled third-party content is listed in `skills/diagram-design/THIRD_PARTY_LICENSES.md`.

@@ -2,7 +2,7 @@
 
 # Agent Skills (`rodney-hu/skills`)
 
-16 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
+17 general-purpose skills for GTM research, persuasive copy, design systems/funnels, and build/QA workflows. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Google Antigravity, Gemini CLI, Cursor, and any agent that reads `SKILL.md`.
 
 *(Personal and private skills live separately in a private repo and are not listed here.)*
 
@@ -54,6 +54,7 @@ Copy stack order: `copy-offer` (what you sell) → `copy-asset`, `copy-social`, 
 | [design-funnel](skills/design-funnel) | Builds a calm, short, working HTML or React JSX funnel or landing page. Picks the funnel type by goal, price, and traffic, calls the copy and style skills when they are needed, gives each page its own layout and one custom part, and checks the result with a script | Building or mocking up a funnel or landing page | Writing the copy (use copy-asset); making a design system (use design-system) |
 | [design-system](skills/design-system) | Pulls a design system from a website (Firecrawl) or a brief, packages it as portable `SKILL.md` + `DESIGN.md` files, and optionally ships it as code (tokens CSS, Tailwind preset, guard script); also audits an existing system. Holds the `awesome-design-md` library: 134 ready-made brand systems, sorted by category, and the `awesome-design-skills` library: 67 design styles. `design-menu.md` offers both as picks | A design system, style guide, tokens, a site's colors and fonts, a design skill, or hardening a component library | Building pages (use design-funnel) |
 | [ui-ux-pro-max](skills/ui-ux-pro-max) | Searchable UI/UX rules and data: styles, palettes, font pairings, UX guidelines, charts, and stack guides. design-funnel runs its review rules on every built page | Designing or reviewing any interface, or picking a style, palette, or fonts | Writing copy (use copy-asset); packaging a design system (use design-system) |
+| [diagram-design](skills/diagram-design) | Creates branded diagrams and charts as self-contained HTML and SVG files, with 54 diagram types and PNG, SVG, and PDF export | Drawing a flowchart, process, architecture, or other diagram | Building a landing page (use design-funnel); creating a design system (use design-system) |
 
 ### Build & QA (`build-*`)
 | Skill | What it does | Use when | Not for |
