@@ -1,6 +1,6 @@
-# First-Line Hooks for X
+# First-Line Hooks
 
-Fill-in first-line templates in 5 groups: Launch, Curiosity, Proof, Contrarian, and Story. Load this with `hook-formulas.md` when writing an X hook, especially for launches, demos, builds, and results.
+Fill-in first-line templates in 5 groups: Launch, Curiosity, Proof, Contrarian, and Story. Use for the first line of any post, video, email subject, or page headline, on X, LinkedIn, or anywhere else. For X, also load `x-growth/hook-formulas.md`; for LinkedIn, also load `hooks.md` for the fold rules.
 
 Source: step 2, "Write the first line," of the [Best Launch Videos viral playbook](https://bestlaunchvideos.com/playbook) (all 5 tabs, 22 patterns, checked Jan 1, 2027). Swap the [brackets] for your own facts. Examples are the playbook's samples, not real results.
 
