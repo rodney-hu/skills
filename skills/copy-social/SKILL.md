@@ -30,6 +30,7 @@ Ask only for what is missing, in one message.
 | Opening lines (LinkedIn or X) | `references/hooks.md` (+ `x-growth/hook-formulas.md` for X) |
 | Short post (under ~150 words) | `references/posts-short.md` (+ `linkedin-heuristics.md` for LinkedIn) |
 | Long post or X thread | `references/posts-long.md` (+ `linkedin-heuristics.md` or `x-growth/algorithm-heuristics.md`) |
+| Launch or product announcement hook (X) | `references/x-growth/launch-hooks.md` + `hook-formulas.md` |
 | Reply or quote post on X | `references/x-growth/reply-drafter.md` |
 | Turn a post, newsletter, or script into native X | `references/x-growth/repurposer.md` + `hook-formulas.md` |
 | Break down why a post went viral | `references/x-growth/hook-extractor.md` + `hook-examples.md` |
