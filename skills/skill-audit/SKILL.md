@@ -43,7 +43,7 @@ Load only the files the mode needs.
    - **Polish:** script `WARN` for `F3-*`, `S2`, `X2`; tighter trigger phrasing; cleaner `Pairs with` handoffs; missing `evals/evals.json`.
    - **Promote:** a defect the rubric caught that a regex, path, or count could have caught. Feeds Step 5.
 
-Audit mode stops here and prints the Output block.
+Audit mode stops here and prints the Output block. When an audit surfaces multiple changes for human approval, hand the findings to `design-audit-deck` to generate an interactive HTML review deck.
 
 ## Step 4: Improve (Improve Mode Only)
 
@@ -98,4 +98,4 @@ Verified: <commands run and exit results>
 
 ## Pairs with
 
-`build-eval` (grades project outputs) · `copy-edit` (polishes prose) · `build-blueprint` (plans new builds)
+`design-audit-deck` (interactive HTML approval deck for multi-change audits) · `build-eval` (grades project outputs) · `copy-edit` (polishes prose) · `build-blueprint` (plans new builds)
