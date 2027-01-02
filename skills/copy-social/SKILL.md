@@ -50,7 +50,7 @@ Common chain: `hooks -> posts -> copy-edit` (or active voice verifier).
    - **`copy-social`** wins on platform container, hard character limits (X 280 chars with emoji = 2; LinkedIn ~140-char mobile fold), hook mechanics, link placement, and `[NEED: ...]` non-invention.
    - **Draft count:** return 1 to 2 verified drafts when a voice skill is active (unless the user requests 3 to 5 variations).
 3. **Draft from supplied facts only.** Mark every missing stat, story, or source as `[NEED: ...]`.
-4. **Verify before returning.** Check platform limits, hook fold, Rules 1 to 8, and root anti-slop rules. If a loaded voice skill provides a verifier script, run it on every draft and fix every failure.
+4. **Verify before returning.** Run `scripts/validate_social.py --mode <hook|li-short|li-long|x-short|x-thread|x-reply>` (add `--voice-override` when a voice skill is active) on every draft and fix every failure. Check Rules 1 to 8 and root anti-slop rules. If a loaded voice skill provides a verifier script, run it too and fix every failure.
 
 ## Rules
 
@@ -69,7 +69,7 @@ Common chain: `hooks -> posts -> copy-edit` (or active voice verifier).
 - **Engage & adapt (X):** Follow the routed file's output shape (context, reply vs quote recommendation, and 1 to 3 variants; mapping summary and native X blocks; 7-part teardown and blank template).
 - **Missing facts:** list every `[NEED: ...]` at the end. Return clean copy blocks. Never publish or schedule.
 
-**Done when:** output matches the task family's shape, Rules 1 to 8 and platform character or fold limits pass, every `[NEED: ...]` tag is listed 1:1 with zero invented facts, any loaded voice verifier exits 0, and nothing is published or scheduled.
+**Done when:** output matches the task family's shape, `scripts/validate_social.py` exits 0 on every draft (with `--voice-override` when a voice skill is active), Rules 1 to 8 pass, every `[NEED: ...]` tag is listed 1:1 with zero invented facts, any loaded voice verifier exits 0, and nothing is published or scheduled.
 
 ## Pairs with
 

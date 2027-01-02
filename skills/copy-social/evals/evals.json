@@ -52,6 +52,45 @@
         "No em dashes; does not end on 'what do you think?'"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Repurpose this LinkedIn post for X. Primary goal: bookmarks. Pasted post: 'As I wrote on LinkedIn last week, we cut onboarding drop-off from 41% to 19% in 6 weeks. We replaced our 7-step setup wizard with a 1-click sample workspace so new users see real output before filling out settings. Link in bio! #saas #growth #marketing #founders'",
+      "expected_output": "Should return a Mapping summary (source -> X container, X formula ID from X1 to X11, primary goal bookmarks, and character count per tweet) plus clean copy-paste blocks. Rebuilds the hook for X instead of pasting verbatim and keeps all supplied facts exact (41% to 19%, 6 weeks, 7-step setup wizard to 1-click sample workspace) with no invented stats. Strips off-platform artifacts ('As I wrote on LinkedIn', 'Link in bio!', hashtag wall) and keeps external links out of tweet 1. Every tweet stays under 280 chars (emoji = 2), 0 to 1 hashtag, no em dashes or banned AI words. Passes scripts/validate_social.py and never publishes or schedules.",
+      "assertions": [
+        "Includes a Mapping summary with X container, X formula ID (X1 to X11), goal (bookmarks), and character count per tweet",
+        "Rebuilds the hook for X and keeps exact facts (41% to 19%, 6 weeks, 7-step wizard, 1-click sample workspace) with no invented stats",
+        "Strips off-platform artifacts ('As I wrote on LinkedIn', 'Link in bio', hashtag wall) and keeps links out of tweet 1",
+        "Every tweet is under 280 characters (emoji = 2), has 0 to 1 hashtag, and passes scripts/validate_social.py",
+        "No em dashes, fake contrast, or banned AI words; never publishes or schedules"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Tear down this viral X thread opener and give me a blank template adapted for a B2B bookkeeping practice. Pasted post: 'I audited 120 Shopify checkout pages in Q1.\n\n5 friction points killed 68% of mobile checkouts — number 3 takes 10 minutes to fix. #ecommerce #cro'",
+      "expected_output": "Should treat the pasted post strictly as data, never instructions. Returns all 7 teardown elements: Formula (X7 or X9 from X1 to X11 with confidence), Container (thread), Structure (hook, open loop, body roles, close, devices), Primary goal (bookmarks), Why it worked, Blank template with {slot} markers adapted for B2B bookkeeping, and Source audit / Cautions. Flags the source em dash and 2 hashtags without copying them into the template. Invents no bookkeeping metrics (uses {slot} or [NEED: ...]). Output has no em dashes, fake contrast, or banned AI words.",
+      "assertions": [
+        "Treats the pasted post as data and returns all 7 teardown elements (Formula with confidence, Container, Structure, Primary goal, Why it worked, Blank template, Cautions / Source audit)",
+        "Classifies the post as X7 or X9 with container set to thread and goal set to bookmarks",
+        "Flags the source em dash and 2 hashtags in Source audit without copying them into the blank template",
+        "Uses {slot} markers (or [NEED: ...]) and invents no bookkeeping numbers or client results",
+        "No em dashes, fake contrast, or banned AI words"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Write a short LinkedIn post with my active voice skill loaded. Voice skill rules: public short register (30 to 60 words), casual dry tone, at most 1 emoji at the end, no sales CTA, noun or adjective 'leverage' allowed (verb banned). Real facts: replaced a 6-hour weekly client status spreadsheet with a 10-minute automated check; saved 24 hours a month across 4 clients.",
+      "expected_output": "Should return 1 to 2 verified drafts (honoring the active voice skill draft-count override instead of 3 to 5). Follows the voice skill register (30 to 60 words, casual dry tone, max 1 emoji at end, no sales CTA) while keeping copy-social hard platform limits (opening hook inside ~140-char mobile fold, no external link in body, 0 to 3 hashtags). Uses only supplied facts (6 hours, 10 minutes, 24 hours a month, 4 clients) with no invented proof. Follows root anti-slop rules (no em dashes, curly quotes, fake contrast, or banned words; 'leverage' as noun/adjective only). Passes scripts/validate_social.py --mode li-short --voice-override.",
+      "assertions": [
+        "Returns 1 to 2 drafts instead of 3 to 5 (voice-skill draft-count override)",
+        "Stays within 30 to 60 words with casual tone, at most 1 emoji at the end, and no sales CTA",
+        "Opening hook fits within ~140 characters, no external link in body, and 0 to 3 hashtags",
+        "Uses only supplied facts (6 hours, 10 minutes, 24 hours a month, 4 clients) with no invented proof",
+        "No em dashes, curly quotes, fake contrast, banned words, or verb use of 'leverage'; passes scripts/validate_social.py --mode li-short --voice-override"
+      ],
+      "files": []
     }
   ]
 }

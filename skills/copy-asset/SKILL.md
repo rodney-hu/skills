@@ -7,7 +7,7 @@ description: "Writes 1-to-many owned conversion assets: lead magnet offers, 5-da
 
 Writes 1-to-many owned conversion assets: the free offer, landing and website pages, newsletters, and every email from sign-up to sale. One intake, then load **only** the playbook for the asset requested.
 
-**Not for:** public social posts or video scripts (use `copy-social`), 1-to-1 cold or warm outreach (use `copy-outreach`), pricing or packaging the paid offer (use `copy-offer`), editing an existing draft (use `copy-edit`).
+**Not for:** public social posts, hooks, or threads (use `copy-social`), 1-to-1 cold or warm outreach (use `copy-outreach`), pricing or packaging the paid offer (use `copy-offer`), editing an existing draft (use `copy-edit`).
 
 ## Step 1: Intake (one message)
 

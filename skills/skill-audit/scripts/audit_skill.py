@@ -35,6 +35,25 @@ BLOCK_SCALARS = {">", "|", ">-", "|-", ">+", "|+"}
 TEXT_SUFFIXES = {".md", ".py", ".sh", ".txt", ".json", ".yaml", ".yml"}
 IGNORED_NAMES = {".DS_Store", "__pycache__"}
 PUBLIC_MARKER = ".public-skills"
+MONTH_RE = (
+    r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+)
+YEAR_TOKEN_RE = re.compile(r"(?<!\d)(202[0-9])(?![\d/-])")
+MONTH_BEFORE_RE = re.compile(rf"\b{MONTH_RE}\.?\s+$", re.IGNORECASE)
+GUIDANCE_DATED_RE = re.compile(
+    r"\b(?:202[0-9]\s+(?:algorithm|best practices|edition|guide|heuristics|limits|playbook|rules|signals|specs|standards|trends|update|weights)|"
+    r"(?:algorithm|best practices|edition|guide|heuristics|limits|playbook|rules|signals|specs|standards|trends|weights)\s*(?:\(|for\s+|in\s+)?202[0-9]\b)",
+    re.IGNORECASE,
+)
+ROUTE_STOPWORDS = {
+    "when", "only", "always", "every", "your", "with", "from", "this", "that", "into",
+    "short", "long", "post", "posts", "file", "files", "mode", "step", "steps", "need",
+    "load", "more", "than", "they", "them", "then", "what", "just", "about", "after",
+    "before", "other", "using", "used", "want", "make", "made", "does", "have", "will",
+    "write", "writing", "build", "building", "check", "checks",
+}
+CONCRETE_LOAD_RE = re.compile(r"(?:references/|scripts/|assets/|evals/|step\s+\d|`[^`]+`|\bnone\b)", re.IGNORECASE)
 
 
 def parse_frontmatter(text: str):
@@ -137,6 +156,89 @@ def extract_handoffs(desc: str, body: str) -> list:
         if in_pairs or line.lower().startswith("**not for:**"):
             names.update(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", line))
     return sorted(names)
+
+
+def find_route_issues(body: str) -> list:
+    """Flag hollow, duplicate, or overlapping route rows pointing to different Load targets."""
+    in_route = False
+    tables, cur = [], []
+    for line in body.splitlines():
+        if re.match(r"^#{1,3}\s+", line):
+            if cur:
+                tables.append(cur)
+                cur = []
+            in_route = bool(re.search(r"\broute\b", line, re.IGNORECASE))
+            continue
+        if in_route:
+            if line.strip().startswith("|"):
+                cur.append(line.strip())
+            elif cur:
+                tables.append(cur)
+                cur = []
+    if cur:
+        tables.append(cur)
+
+    issues = []
+    for tbl in tables:
+        if len(tbl) < 3:
+            continue
+        headers = [c.strip().lower() for c in tbl[0].strip("|").split("|")]
+        load_idx = next((i for i, h in enumerate(headers) if "load" in h), None)
+        key_idx = next(
+            (i for i, h in enumerate(headers) if any(k in h for k in ("task", "trigger", "when", "ask", "need", "asset", "mode", "situation"))),
+            0,
+        )
+        seen_keys = []
+        for row in tbl[2:]:
+            cells = [c.strip() for c in row.strip("|").split("|")]
+            if len(cells) <= key_idx:
+                continue
+            key_display = cells[key_idx]
+            key_norm = re.sub(r"[`*_\"]", "", key_display).strip().lower()
+            load_raw = cells[load_idx] if (load_idx is not None and load_idx < len(cells)) else ""
+            if load_idx is not None and (not load_raw or not CONCRETE_LOAD_RE.search(load_raw)):
+                issues.append(f"hollow route row '{key_display}' (no concrete Load target)")
+            tokens = {w for w in re.findall(r"[a-z]{4,}", key_norm) if w not in ROUTE_STOPWORDS}
+            for prev_key, prev_tokens, prev_load in seen_keys:
+                if key_norm and key_norm == prev_key:
+                    issues.append(f"duplicate route trigger '{key_display}'")
+                elif tokens and prev_tokens and load_raw != prev_load:
+                    jaccard = len(tokens & prev_tokens) / len(tokens | prev_tokens)
+                    if jaccard >= 0.75:
+                        issues.append(f"overlapping route triggers '{prev_key}' vs '{key_norm}'")
+            seen_keys.append((key_norm, tokens, load_raw))
+    return issues
+
+
+def find_dated_guidance(skill_dir: Path, files: list, corpus: dict) -> list:
+    """Flag bare hardcoded years in headings or guidance prose (excluding ISO dates, month-year citations, code fences, and copyright)."""
+    refs_dir = skill_dir / "references"
+    targets = [
+        p for p in files
+        if (p == skill_dir / "SKILL.md" or (p.suffix == ".md" and p.is_relative_to(refs_dir)))
+        and p.name.upper() not in ("LICENSE", "LICENSE.MD", "NOTICE.MD")
+    ]
+    hits = []
+    for p in targets:
+        rel = p.relative_to(skill_dir).as_posix()
+        in_fence = False
+        for idx, line in enumerate(corpus[p].splitlines(), 1):
+            if line.strip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if in_fence or re.search(r"\bcopyright\b", line, re.IGNORECASE):
+                continue
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                for m in YEAR_TOKEN_RE.finditer(stripped):
+                    if not MONTH_BEFORE_RE.search(stripped[: m.start()]):
+                        hits.append(f"{rel}:{idx} ({m.group(1)} in heading)")
+                        break
+            elif not stripped.startswith(">"):
+                m = GUIDANCE_DATED_RE.search(stripped)
+                if m:
+                    hits.append(f"{rel}:{idx} ({m.group(0).strip()})")
+    return sorted(hits)
 
 
 def audit_one_skill(skill_dir: Path, check_public: bool = False) -> dict:
@@ -259,6 +361,14 @@ def audit_one_skill(skill_dir: Path, check_public: bool = False) -> dict:
         vague = [ln.strip() for ln in done_lines if VAGUE_DONE_RE.search(ln)]
         record(len(vague) < len(done_lines), "S2", f"Done-when line is vague (not observable): {vague[0] if vague else ''}", "warning")
 
+    # C2-routes: Hollow, duplicate, or overlapping Route table rows (rubric C2)
+    route_issues = find_route_issues(body)
+    record(not route_issues, "C2-routes", f"Route table issues: {'; '.join(route_issues)}", "warning")
+
+    # D2-dated: Hardcoded bare year labels in headings or guidance prose (rubric D2)
+    dated_hits = find_dated_guidance(skill_dir, files, corpus)
+    record(not dated_hits, "D2-dated", f"Hardcoded year label in guidance: {'; '.join(dated_hits)}", "warning")
+
     # H1: JSON and Python syntax
     syntax_errs = []
     for p in (f for f in files if f.suffix == ".json"):
@@ -352,9 +462,13 @@ def make_fixture(root: Path) -> Path:
             "---\nname: probe-skill\ndescription: >\n  Probes things. Use when probing; not for anything else.\n---\n"
             "# Probe\n\nPlanted-defect fixture. See data.md, references/linked.md, references/group/deep.md, "
             "and [sibling](../missing-sibling/SKILL.md).\n\n## Step 1: Workflow\n\n1. Run scripts/run.py\n\n"
+            "## Step 2: Route\n\n| Task | Load |\n|---|---|\n"
+            "| Opening hooks | references/linked.md |\n"
+            "| X opening hooks | references/group/deep.md |\n"
+            "| Misc | TBD |\n\n"
             "## Rules\n\n1. None.\n\n## Output\n\n**Done when:** it looks good.\n"
         ),
-        "references/linked.md": "See references/nope.md.\n",
+        "references/linked.md": "# Algorithm Heuristics (2026)\n\nSee references/nope.md.\n",
         "references/group/deep.md": "ok\n",
         "references/group/leak.md": f"Contact {FAKE_HOME} with {FAKE_TOKEN}\n",
         "references/a.md": "x\n",
@@ -364,11 +478,13 @@ def make_fixture(root: Path) -> Path:
     clean = {
         "SKILL.md": (
             "---\nname: clean-skill\ndescription: \"Cleans things. Use when cleaning; not for probing (use probe-skill).\"\n---\n"
-            "# Clean\n\n## Step 1: Route\n\nLoad references/guide.md when needed. Run scripts/check.py.\n\n"
+            "# Clean\n\n## Step 1: Route\n\n| Need | Load |\n|---|---|\n"
+            "| General cleaning guide | `references/guide.md` |\n"
+            "| Verification script | `scripts/check.py` |\n\n"
             "## Rules\n\n1. Stay clean.\n\n## Output\n\n**Done when:** scripts/check.py exits 0.\n\n"
             "## Pairs with\n\n`probe-skill`\n"
         ),
-        "references/guide.md": "Guide.\n",
+        "references/guide.md": "Guide.\n\n## Settled decisions (2026-12-07)\n\nSource note (raw, Nov 2026).\n",
         "scripts/check.py": "print('ok')\n",
     }
     for skill, tree in (("probe-skill", probe), ("clean-skill", clean)):
@@ -389,6 +505,9 @@ def run_selftest() -> int:
         ("H2", "references/group/leak.md (secret-like token)"),
         ("H2", "evals/evals.json (local home path)"),
         ("S2", "vague"),
+        ("C2-routes", "overlapping route triggers"),
+        ("C2-routes", "hollow route row"),
+        ("D2-dated", "references/linked.md:1 (2026 in heading)"),
     ]
     must_not_flag = ["references/linked.md,", "references/group/deep.md", "scripts/run.py"]
     failures = []

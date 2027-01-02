@@ -2,7 +2,7 @@
 
 Grade every applicable check as `PASS` or `FAIL` with evidence (file path, line number, or quoted text). No evidence means `FAIL`.
 
-The linter pre-checks part of this rubric: `A1` (`F3-trigger`, `F3-boundary`, `F3-voice`), `C3` (`S2`), `C4` (`X2`, `--all` runs only), `D3` portability (`H2`). Start from its output and confirm with judgment; don't re-derive by hand.
+The linter pre-checks part of this rubric: `A1` (`F3-trigger`, `F3-boundary`, `F3-voice`), `C2` (`C2-routes`), `C3` (`S2`), `C4` (`X2`, `--all` runs only), `D2` (`D2-dated`), `D3` portability (`H2`). Start from its output and confirm with judgment; don't re-derive by hand.
 
 ## 1. Trigger & Scope Precision (`A1`–`A3`)
 
