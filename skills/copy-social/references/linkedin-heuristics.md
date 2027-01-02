@@ -91,7 +91,7 @@ A specific question beats "Thoughts?" or "Agree?". It must be easy to answer fro
 - [ ] One idea. One audience.
 - [ ] Every number, name, and result comes from the user.
 - [ ] Short lines, blank lines between paragraphs, no wall of text.
-- [ ] No em dashes, no fake contrast, no "Here's the thing" run-up.
+- [ ] Passes `SKILL.md` and root anti-slop rules.
 - [ ] No external link in the body (first comment instead).
 - [ ] 0 to 3 hashtags, at the end.
 - [ ] One ending: a landing line, a specific question, a save prompt, or a soft offer.

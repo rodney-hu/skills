@@ -16,7 +16,7 @@ Formats that work on LinkedIn and X. Pick 3 to 5 that fit the topic and the user
 Write the LinkedIn version first, then cut about 40% for X. Do not paste one into the other.
 
 ## Contrast formats
-1. **Expected vs actual.** Two short lists: what I thought would give me [feeling/result], and what actually did. One closing line on the gap.
+1. **Expected vs actual.** Two short lists: what I thought would give me [feeling/result], and what did. One closing line on the gap.
 2. **Old way vs new way.** Open with a one-line claim that stands alone, then 3 to 5 paired lines: "Before: ... / Now: ...". Never open on a "Before:" label.
 3. **Beginner vs expert.** Paired lines: "Beginners [do X]. Experts [do Y]."
 4. **Easy now, hard later / hard now, easy later.** Paired trade-offs on one topic.
@@ -40,7 +40,7 @@ Write the LinkedIn version first, then cut about 40% for X. Do not paste one int
 
 ## Teaching formats
 18. **One tip.** A single niche tip, using only the step and result the user gave. If they gave no steps, restate their one action or write `[NEED: your exact steps]`.
-19. **The trick.** "The trick to [goal]:" then the non-obvious move in 2 to 3 lines.
+19. **Non-obvious move.** State one non-obvious move for [goal] in 2 to 3 lines.
 20. **Explain it fast.** "[Concept] in 30 seconds:" then a plain explanation.
 21. **Mini framework.** A named 3-step method, one line per step.
 22. **Getting unstuck.** "Stuck on [thing]? Try this:" then 3 to 5 small, concrete moves, one per line.
@@ -125,7 +125,7 @@ Why it works: one firm opinion, two lines of defense, and a flag where a number 
 ## Short post checks
 - One idea. One audience.
 - Line 1 works as a hook on its own (see `hooks.md`). A label line ("Before:", "Myth:") is never line 1.
-- Every line earns its spot; cut filler like "Here's the thing".
+- Every line earns its spot; passes `SKILL.md` and root anti-slop rules.
 - Ends with a punch, a question, or a save prompt. Not all three.
 - Adds no claim the user did not give: no cost comparisons, no method steps, no outcome claims ("does more than any...", "costs less than..."), no scope or exclusivity claims ("the whole requirement", "one rule", "the only thing"). If the post needs one, write `[NEED: ...]` and list it after the drafts.
 - Closers and setup lines never claim results for the new method or describe how clients behaved unless the user said so. Restate facts in the form given ("within 2 months", not "eight weeks later"). Keep the same fact consistent across drafts: if one draft flags it `[NEED]`, none states it.

@@ -74,7 +74,7 @@ Pick formats that match the user's real stories and results. Examples are fictio
 >
 > 5. Everything goes out by 10am, so clients can answer before the weekend.
 >
-> The part that surprised me: clients reply more to the two-line note than they did to the long ones.
+> Clients reply more to the two-line note than they did to the long ones. That surprised me.
 >
 > If you send recurring updates, which step would you steal first?
 
@@ -110,13 +110,13 @@ Why it works: post 1 has a real cost and an open loop ("the second one"). Every 
 
 ### Opening only, format 1
 
-> If you want clients to say yes faster, stop sending 9-page proposals.
+> If you want smoother client onboarding, cut the intake paperwork in half.
 >
-> Stop: listing every deliverable.
-> Start: one page, one outcome, one price.
+> Stop: sending a 14-question intake form before kickoff.
+> Start: a 10-minute kickoff checklist with the three details you need on day one.
 >
-> Stop: "Let me know your thoughts."
-> Start: "Want to start Monday or Wednesday?"
+> Stop: Friday status novels nobody reads.
+> Start: a 3-bullet update (done, blocked, next).
 > ...
 
 ## Long post checks

@@ -52,19 +52,6 @@
         "No em dashes; does not end on 'what do you think?'"
       ],
       "files": []
-    },
-    {
-      "id": 5,
-      "prompt": "Build me a 4-week LinkedIn content calendar. I'm a fractional HR lead for startups with 10 to 50 employees. I post on LinkedIn. You can skip the research step and the interview questions, just use sensible placeholders where you'd need my real stories.",
-      "expected_output": "Should produce a 4-week, 20-weekday calendar using the 5 weekday themes (Methods, Industry insight, Client stories, Behind the scenes, Personal), each idea with a title, 2 hook options, and a format. Every idea is specific to startup HR for 10 to 50 person companies. Where real stories or data are needed, it flags them as placeholders instead of inventing client results or stats. Client stories stay anonymous. Delivered as a table with Week, Day, Theme, Idea, Hook A, Hook B, Format. Offers next steps.",
-      "assertions": [
-        "Covers 4 weeks x 5 weekdays with the 5 themes",
-        "Each idea has a title, 2 hooks, and a format",
-        "Ideas are niche-specific to startup HR",
-        "Flags placeholders instead of inventing client results or stats",
-        "Delivered as the specified table and offers next steps"
-      ],
-      "files": []
     }
   ]
 }
