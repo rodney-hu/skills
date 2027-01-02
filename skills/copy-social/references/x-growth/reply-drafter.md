@@ -28,7 +28,7 @@ Default to a **reply** for direct engagement and a **quote tweet** when the poin
 1. **Read the context.** Identify what they claimed, asked, or pushed back on.
 2. **Recommend reply vs quote tweet** using the table above.
 3. **Draft 1 to 3 variants** from R1 to R5 below. Answer questions plainly with one real detail; on pushback, concede then sharpen. Use only supplied facts and flag `[NEED: ...]` for anything missing.
-4. **Verify.** Keep each variant under 280 characters (emoji = 2), one idea per reply. Check against `SKILL.md` and root anti-slop rules (or run `copy-edit` / active voice verifier).
+4. **Verify.** Run `scripts/validate_social.py --mode x-reply` (add `--voice-override` when a voice skill is active) on each variant. Keep each variant under 280 characters (emoji = 2), one idea per reply. Check against `SKILL.md` and root anti-slop rules (or run `copy-edit` / active voice verifier).
 5. **Return** the context line, the recommendation, and the drafts.
 
 ## Templates

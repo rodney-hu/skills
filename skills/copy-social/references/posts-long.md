@@ -1,11 +1,11 @@
 # Long Posts and Threads
 
-For LinkedIn long posts (150 to 400 words), LinkedIn document carousels, and X threads (5 to 9 posts). Same formats, different packaging. Load `linkedin-heuristics.md` or `x-growth/algorithm-heuristics.md` for platform rules.
+For LinkedIn long posts (150 to 400 words), LinkedIn document carousels, and X threads (5 to 9 posts). Same formats, different packaging. Load `references/linkedin-heuristics.md` or `references/x-growth/algorithm-heuristics.md` for platform rules.
 
 ## Anatomy
 
 **LinkedIn long post**
-1. **Hook (lines 1 to 2):** lands before the fold, about 140 characters (see `hooks.md`).
+1. **Hook (lines 1 to 2):** lands before the fold, about 140 characters (see `references/hooks.md`).
 2. **Context (1 to 3 lines):** why this matters to the reader, or where the story starts.
 3. **Body:** the steps, list, or story beats. One point per paragraph, 1 to 3 lines each, blank line between.
 4. **Turn or takeaway (1 to 2 lines):** what the reader should do or believe now.
@@ -55,7 +55,7 @@ Pick formats that match the user's real stories and results. Examples are fictio
 
 ## Worked examples (fictional)
 
-### LinkedIn long post, format 2: How I do it (190 words)
+### LinkedIn long post, format 2: How I do it (158 words)
 
 > I write a week of client updates in 40 minutes on Friday.
 > It used to take most of Monday.

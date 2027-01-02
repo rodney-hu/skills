@@ -62,7 +62,7 @@ Two files, same slug:
 1. `<slug>-brand.md` for people, from `references/brand-profile-template.md`: header line (Source, Type, Quality, Inferred fields, Date), then 1 Offer, 2 Niche, 3 Voice, 4 Proof, 5 Relevance, 6 Gaps, Design (optional).
 2. `<slug>-brand.json` for agents, from `references/output-template.json`. Keys are fixed because other skills read them. `brand_name`, `slug` (lowercase kebab-case), and `date` (YYYY-MM-DD) are shared with `research-audience` and `research-competitor`.
 
-**Key map for readers.** Voice: `brand_voice`, `voice_dials`, `voice_do`, `voice_dont`, `words_use`, `words_avoid`, `voice_samples` (`copy-edit`, `copy-asset`). Outreach: `relevance`, `observations` (`copy-outreach`). `positioning` here is what the brand claims. `research-audience` `messaging.positioning` is what we recommend. `words_use` here is their voice. `research-audience` `messaging.words_use` is what to say to the buyer.
+**Key map for readers.** Voice: `brand_voice`, `voice_dials`, `voice_do`, `voice_dont`, `words_use`, `words_avoid`, `voice_samples` (`copy-edit`, `copy-asset`, `copy-social`). Outreach: `relevance`, `observations` (`copy-outreach`). `positioning` here is what the brand claims. `research-audience` `messaging.positioning` is what we recommend. `words_use` here is their voice. `research-audience` `messaging.words_use` is what to say to the buyer.
 
 **Quality flag.** `PASS`: offer and niche clear, 3 real voice lines, 2+ proof points, 3 sourced observations. `THIN_DATA`: some fields are guesses (list them in `quality_notes`). `INSUFFICIENT_DATA`: stop (rule 8).
 

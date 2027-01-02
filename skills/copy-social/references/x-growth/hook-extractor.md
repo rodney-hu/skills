@@ -24,7 +24,8 @@ Extract features first, then score.
 
 | Signal | Container |
 |---|---|
-| One self-contained tweet, no "1/" marker, no "show this thread" | single tweet -> X1 to X6 |
+| One self-contained tweet, no "1/" marker, no "show this thread" | single tweet -> X1 to X6, X11 |
+| 2 to 3 tweets, compact breakdown or case study | micro-thread -> X3, X11 |
 | Numbered tweets, `(1/N)` markers, or a "Show this thread" tail | thread -> X7 to X10 |
 | A tweet with another tweet embedded above the text | quote tweet -> likely X4 |
 

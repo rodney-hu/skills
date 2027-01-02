@@ -7,7 +7,7 @@ Formats that work on LinkedIn and X. Pick 3 to 5 that fit the topic and the user
 | | LinkedIn | X |
 |---|---|---|
 | Length | 40 to 150 words | under 280 characters (or a 2 to 3 post micro-thread) |
-| Hook | Lands before the fold, about 140 characters (see `hooks.md`) | Line 1 lands alone; no fold |
+| Hook | Lands before the fold, about 140 characters (see `references/hooks.md`) | Line 1 lands alone; no fold |
 | Shape | 1 to 2 line paragraphs, blank line between | 2 to 5 short lines |
 | Ending | One: landing line, specific question, save prompt, or soft offer | A landing line, or nothing |
 | Links | First comment, not the body | Reply to your own post, not the body |
@@ -70,7 +70,7 @@ Write the LinkedIn version first, then cut about 40% for X. Do not paste one int
 >
 > The work is the same. The thinking isn't.
 
-### LinkedIn, format 24: Small win (106 words)
+### LinkedIn, format 24: Small win (98 words)
 
 > We stopped answering the phone during grooming hours.
 >
@@ -124,7 +124,7 @@ Why it works: one firm opinion, two lines of defense, and a flag where a number 
 
 ## Short post checks
 - One idea. One audience.
-- Line 1 works as a hook on its own (see `hooks.md`). A label line ("Before:", "Myth:") is never line 1.
+- Line 1 works as a hook on its own (see `references/hooks.md`). A label line ("Before:", "Myth:") is never line 1.
 - Every line earns its spot; passes `SKILL.md` and root anti-slop rules.
 - Ends with a punch, a question, or a save prompt. Not all three.
 - Adds no claim the user did not give: no cost comparisons, no method steps, no outcome claims ("does more than any...", "costs less than..."), no scope or exclusivity claims ("the whole requirement", "one rule", "the only thing"). If the post needs one, write `[NEED: ...]` and list it after the drafts.

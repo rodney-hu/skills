@@ -104,7 +104,7 @@ Topic (fictional): a dog groomer who cut no-shows. Proof: no-shows fell from 9 a
 > this is the $15 fix that worked for me.
 
 > **Moment in time (18):**
-> The third no-show that Saturday was a standard poodle. Two hours of my day, gone.
+> The third Saturday no-show was a standard poodle. Two hours, gone.
 > That was the week I started taking deposits.
 
 > **The twist (3):**

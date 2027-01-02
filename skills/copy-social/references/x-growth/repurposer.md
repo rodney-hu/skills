@@ -14,7 +14,7 @@ Rebuilds existing material (LinkedIn post, newsletter, blog post, script, transc
 3. **Re-hook for X.** X has no fold, so line 1 carries the punch. Rewrite the first line using the `X1` to `X11` map in `references/hooks.md`, picked by the goal.
 4. **Refit the format.** Stay under 280 characters per tweet (emoji = 2). One idea per tweet; cut connective tissue from the source.
 5. **Strip off-platform artifacts.** Remove "link in bio", "smash subscribe", "read more below", hashtag walls, platform-only @-handles, and meta openers ("as I wrote on LinkedIn").
-6. **Verify.** Keep source facts and numbers exact. Check against `SKILL.md`, `references/x-growth/algorithm-heuristics.md`, and root anti-slop rules (or run `copy-edit` / active voice verifier).
+6. **Verify.** Run `scripts/validate_social.py --mode x-short` (or `--mode x-thread`; add `--voice-override` when a voice skill is active) on every draft. Keep source facts and numbers exact. Check against `SKILL.md`, `references/x-growth/algorithm-heuristics.md`, and root anti-slop rules (or run `copy-edit` / active voice verifier).
 
 ## Native-fit rules
 

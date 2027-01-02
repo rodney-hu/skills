@@ -14,8 +14,8 @@ For voice and rhythm, your voice skill or style guide wins. For slop, these rule
 - **Em dashes:** none. Use a period, comma, colon, or parentheses.
 
 ## 2. Banned words and phrases
-- delve, tapestry, testament, landscape, realm, navigate, leverage (verb), unlock, unleash, elevate, empower, seamless, robust, pivotal, crucial, vital, game-changer, cutting-edge, ever-evolving, foster, harness, journey, embark, showcase, underscore, intricate, nuanced, holistic, synergy.
-- **Emphasis crutches:** truly, really, incredibly, absolutely, genuinely, literally, deeply.
+- delve, tapestry, testament, landscape, realm, navigate, leverage (verb), unlock, unleash, elevate, empower, seamless, robust, pivotal, crucial, vital, game-changer, cutting-edge, ever-evolving, foster, harness, journey, embark, showcase, underscore, intricate, nuanced, holistic, synergy, synergies, optimize, utilize, strategic, best-in-class, world-class, thought leadership.
+- **Emphasis crutches:** truly, really, incredibly, absolutely, genuinely, literally, deeply, very, super, extremely.
 - **Hedge stacks:** "could potentially," "may possibly," "it's worth noting," "it's important to remember."
 - **Fancy verbs for is/are/has:** "serves as," "stands as," "boasts." Write is, are, has.
 - **Borrowed authority:** "experts say," "studies show," with no source named.

@@ -18,7 +18,7 @@ Ask only for what is missing, in one message.
 |---|---|
 | Platform | LinkedIn, X, or both |
 | Task | One row from `Step 2: Route` |
-| Goal | Replies, reposts, saves, profile visits/DMs, reach, or launch clicks (optional; defaults to mixed) |
+| Goal | Replies, reposts, likes, saves/bookmarks, profile visits/DMs, reach, or launch clicks (optional; defaults to mixed) |
 | Topic or source | Post topic, pasted tweet or thread, or source draft to repurpose |
 | Audience | Who should stop scrolling (pull from `research-audience` JSON `activation_language`, pains, and quotes when available) |
 | Proof | Real numbers, results, time frames, or stories (optional; gaps become `[NEED: ...]`) |
@@ -36,7 +36,7 @@ Task-specific extra inputs (such as pasted tweet or thread context) live under `
 | Write | Short post (under ~150 words) | `references/posts-short.md` (+ `references/linkedin-heuristics.md` for LinkedIn, `references/x-growth/algorithm-heuristics.md` for X) |
 | Write | Long post, LinkedIn carousel, or X thread | `references/posts-long.md` (+ `references/linkedin-heuristics.md` or `references/x-growth/algorithm-heuristics.md`) |
 | Engage & adapt (X) | Reply or quote post on X | `references/x-growth/reply-drafter.md` |
-| Engage & adapt (X) | Repurpose a post, newsletter, or script to X | `references/x-growth/repurposer.md` + `references/hooks.md` |
+| Engage & adapt (X) | Repurpose a post, newsletter, or script to X | `references/x-growth/repurposer.md` + `references/hooks.md` + `references/x-growth/algorithm-heuristics.md` |
 | Engage & adapt (X) | Viral post teardown | `references/x-growth/hook-extractor.md` |
 
 Common chain: `hooks -> posts -> copy-edit` (or active voice verifier).
@@ -50,7 +50,7 @@ Common chain: `hooks -> posts -> copy-edit` (or active voice verifier).
    - **`copy-social`** wins on platform container, hard character limits (X 280 chars with emoji = 2; LinkedIn ~140-char mobile fold), hook mechanics, link placement, and `[NEED: ...]` non-invention.
    - **Draft count:** return 1 to 2 verified drafts when a voice skill is active (unless the user requests 3 to 5 variations).
 3. **Draft from supplied facts only.** Mark every missing stat, story, or source as `[NEED: ...]`.
-4. **Verify before returning.** Run `scripts/validate_social.py --mode <hook|li-short|li-long|x-short|x-thread|x-reply>` (add `--voice-override` when a voice skill is active) on every draft and fix every failure. Check Rules 1 to 8 and root anti-slop rules. If a loaded voice skill provides a verifier script, run it too and fix every failure.
+4. **Verify before returning.** Run `scripts/validate_social.py --mode <hook|x-hook|li-short|li-long|x-short|x-thread|x-reply>` (use `x-hook` for X-only hooks, `hook` for LinkedIn or cross-platform hooks; add `--voice-override` when a voice skill is active) on every draft and fix every failure. For LinkedIn carousels, validate the post text with `li-short --voice-override` (or `hook`) and verify slides stay under 30 words each. Skip `validate_social.py` for Viral post teardowns (`hook-extractor.md`), which output an analysis and `{slot}` template rather than a finished draft. Check Rules 1 to 8 and root anti-slop rules. If a loaded voice skill provides a verifier script, run it too and fix every failure.
 
 ## Rules
 
@@ -69,7 +69,7 @@ Common chain: `hooks -> posts -> copy-edit` (or active voice verifier).
 - **Engage & adapt (X):** Follow the routed file's output shape (context, reply vs quote recommendation, and 1 to 3 variants; mapping summary and native X blocks; 7-part teardown and blank template).
 - **Missing facts:** list every `[NEED: ...]` at the end. Return clean copy blocks. Never publish or schedule.
 
-**Done when:** output matches the task family's shape, `scripts/validate_social.py` exits 0 on every draft (with `--voice-override` when a voice skill is active), Rules 1 to 8 pass, every `[NEED: ...]` tag is listed 1:1 with zero invented facts, any loaded voice verifier exits 0, and nothing is published or scheduled.
+**Done when:** output matches the task family's shape, `scripts/validate_social.py` exits 0 on every drafted post/hook/thread/reply (skip for teardown analyses; add `--voice-override` when a voice skill is active), Rules 1 to 8 pass, every `[NEED: ...]` tag is listed 1:1 with zero invented facts, any loaded voice verifier exits 0, and nothing is published or scheduled.
 
 ## Pairs with
 

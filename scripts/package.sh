@@ -8,6 +8,6 @@ mkdir -p "$ROOT/dist"
 names=("$@"); [ ${#names[@]} -gt 0 ] || names=($(ls "$ROOT/skills"))
 for n in "${names[@]}"; do
   rm -f "$ROOT/dist/$n.zip"
-  (cd "$ROOT/skills" && zip -qr "$ROOT/dist/$n.zip" "$n" -x '*.DS_Store')
+  (cd "$ROOT/skills" && zip -qr "$ROOT/dist/$n.zip" "$n" -x '*.DS_Store' '*/__pycache__/*' '*.pyc')
   echo "dist/$n.zip"
 done

@@ -8,7 +8,7 @@ mobile fold, 3000-char LinkedIn cap), link placement, hashtag caps, and
 `--voice-override` precedence.
 
 Usage:
-  python3 scripts/validate_social.py --mode <hook|li-short|li-long|x-short|x-thread|x-reply> [--voice-override] [--json] <file | ->
+  python3 scripts/validate_social.py --mode <hook|x-hook|li-short|li-long|x-short|x-thread|x-reply> [--voice-override] [--json] <file | ->
   python3 scripts/validate_social.py --selftest
 """
 
@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-MODES = ("hook", "li-short", "li-long", "x-short", "x-thread", "x-reply")
+MODES = ("hook", "x-hook", "li-short", "li-long", "x-short", "x-thread", "x-reply")
 
 # Noun/adjective context where `leverage` is allowed. Verb uses fail.
 LEVERAGE_NOUN_BEFORE = {
@@ -68,6 +68,9 @@ FORBIDDEN_PATTERNS = [
         "fake contrast",
         False,
     ),
+    (r"(?m)(?:^|[.!?]\s+)(?:full stop|period)\.", "dramatic closer", False),
+    (r"\b(?:experts say|studies show)\b", "borrowed authority (name the source)", False),
+    (r"(?:--|\s\u2013\s)", "double dash or en dash between clauses", True),
     (r"\u2014", "em dash (use period, comma, colon, or parentheses)", True),
     (r"[\u201c\u201d\u2018\u2019]", "curly quotes (use straight quotes)", True),
 ]
@@ -341,14 +344,15 @@ def validate_text(
         else:
             results["passed"].append("No banned words, slop patterns, or forbidden punctuation")
 
-    if mode == "hook":
-        raw_len = len(text)
-        if raw_len <= 140:
-            results["passed"].append(f"Hook length: {raw_len}/140 chars (LinkedIn mobile fold)")
-        else:
-            results["failed"].append(
-                f"Hook exceeds LinkedIn ~140-char mobile fold: {raw_len} chars"
-            )
+    if mode in ("hook", "x-hook"):
+        if mode == "hook":
+            raw_len = len(text)
+            if raw_len <= 140:
+                results["passed"].append(f"Hook length: {raw_len}/140 chars (LinkedIn mobile fold)")
+            else:
+                results["failed"].append(
+                    f"Hook exceeds LinkedIn ~140-char mobile fold: {raw_len} chars"
+                )
 
         xc = x_char_count(text)
         if xc <= 280:
@@ -358,10 +362,12 @@ def validate_text(
 
         urls = find_urls(text)
         if urls:
-            results["failed"].append(f"External link in hook (none above the fold): {', '.join(urls)}")
+            msg = "External link in hook (none above the fold)" if mode == "hook" else "External link in hook"
+            results["failed"].append(f"{msg}: {', '.join(urls)}")
         mentions = find_mentions(text)
         if mentions:
-            results["failed"].append(f"@mention in hook (none above the fold): {', '.join(mentions)}")
+            msg = "@mention in hook (none above the fold)" if mode == "hook" else "@mention in hook"
+            results["failed"].append(f"{msg}: {', '.join(mentions)}")
         tags = find_hashtags(text)
         if tags:
             results["failed"].append(f"Hashtag in hook (max 0): {', '.join(tags)}")
@@ -379,9 +385,10 @@ def validate_text(
             lines = non_empty_lines(text)
             if len(lines) > 3:
                 results["warnings"].append(f"Hook has {len(lines)} lines (target 1-3 lines)")
-            line1_len = len(lines[0]) if lines else 0
-            if line1_len > 70:
-                results["warnings"].append(f"Line 1 is {line1_len} chars (target under ~70)")
+            if mode == "hook":
+                line1_len = len(lines[0]) if lines else 0
+                if line1_len > 70:
+                    results["warnings"].append(f"Line 1 is {line1_len} chars (target under ~70)")
 
     elif mode == "li-short":
         check_linkedin_common(text, paragraphs, results, voice_override)
@@ -503,7 +510,9 @@ def validate_text(
 
         urls = find_urls(text)
         if urls:
-            results["failed"].append(f"External link in X reply: {', '.join(urls)}")
+            results["warnings"].append(
+                f"External link in X reply (avoid hard-selling on others' tweets; allowed in self-replies): {', '.join(urls)}"
+            )
         else:
             results["passed"].append("No external links in reply")
 
@@ -742,6 +751,43 @@ def run_selftest() -> int:
         "Creating leverage comes from repeatable checklists. High-leverage and low-leverage work look different on the calendar.",
         "x-short",
     )
+
+    # 13. x-hook allows >140 chars (no LinkedIn fold) up to 280 chars
+    x_hook_170 = "W" * 170
+    expect_pass("x_hook_over_140_passes", x_hook_170, "x-hook")
+    expect_fail_contains("hook_over_140_fails", x_hook_170, "hook", ["140-char mobile fold"])
+    expect_fail_contains("x_hook_over_280_fails", "W" * 281, "x-hook", ["280-char limit"])
+
+    # 14. x-reply external link warns instead of failing
+    total += 1
+    reply_link_res = validate_text("Full breakdown is here: https://example.com/notes", "x-reply")
+    if reply_link_res["failed"]:
+        failures.append(f"x_reply_link_warns_not_fails: unexpected failure {reply_link_res['failed']}")
+    elif not any("link" in w.lower() for w in reply_link_res["warnings"]):
+        failures.append(f"x_reply_link_warns_not_fails: missing link warning in {reply_link_res['warnings']}")
+
+    # 15. New anti-slop patterns (dramatic closers, borrowed authority, clause dashes) and safe cases
+    new_slop = (
+        "This changes habits. Full stop. Period. "
+        "Experts say teams move faster. Studies show one -- two or one \u2013 two."
+    )
+    expect_fail_contains(
+        "anti_slop_new_patterns",
+        new_slop,
+        "x-short",
+        ["dramatic closer", "borrowed authority", "double dash or en dash"],
+    )
+    expect_pass(
+        "anti_slop_new_patterns_no_false_positives",
+        "We tested this for a 30-day period. Keep threads to 5\u20139 tweets.",
+        "x-short",
+    )
+    rule_thread = (
+        "1/ First tweet with a concrete number: 42%.\n\n---\n\n"
+        "2/ Second tweet explains the change.\n\n---\n\n"
+        "3/ Third tweet closes."
+    )
+    expect_pass("rule_separated_x_thread_no_dash_fp", rule_thread, "x-thread")
 
     if failures:
         print("SELFTEST FAILED:")

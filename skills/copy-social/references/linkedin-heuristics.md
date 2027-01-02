@@ -1,6 +1,6 @@
 # LinkedIn Posting Heuristics
 
-What the LinkedIn feed rewards, from LinkedIn's public statements and observed creator data. LinkedIn does not publish its ranking weights, so treat every number here as "reported", not official. Pair with `x-growth/algorithm-heuristics.md` when a post goes to both platforms.
+What the LinkedIn feed rewards, from LinkedIn's public statements and observed creator data. LinkedIn does not publish its ranking weights, so treat every number here as "reported", not official. Pair with `references/x-growth/algorithm-heuristics.md` when a post goes to both platforms.
 
 ## Contents
 
