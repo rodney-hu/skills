@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "Operations Workspace Audit",
+    "audited_target": "Acme Ops Knowledge Base (Notion)",
+    "audit_type": "notion",
+    "generated_at": "2027-01-02",
+    "health_score": 64,
+    "metrics": [
+      { "label": "Broken Pipes", "value": "2", "status": "red" },
+      { "label": "Unrouted Notes", "value": "14", "status": "yellow" },
+      { "label": "Legacy Fields", "value": "3", "status": "yellow" },
+      { "label": "Archive Integrity", "value": "100%", "status": "green" }
+    ],
+    "summary_bullets": [
+      "Fourteen incoming captures lack a status tag, stalling triage before ideas reach active projects.",
+      "Weekly reporting pulls from two deprecated fields instead of live project health, hiding overdue work.",
+      "Archive storage is clean and searchable; leave those legacy snapshots untouched to keep history intact."
+    ]
+  },
+  "theme": {
+    "mode": "dark",
+    "element": "fire"
+  },
+  "flow_map": {
+    "title": "Workspace Data Flow",
+    "nodes": [
+      { "id": "capture", "label": "Capture Inbox", "subtitle": "42 rows", "health": "yellow", "metric": "14 blank" },
+      { "id": "triage", "label": "Triage Queue", "subtitle": "Weekly review", "health": "red", "metric": "2 leaks" },
+      { "id": "projects", "label": "Active Projects", "subtitle": "11 rows", "health": "yellow", "metric": "3 stale" },
+      { "id": "archive", "label": "Archive Vault", "subtitle": "128 rows", "health": "green", "metric": "Clean" },
+      { "id": "reporting", "label": "Status Report", "subtitle": "Rollup view", "health": "red", "metric": "Broken ref" }
+    ],
+    "edges": [
+      { "from": "capture", "to": "triage", "label": "Intake", "health": "yellow" },
+      { "from": "triage", "to": "projects", "label": "Promote", "health": "red" },
+      { "from": "projects", "to": "archive", "label": "Close", "health": "green" },
+      { "from": "projects", "to": "reporting", "label": "Rollup", "health": "red" },
+      { "from": "archive", "to": "reporting", "label": "History", "health": "green" }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "bucket": "ready",
+      "root_cause": "Missing Metadata",
+      "node_id": "capture",
+      "impact": "high",
+      "title": "Fill blank Status values on incoming capture rows",
+      "plain_summary": "Fourteen new notes sit invisible because their status is blank. Setting them to Inbox returns them to the weekly review queue.",
+      "default_decision": "approve",
+      "diff": {
+        "target": "Capture Inbox (14 rows)",
+        "field": "Status",
+        "current": "",
+        "proposed": "Inbox"
+      },
+      "technical_detail": {
+        "location": "Capture Inbox DB > Status (select)",
+        "evidence": "14 of 42 rows returned empty string or unset select option in filter audit.",
+        "proposed_action": "Batch-update rows where Status is empty to option 'Inbox' and set template default to 'Inbox'."
+      }
+    },
+    {
+      "id": "F-02",
+      "bucket": "ready",
+      "root_cause": "Missing Metadata",
+      "node_id": "capture",
+      "impact": "medium",
+      "title": "Assign default Source tag to untagged web clips",
+      "plain_summary": "Several saved articles lack a source label, breaking channel filtering during triage. Labeling them Web Clipper keeps intake sortable.",
+      "default_decision": "approve",
+      "diff": {
+        "target": "Capture Inbox (6 rows)",
+        "field": "Source",
+        "current": null,
+        "proposed": "Web Clipper"
+      },
+      "technical_detail": {
+        "location": "Capture Inbox DB > Source (select)",
+        "evidence": "6 rows with non-empty URL have Source = null.",
+        "proposed_action": "Set Source='Web Clipper' for rows where URL is populated and Source is null."
+      }
+    },
+    {
+      "id": "F-03",
+      "bucket": "ready",
+      "root_cause": "Broken Pipe",
+      "node_id": "triage",
+      "impact": "high",
+      "title": "Fix triage filter hiding Approved-for-Build rows",
+      "plain_summary": "A typo in the triage board filter drops promoted items before they appear on the handoff view. Updating the status name restores the pipe.",
+      "default_decision": "approve",
+      "diff": {
+        "target": "Triage Queue > Handoff View",
+        "field": "Filter: Status",
+        "current": "Ready to Ship",
+        "proposed": "Approved"
+      },
+      "technical_detail": {
+        "location": "Triage Queue DB > View 'Handoff' filter group",
+        "evidence": "Filter matches retired option 'Ready to Ship'; active schema option is 'Approved'.",
+        "proposed_action": "Update view filter rule to Status equals 'Approved'."
+      }
+    },
+    {
+      "id": "F-04",
+      "bucket": "ready",
+      "root_cause": "Broken Pipe",
+      "node_id": "reporting",
+      "impact": "high",
+      "title": "Point weekly rollup back to live Project Health",
+      "plain_summary": "The summary report reads an archived score field, showing stale numbers every week. Rewiring the rollup restores accurate status reporting.",
+      "default_decision": "approve",
+      "diff": {
+        "target": "Status Report > Health Rollup",
+        "field": "Source Property",
+        "current": "Legacy Score (v1)",
+        "proposed": "Health Score"
+      },
+      "technical_detail": {
+        "location": "Status Report DB > Formula 'Weekly Health'",
+        "evidence": "Formula references prop('Legacy Score (v1)') which has not updated since migration.",
+        "proposed_action": "Rewrite formula reference to prop('Health Score') and remove unused v1 rollup dependency."
+      }
+    },
+    {
+      "id": "F-05",
+      "bucket": "decision",
+      "root_cause": "Legacy Schema",
+      "node_id": "projects",
+      "impact": "medium",
+      "title": "Clear deprecated Priority Score text on active projects",
+      "plain_summary": "Active projects still carry an old manual text priority beside the new select field. Clearing it removes conflicting signals once you confirm nobody reads it.",
+      "default_decision": "pending",
+      "diff": {
+        "target": "Active Projects (3 rows)",
+        "field": "Old Priority Note",
+        "current": "P1 - Urgent",
+        "proposed": ""
+      },
+      "technical_detail": {
+        "location": "Active Projects DB > Old Priority Note (rich_text)",
+        "evidence": "3 active rows contain text in deprecated property while Priority (select) is already populated.",
+        "proposed_action": "Clear property value to empty string after owner confirmation, then hide column from default view."
+      }
+    },
+    {
+      "id": "F-06",
+      "bucket": "decision",
+      "root_cause": "Legacy Schema",
+      "node_id": "projects",
+      "impact": "medium",
+      "title": "Merge duplicate Quarter Owner tags into one relation",
+      "plain_summary": "Two properties store who owns a quarterly project. Merging into one Owner field cuts double entry, but requires picking which value wins on two conflicts.",
+      "default_decision": "pending",
+      "diff": {
+        "target": "Active Projects > Schema",
+        "field": "Owner Field",
+        "current": "Lead + Quarter Owner",
+        "proposed": "Owner"
+      },
+      "technical_detail": {
+        "location": "Active Projects DB > Lead (person) & Quarter Owner (text)",
+        "evidence": "2 of 11 rows disagree between Lead and Quarter Owner.",
+        "proposed_action": "Confirm canonical winner per conflicting row, copy into Owner, then archive text column."
+      }
+    },
+    {
+      "id": "F-07",
+      "bucket": "decision",
+      "root_cause": "Broken Pipe",
+      "node_id": "triage",
+      "impact": "high",
+      "title": "Auto-archive Parked notes older than 90 days",
+      "plain_summary": "Old parked items clutter the triage queue view. Moving rows older than 90 days keeps reviews light, unless you prefer keeping parked ideas visible indefinitely.",
+      "default_decision": "pending",
+      "diff": null,
+      "technical_detail": {
+        "location": "Triage Queue DB > Automation rule draft",
+        "evidence": "19 rows hold Status='Parked' with Last Edited older than 90 days.",
+        "proposed_action": "Move matching rows to Status='Archived' or add a separate 'Stale Parked' tab."
+      }
+    },
+    {
+      "id": "F-08",
+      "bucket": "leave",
+      "root_cause": "Intentional Design",
+      "node_id": "archive",
+      "impact": "low",
+      "title": "Keep read-only snapshot timestamps on archived records",
+      "plain_summary": "Archived entries keep frozen completion dates instead of syncing live edits. That preserves reliable audit history and needs no change.",
+      "default_decision": "skip",
+      "diff": {
+        "target": "Archive Vault (128 rows)",
+        "field": "Closed Date",
+        "current": "Locked snapshot",
+        "proposed": "Locked snapshot"
+      },
+      "technical_detail": {
+        "location": "Archive Vault DB > Closed Date (date)",
+        "evidence": "100% of archived rows have populated Closed Date with zero null entries.",
+        "proposed_action": "No action. Retain read-only archive convention."
+      }
+    },
+    {
+      "id": "F-09",
+      "bucket": "leave",
+      "root_cause": "Intentional Design",
+      "node_id": "reporting",
+      "impact": "low",
+      "title": "Keep historical Q-level summary rows separate from active rollups",
+      "plain_summary": "Frozen quarterly summary pages appear beside the live report link for reference. Leaving them separated avoids accidentally rewriting past numbers.",
+      "default_decision": "skip",
+      "diff": null,
+      "technical_detail": {
+        "location": "Status Report DB > Tag 'Quarterly Snapshot'",
+        "evidence": "4 historical rows intentionally excluded from live rollup relation.",
+        "proposed_action": "No action. Keep filter exclusion active."
+      }
+    }
+  ]
+}

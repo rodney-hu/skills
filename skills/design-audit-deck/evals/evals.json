@@ -1,0 +1,33 @@
+[
+  {
+    "id": "notion-audit-deck-with-flow-map",
+    "prompt": "Package this multi-change Notion workspace audit (with data-flow leaks, batch metadata diffs, and intentional blank fields) into a plain-language HTML review deck I can open offline.",
+    "fixture": "assets/sample-payload.json",
+    "assertions": [
+      "validate_payload.py exits 0 on the payload",
+      "generate_deck.py exits 0 and writes a single HTML file with zero external script or stylesheet URLs",
+      "Rendered deck includes the clickable System Flow Map, Approval Deck cards, Batch Diff Inspector with explicit (empty) pills, collapsed Technical detail drawers, and sticky Copy Decision Prompt footer",
+      "Reply shares the HTML path and 3-line summary without dumping raw technical diffs into chat"
+    ]
+  },
+  {
+    "id": "cro-audit-without-flow-map",
+    "prompt": "Turn these 6 landing-page CRO findings (copy changes, CTA contrast, form field removal) into an audit approval deck without a flow map.",
+    "fixture": "synthetic payload omitting flow_map",
+    "assertions": [
+      "validate_payload.py exits 0 when flow_map is omitted and node_id is null or absent",
+      "Generated HTML hides the System Flow Map band cleanly with zero JS console errors",
+      "Both Approval Deck and Batch Diff Inspector views share state and update sticky footer counts live"
+    ]
+  },
+  {
+    "id": "reject-invalid-payload",
+    "prompt": "Validate an audit payload where a finding references a flow_map node_id that does not exist and health_score is 140.",
+    "fixture": "malformed payload JSON",
+    "assertions": [
+      "validate_payload.py exits non-zero",
+      "Error output names both the out-of-range health_score and the unknown node_id",
+      "generate_deck.py refuses to write an HTML output file when validation fails"
+    ]
+  }
+]
